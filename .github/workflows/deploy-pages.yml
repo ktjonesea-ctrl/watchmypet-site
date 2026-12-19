@@ -1,0 +1,38 @@
+name: Deploy WatchMyPet Site to Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack HTML pages and stage site
+        run: |
+          mkdir -p _site
+          if [ -f site_pages.zip ]; then
+            unzip -o site_pages.zip
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add *.html
+            git commit -m "Unpack static HTML pages [skip ci]" || true
+            git push || true
+          fi
+          cp -f *.html hero.jpg _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
