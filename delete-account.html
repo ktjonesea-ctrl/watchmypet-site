@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Account &amp; Data Deletion — WatchMyPet</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -71,12 +74,33 @@
       gap: 1rem;
     }
     .brand {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
       letter-spacing: -0.02em;
+      text-decoration: none;
     }
-    .brand span { color: var(--accent); }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: block;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(30, 64, 175, 0.22);
+    }
+
+    .brand-prefix {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .brand-main {
+      font-size: 1.44rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
     nav { display: flex; flex-wrap: wrap; gap: 1rem; }
     nav a {
       color: var(--text-secondary);
@@ -170,7 +194,7 @@
 <body>
   <header>
     <div class="nav-wrap">
-      <a class="brand" href="./index.html">Watch<span>MyPet</span></a>
+      <a class="brand" href="./index.html"><img class="brand-badge" src="./watchmypet-badge-128.png" width="34" height="34" alt="" /><span><span class="brand-prefix">WatchMy</span><span class="brand-main">Pet</span></span></a>
       <nav>
         <a href="./index.html">Home</a>
         <a href="./support.html">Support</a>
