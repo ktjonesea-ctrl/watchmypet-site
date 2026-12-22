@@ -1,45 +1,250 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>WatchMyPet — Simple Care, Health &amp; Sitter Pass</title><style>
-:root{--cream:#FAF6EE;--card:#FFFDF9;--forest:#1F4E3D;--forest-d:#16382C;--gold:#C99738;--text:#1E2A24;--muted:#52615A;--border:#E6DEC9}
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--text);line-height:1.6}
-a{color:var(--forest);text-decoration:none}a:hover{text-decoration:underline}
-header{background:var(--forest);color:#fff;padding:1rem 1.5rem;border-bottom:4px solid var(--gold)}
-.nav-wrap{max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
-.brand{font-size:1.35rem;font-weight:800;color:#fff;letter-spacing:.2px}.brand span{color:var(--gold)}
-nav{display:flex;flex-wrap:wrap;gap:1rem}nav a{color:#FAF6EE;font-weight:600;font-size:.95rem}nav a:hover{color:var(--gold);text-decoration:none}
-main{max-width:1040px;margin:0 auto;padding:2rem 1.25rem}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;box-shadow:0 6px 24px rgba(31,78,61,.06)}
-.hero h1{font-size:2.2rem;color:var(--forest);line-height:1.18;margin-bottom:.8rem}
-.hero p{color:var(--muted);font-size:1.05rem;margin-bottom:1.25rem}
-.hero img{width:100%;height:auto;border-radius:12px;border:2px solid var(--border);object-fit:cover;display:block}
-.btn{display:inline-block;background:var(--forest);color:#fff;padding:.7rem 1.25rem;border-radius:8px;font-weight:700;margin-right:.6rem;margin-bottom:.5rem}
-.btn.gold{background:var(--gold);color:#1E2A24}.btn:hover{opacity:.92;text-decoration:none}
-section{margin-top:2.5rem}h2{font-size:1.6rem;color:var(--forest);margin-bottom:1rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.1rem}
-.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;box-shadow:0 2px 10px rgba(31,78,61,.04)}
-.card h3{color:var(--forest);margin-bottom:.45rem;font-size:1.1rem}.card p{color:var(--muted);font-size:.95rem}
-.price{font-size:1.9rem;font-weight:800;color:var(--forest);margin:.35rem 0}.sku{font-family:monospace;font-size:.82rem;color:var(--muted);background:#F2ECDD;padding:.15rem .45rem;border-radius:4px}
-.tag{display:inline-block;background:var(--gold);color:#1E2A24;font-size:.75rem;font-weight:800;padding:.2rem .55rem;border-radius:99px;margin-bottom:.4rem}
-.card ul{margin:.75rem 0 0 1.1rem;color:var(--muted);font-size:.93rem}.card li{margin-bottom:.35rem}
-.featured{border:2px solid var(--gold)}
-footer{background:var(--forest-d);color:#EAE4D5;margin-top:3rem;padding:1.75rem 1.25rem;border-top:4px solid var(--gold);text-align:center}
-footer nav{justify-content:center;margin-bottom:.75rem}footer p{font-size:.88rem;color:#C8C2B2}
-@media(max-width:760px){.hero{grid-template-columns:1fr}}
-</style></head><body>
-<header><div class="nav-wrap"><a class="brand" href="./index.html">Watch<span>MyPet</span></a><nav><a href="./index.html">Home</a><a href="./support.html">Support</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./delete-account.html">Delete Account</a></nav></div></header>
-<main>
-<section class="hero"><div><h1>Calm, Organized Care for Every Pet &amp; Home</h1><p>WatchMyPet by <strong>Seahawk Flats LLC</strong> keeps daily feeding logs, health records, medication reminders, and no-login sitter handoffs in one reliable place.</p><a class="btn" href="#pricing">View Pricing</a><a class="btn gold" href="./support.html">Support Center</a></div><div><img src="./hero.jpg" alt="WatchMyPet pet care overview"></div></section>
-<section><h2>Core Features</h2><div class="grid">
-<div class="card"><h3>Uncapped Free Daily Care &amp; Notes</h3><p>Log unlimited meals, walks, potty breaks, and daily notes for free—no daily caps or paywalls on essential routines.</p></div>
-<div class="card"><h3>Health Records &amp; Medication Reminders</h3><p>Track vaccinations, vet visits, allergies, prescriptions, and timely medication reminders in one timeline.</p></div>
-<div class="card"><h3>No-Login Sitter Pass</h3><p>Share clear care instructions with a pet sitter via a revocable link—no app download or sitter account required.</p></div>
-<div class="card"><h3>WatchMyHouse Add-On</h3><p>Keep house-sitting notes, mail, plants, alarm codes, and home routines organized alongside your pets.</p></div>
-</div></section>
-<section id="pricing"><h2>Simple, Transparent Pricing</h2><div class="grid">
-<div class="card"><span class="tag">Always Free</span><h3>Free Forever</h3><div class="price">$0</div><p>No credit card required.</p><ul><li>Uncapped daily care logs &amp; notes</li><li>Core pet profile &amp; routines</li><li>No forced ads or tracking</li></ul></div>
-<div class="card featured"><span class="tag">One-Time Pass</span><h3>30-Day Trip Pass</h3><div class="price">$5.99</div><p>One-time, non-renewing purchase.<br><span class="sku">watchmypet_trip_pass_30d</span></p><ul><li>Full Premium access for 30 days</li><li>No auto-renewal or surprise charges</li><li>Stackable (+30 days per purchase)</li></ul></div>
-<div class="card"><span class="tag">Best Value</span><h3>Annual Premium</h3><div class="price">$24.99/yr</div><p>Auto-renewing annual subscription.<br><span class="sku">watchmypet_premium_annual</span></p><ul><li>Everything in Trip Pass year-round</li><li>Household Shared Premium</li><li>Cancel anytime in store settings</li></ul></div>
-</div></section>
-<section><div class="card"><h2>Helpful Links</h2><p>Need help or reviewing store disclosures? Visit our <a href="./support.html">Support Center</a>, <a href="./privacy.html">Privacy Policy</a>, <a href="./terms.html">Terms of Service &amp; IAP Disclosures</a>, or <a href="./delete-account.html">Account &amp; Data Deletion</a> page.</p></div></section>
-</main>
-<footer><nav><a href="./index.html">Home</a><a href="./support.html">Support</a><a href="./privacy.html">Privacy Policy</a><a href="./terms.html">Terms</a><a href="./delete-account.html">Delete Account</a></nav><p>&copy; 2026 Seahawk Flats LLC &middot; WatchMyPet (<code>com.watchmypet.app</code>) &middot; Maryland, United States</p></footer>
-</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WatchMyPet — Simple Care, Health &amp; Sitter Pass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --accent-text: #1d4ed8;
+      --check-green: #10b981;
+      --check-green-soft: #ecfdf5;
+      --warn-amber-bg: #fffbeb;
+      --warn-amber-border: #fde68a;
+      --warn-amber-text: #92400e;
+    }
+    html.dark {
+      --bg-page: #0b1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --border-color: #1f2937;
+      --border-strong: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-border: rgba(56, 189, 248, 0.32);
+      --accent-text: #7dd3fc;
+      --check-green: #10b981;
+      --check-green-soft: rgba(16, 185, 129, 0.14);
+      --warn-amber-bg: rgba(245, 158, 11, 0.12);
+      --warn-amber-border: rgba(245, 158, 11, 0.35);
+      --warn-amber-text: #fcd34d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: var(--accent-text); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 1.5rem;
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+    nav a {
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: var(--accent-text); text-decoration: none; }
+    main { max-width: 1040px; margin: 0 auto; padding: 2rem 1.25rem; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+    .hero h1 {
+      font-size: 2.2rem;
+      color: var(--text-primary);
+      line-height: 1.18;
+      margin-bottom: 0.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero p { color: var(--text-secondary); font-size: 1.05rem; margin-bottom: 1.25rem; }
+    .hero img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      object-fit: cover;
+      display: block;
+    }
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      padding: 0.7rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      margin-right: 0.6rem;
+      margin-bottom: 0.5rem;
+      transition: opacity 0.15s ease;
+    }
+    .btn.secondary {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+    }
+    .btn:hover { opacity: 0.92; text-decoration: none; }
+    section { margin-top: 2.5rem; }
+    h2 {
+      font-size: 1.55rem;
+      color: var(--text-primary);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.1rem;
+    }
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .card h3 { color: var(--text-primary); margin-bottom: 0.45rem; font-size: 1.1rem; font-weight: 700; }
+    .card p { color: var(--text-secondary); font-size: 0.95rem; }
+    .price { font-size: 1.9rem; font-weight: 800; color: var(--accent-text); margin: 0.35rem 0; }
+    .sku {
+      font-family: monospace;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+    }
+    .tag {
+      display: inline-block;
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 99px;
+      margin-bottom: 0.4rem;
+    }
+    .card ul { margin: 0.75rem 0 0 1.1rem; color: var(--text-secondary); font-size: 0.93rem; }
+    .card li { margin-bottom: 0.35rem; }
+    .featured { border: 2px solid var(--accent); }
+    footer {
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      margin-top: 3rem;
+      padding: 1.75rem 1.25rem;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+    }
+    footer nav { justify-content: center; margin-bottom: 0.75rem; }
+    footer p { font-size: 0.88rem; color: var(--text-muted); }
+    @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="./index.html">Watch<span>MyPet</span></a>
+      <nav>
+        <a href="./index.html">Home</a>
+        <a href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./delete-account.html">Delete Account</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Calm, Organized Care for Every Pet &amp; Home</h1>
+        <p>WatchMyPet by <strong>Seahawk Flats LLC</strong> keeps daily feeding logs, health records, medication reminders, and no-login sitter handoffs in one reliable place.</p>
+        <a class="btn" href="#pricing">View Pricing</a>
+        <a class="btn secondary" href="./support.html">Support Center</a>
+      </div>
+      <div><img src="./hero.jpg" alt="WatchMyPet pet care overview" /></div>
+    </section>
+    <section>
+      <h2>Core Features</h2>
+      <div class="grid">
+        <div class="card"><h3>Uncapped Free Daily Care &amp; Notes</h3><p>Log unlimited meals, walks, potty breaks, and daily notes for free—no daily caps or paywalls on essential routines.</p></div>
+        <div class="card"><h3>Health Records &amp; Medication Reminders</h3><p>Track vaccinations, vet visits, allergies, prescriptions, and timely medication reminders in one timeline.</p></div>
+        <div class="card"><h3>No-Login Sitter Pass</h3><p>Share clear care instructions with a pet sitter via a revocable link—no app download or sitter account required.</p></div>
+        <div class="card"><h3>WatchMyHouse Add-On</h3><p>Keep house-sitting notes, mail, plants, alarm codes, and home routines organized alongside your pets.</p></div>
+      </div>
+    </section>
+    <section id="pricing">
+      <h2>Simple, Transparent Pricing</h2>
+      <div class="grid">
+        <div class="card"><span class="tag">Always Free</span><h3>Free Forever</h3><div class="price">$0</div><p>No credit card required.</p><ul><li>Uncapped daily care logs &amp; notes</li><li>Core pet profile &amp; routines</li><li>No forced ads or tracking</li></ul></div>
+        <div class="card featured"><span class="tag">One-Time Pass</span><h3>30-Day Trip Pass</h3><div class="price">$5.99</div><p>One-time, non-renewing purchase.<br /><span class="sku">watchmypet_trip_pass_30d</span></p><ul><li>Full Premium access for 30 days</li><li>No auto-renewal or surprise charges</li><li>Stackable (+30 days per purchase)</li></ul></div>
+        <div class="card"><span class="tag">Best Value</span><h3>Annual Premium</h3><div class="price">$24.99/yr</div><p>Auto-renewing annual subscription.<br /><span class="sku">watchmypet_premium_annual</span></p><ul><li>Everything in Trip Pass year-round</li><li>Household Shared Premium</li><li>Cancel anytime in store settings</li></ul></div>
+      </div>
+    </section>
+    <section>
+      <div class="card">
+        <h2>Helpful Links</h2>
+        <p>Need help or reviewing store disclosures? Visit our <a href="./support.html">Support Center</a>, <a href="./privacy.html">Privacy Policy</a>, <a href="./terms.html">Terms of Service &amp; IAP Disclosures</a>, or <a href="./delete-account.html">Account &amp; Data Deletion</a> page.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <nav>
+      <a href="./index.html">Home</a>
+      <a href="./support.html">Support</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms</a>
+      <a href="./delete-account.html">Delete Account</a>
+    </nav>
+    <p>&copy; 2026 Seahawk Flats LLC &middot; WatchMyPet (<code>com.watchmypet.app</code>) &middot; Maryland, United States</p>
+  </footer>
+</body>
+</html>
