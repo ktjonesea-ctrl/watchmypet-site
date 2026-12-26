@@ -168,7 +168,7 @@
           <input
             id="search-input"
             type="text"
-            placeholder="Search Sitter Pass links, 14-Day Trip Handoff Pass, Restore Purchases, CareCircle, delete account..."
+            placeholder="Search Sitter Pass links, 14-Day Sitter Pass, Restore Purchases, CareCircle, delete account..."
             class="w-full pl-10 pr-20 py-2.5 rounded-xl text-sm focus:outline-none"
             style="background-color: var(--bg-subtle); border: 1px solid var(--border-color); color: var(--text-primary);"
           />
@@ -185,7 +185,7 @@
         <div id="category-pills" class="flex flex-wrap gap-2">
           <button type="button" data-category="all" class="px-3 py-1.5 rounded-full text-xs border transition" style="border-color: var(--border-color);">All Topics</button>
           <button type="button" data-category="sitter-pass" class="px-3 py-1.5 rounded-full text-xs border transition" style="border-color: var(--border-color);">Sitter Pass &amp; CareCrew</button>
-          <button type="button" data-category="billing" class="px-3 py-1.5 rounded-full text-xs border transition" style="border-color: var(--border-color);">14-Day Trip Handoff Pass &amp; Billing</button>
+          <button type="button" data-category="billing" class="px-3 py-1.5 rounded-full text-xs border transition" style="border-color: var(--border-color);">14-Day Sitter Pass &amp; Billing</button>
           <button type="button" data-category="app-sync" class="px-3 py-1.5 rounded-full text-xs border transition" style="border-color: var(--border-color);">Checklists &amp; Sync</button>
           <button type="button" data-category="account" class="px-3 py-1.5 rounded-full text-xs border transition" style="border-color: var(--border-color);">Account &amp; Privacy</button>
         </div>
@@ -294,7 +294,7 @@
             <label for="ticket-topic-select" class="block text-xs font-semibold mb-1">Issue Category</label>
             <select id="ticket-topic-select" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm" style="background-color: var(--bg-subtle); border: 1px solid var(--border-color); color: var(--text-primary);">
               <option value="Active Trip - Sitter Pass Link Issue (Urgent)">Active Trip - Sitter Pass Issue (Urgent)</option>
-              <option value="Restore Purchases / Unlock 14-Day Trip Handoff Pass">Restore Purchases / Unlock Pass</option>
+              <option value="Restore Purchases / Unlock 14-Day Sitter Pass">Restore Purchases / Unlock Pass</option>
               <option value="Billing, Cancellation or Refund Question">Billing, Cancellation or Refund</option>
               <option value="Account & Data Deletion Request">Account &amp; Data Deletion</option>
               <option value="Checklist Sync or App Bug Report">Checklist Sync or Bug Report</option>
@@ -360,7 +360,7 @@
     </div>
 
     <div id="ai-quick-prompts" class="px-3.5 py-2.5 border-b flex flex-wrap gap-1.5 flex-none" style="border-color: var(--border-color); background-color: var(--bg-subtle);">
-      <button type="button" data-prompt="Does the 14-Day Trip Handoff Pass auto-renew or do I need to cancel it?" class="px-2.5 py-1 rounded-full text-[11px] font-medium surface-card hover:opacity-90 transition">Does 14-Day Trip Pass auto-renew?</button>
+      <button type="button" data-prompt="Does the 14-Day Sitter Pass auto-renew or do I need to cancel it?" class="px-2.5 py-1 rounded-full text-[11px] font-medium surface-card hover:opacity-90 transition">Does 14-Day Sitter Pass auto-renew?</button>
       <button type="button" data-prompt="My sitter can't open the Sitter Pass link while I'm traveling. How do we fix it fast?" class="px-2.5 py-1 rounded-full text-[11px] font-medium surface-card hover:opacity-90 transition">Sitter link won't open</button>
       <button type="button" data-prompt="What is the difference between a Sitter Pass and inviting someone to CareCrew?" class="px-2.5 py-1 rounded-full text-[11px] font-medium surface-card hover:opacity-90 transition">Sitter Pass vs. CareCrew</button>
       <button type="button" data-prompt="How do I delete my WatchMyPet account and data?" class="px-2.5 py-1 rounded-full text-[11px] font-medium surface-card hover:opacity-90 transition">Delete account</button>
@@ -414,12 +414,12 @@
       },
       {
         id: 'restore-pass',
-        title: 'Bought 14-Day Trip Handoff Pass or Unlimited Yearly, features still locked',
+        title: 'Bought 14-Day Sitter Pass or Unlimited Yearly, features still locked',
         badge: 'Billing & Sync',
         urgent: false,
         role: 'owner',
         category: 'billing',
-        ticketTopic: 'Restore Purchases / Unlock 14-Day Trip Handoff Pass',
+        ticketTopic: 'Restore Purchases / Unlock 14-Day Sitter Pass',
         summary: 'Sync your Apple App Store, Google Play, or web entitlement immediately:',
         steps: [
           'Open WatchMyPet and tap the top-right Settings (⚙) gear icon.',
@@ -429,16 +429,16 @@
       },
       {
         id: 'trip-renewal',
-        title: 'Check if 14-Day Trip Handoff Pass auto-renews',
+        title: 'Check if 14-Day Sitter Pass auto-renews',
         badge: 'One-Time Pass',
         urgent: false,
         role: 'owner',
         category: 'billing',
         ticketTopic: 'Billing, Cancellation or Refund Question',
-        summary: 'The 14-Day Trip Handoff Pass ($4.99) is a single non-renewing unlock — never a recurring subscription:',
+        summary: 'The 14-Day Sitter Pass ($4.99) is a single non-renewing unlock — never a recurring subscription:',
         steps: [
-          'Confirm on your receipt that you purchased the 14-Day Trip Handoff Pass ($4.99) (not Unlimited Yearly ($24.99/yr)).',
-          'Enjoy Sitter Passes, WatchMyHouse checklists & House Info, and CareCircle sharing for 14 days (+24-hour flight buffer) — it expires automatically with $0 recurring charge.',
+          'Confirm on your receipt that you purchased the 14-Day Sitter Pass ($4.99) (not Unlimited Yearly ($24.99/yr)).',
+          'Enjoy Sitter Passes, WatchMyHouse checklists & House Info, and CareCircle sharing for 14 days (+24-hour travel buffer) — it expires automatically with $0 recurring charge.',
           'Know that all Everyday Care pet profiles (Care & Food, Contacts, Health) stay saved free for your next trip.'
         ]
       },
@@ -495,14 +495,14 @@
         role: 'owner',
         category: 'billing',
         q: 'Why is Everyday Care free? Do you sell pet data or show ads?',
-        a: 'Free ($0) is free forever with zero ads and zero selling of personal data: you get full solo WatchMyPet and WatchMyHouse setup, CareChat, Loose-Pet Alerts, helping neighbors in any CareCircle for free, and 2 structured 1-day CareCircle requests per month. When you travel or want year-round household sync, pick up a one-time 14-Day Trip Handoff Pass ($4.99, +24h flight buffer, non-renewing) or Unlimited Yearly ($24.99/yr).'
+        a: 'Free ($0) is free forever with zero ads and zero selling of personal data: you get full solo WatchMyPet and WatchMyHouse setup, CareChat, Loose-Pet Alerts, helping neighbors in any CareCircle for free, and 2 structured 1-day CareCircle requests per month. When you travel or want year-round household sync, pick up a one-time 14-Day Sitter Pass ($4.99, +24h travel buffer, non-renewing) or Unlimited Yearly ($24.99/yr).'
       },
       {
         id: 'faq-trip-vs-annual',
         role: 'owner',
         category: 'billing',
-        q: 'What is the difference between the 14-Day Trip Handoff Pass ($4.99) and Unlimited Yearly ($24.99/yr)?',
-        a: 'The 14-Day Trip Handoff Pass ($4.99) is a one-time, non-renewing purchase for a trip: it unlocks multi-day CareCircle shift requests, no-login Live Sitter Pass web links, and shared WatchMyHouse checklists for 14 days plus a 24-hour flight-delay buffer, then expires automatically with $0 recurring charge. Unlimited Yearly ($24.99/yr) adds year-round multi-user household sync (covering your whole household) plus unlimited CareCircle requests and Live Sitter Passes all year, and can be canceled anytime in store settings.'
+        q: 'What is the difference between the 14-Day Sitter Pass ($4.99) and Unlimited Yearly ($24.99/yr)?',
+        a: 'The 14-Day Sitter Pass ($4.99) is a one-time, non-renewing purchase for a trip: it unlocks multi-day CareCircle shift requests, no-login Live Sitter Pass web links, and shared WatchMyHouse checklists for 14 days plus a 24-hour travel buffer, then expires automatically with $0 recurring charge. Unlimited Yearly ($24.99/yr) adds year-round multi-user household sync (covering your whole household) plus unlimited CareCircle requests and Live Sitter Passes all year, and can be canceled anytime in store settings.'
       },
       {
         id: 'faq-sitter-no-app',
@@ -743,7 +743,7 @@
         return `You have already tried all 3 quick steps for "${guide.title}"! Click "Still stuck? Email Support" to send your pre-filled diagnostic ticket directly to seahawkflats@gmail.com so Kara can check your account.`;
       }
       if (/auto.?renew|cancel.*trip|trip.*cancel|recurring|one.?time|30.?day/.test(q) && !/refund/.test(q)) {
-        return 'Good news: the 14-Day Trip Handoff Pass ($4.99) is a one-time purchase, not a recurring subscription. It unlocks multi-day CareCircle shift requests, no-login Live Sitter Passes, and shared WatchMyHouse checklists for 14 days plus a 24-hour flight buffer, then expires automatically with $0 recurring charge and nothing to cancel. All of your pet profiles, house notes, and Free tools stay saved for your next trip.';
+        return 'Good news: the 14-Day Sitter Pass ($4.99) is a one-time purchase, not a recurring subscription. It unlocks multi-day CareCircle shift requests, no-login Live Sitter Passes, and shared WatchMyHouse checklists for 14 days plus a 24-hour travel buffer, then expires automatically with $0 recurring charge and nothing to cancel. All of your pet profiles, house notes, and Free tools stay saved for your next trip.';
       }
       if (/refund|money back|charged twice|double charge/.test(q)) {
         return 'Refunds follow the store where you checked out:\n1. Apple App Store (iOS): Apple processes all iOS payments directly — request a refund at https://reportaproblem.apple.com (and turn off Unlimited Yearly renewal under iPhone Settings -> [Your Name] -> Subscriptions -> WatchMyPet).\n2. Google Play or Web Checkout: Click Email Support at the top to send your account email and Google Play Order ID (GPA.xxxx) to seahawkflats@gmail.com so our team can review it.';
@@ -755,7 +755,7 @@
         return 'To fix a Sitter Pass link right away:\n1. Have your sitter open the link directly in Safari or Chrome (not inside an SMS text preview).\n2. Open WatchMyPet -> tap People (CareCrew) -> check under Active Passes that the pass has not expired.\n3. Tap "+ New Pass" in People (CareCrew) to generate and text a fresh link in seconds. If you are currently traveling and still stuck, click Email Support above to send an urgent ticket to seahawkflats@gmail.com.';
       }
       if (/restore|still locked|paid|unlock|bought|purchased/.test(q)) {
-        return 'To unlock your 14-Day Trip Handoff Pass ($4.99) or Unlimited Yearly ($24.99/yr) right after purchase:\n1. Open WatchMyPet and tap the top-right Settings (⚙) gear.\n2. Tap "Restore Purchases" while signed into the same Apple ID or Google Play account used at checkout.\n3. Pull down once on your checklist to refresh. Still locked? Send your account email via Email Support (seahawkflats@gmail.com).';
+        return 'To unlock your 14-Day Sitter Pass ($4.99) or Unlimited Yearly ($24.99/yr) right after purchase:\n1. Open WatchMyPet and tap the top-right Settings (⚙) gear.\n2. Tap "Restore Purchases" while signed into the same Apple ID or Google Play account used at checkout.\n3. Pull down once on your checklist to refresh. Still locked? Send your account email via Email Support (seahawkflats@gmail.com).';
       }
       if (/delete|remove account|erase|gdpr|privacy/.test(q)) {
         return 'You can permanently delete your WatchMyPet account, pet profiles, photos, and household data anytime in the app under Settings (⚙) -> Delete Account (if you have an active Apple or Google Play Unlimited Yearly ($24.99/yr) subscription, remember to also cancel auto-renewal in your phone Subscriptions settings). If you already uninstalled the app, visit delete-account.html or email seahawkflats@gmail.com from your registered email address.';
@@ -767,7 +767,7 @@
         return 'For pet meds and vet info, tap Pets (WatchMyPet) -> Pets pill -> tap your pet to see Care & Food, Contacts, and Health. For Wi-Fi, trash days, thermostat, and lockup notes, tap House (WatchMyHouse) -> House Info. To view completed past tasks and upcoming routines, tap the Calendar schedule icon in the top header.';
       }
       if (/free|price|cost|annual|yearly|trip pass|how much/.test(q)) {
-        return 'WatchMyPet Free ($0) includes solo WatchMyPet & WatchMyHouse setup, CareChat, Loose-Pet Alerts, helping neighbors in any CareCircle for free, and 2 structured 1-day CareCircle requests/month (with zero ads). Paid options are just two simple choices: 1) 14-Day Trip Handoff Pass ($4.99 one-time, +24h flight buffer, non-renewing), or 2) Unlimited Yearly ($24.99/yr for multi-user household sync and unlimited CareCircle requests & Live Sitter Passes).';
+        return 'WatchMyPet Free ($0) includes solo WatchMyPet & WatchMyHouse setup, CareChat, Loose-Pet Alerts, helping neighbors in any CareCircle for free, and 2 structured 1-day CareCircle requests/month (with zero ads). Paid options are just two simple choices: 1) 14-Day Sitter Pass ($4.99 one-time, +24h travel buffer, non-renewing), or 2) Unlimited Yearly ($24.99/yr for multi-user household sync and unlimited CareCircle requests & Live Sitter Passes).';
       }
       return 'I want to make sure you get an exact answer for your account. Try the 60-Second Guided Troubleshooter on this page, or click "Email Support" at the top to send your details directly to seahawkflats@gmail.com and WatchMyPet Support will help you right away.';
     }
@@ -816,7 +816,7 @@
       const container = document.getElementById('ai-messages');
       container.innerHTML = '';
       appendChatMessage(
-        "Hi! I'm the WatchMyPet Support Assistant. Ask me anything about Live Sitter Passes, CareCircle swaps, the 14-Day Trip Handoff Pass ($4.99), Unlimited Yearly ($24.99/yr), WatchMyHouse, refunds, or deleting your account — or check off steps in the 60-Second Guided Troubleshooter!",
+        "Hi! I'm the WatchMyPet Support Assistant. Ask me anything about Live Sitter Passes, CareCircle swaps, the 14-Day Sitter Pass ($4.99), Unlimited Yearly ($24.99/yr), WatchMyHouse, refunds, or deleting your account — or check off steps in the 60-Second Guided Troubleshooter!",
         'ai'
       );
     }
