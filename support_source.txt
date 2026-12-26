@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WatchMyPet Help &amp; Support — Sitter Guide, Live Lists, Chat</title>
+  <meta name="description" content="WatchMyPet Help &amp; Support — Instant troubleshooting for Sitter Links, Your CareCrew, private House Access, CareChat, 14-Day Sitter Pass ($4.99), and account help." />
+  <meta property="og:title" content="WatchMyPet Help &amp; Support" />
+  <meta property="og:description" content="Share pet sitter instructions, live checklists &amp; chat. Instant troubleshooting for pet owners, CareCrew neighbors, and sitters." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./apple-touch-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --sidebar-width: 380px;
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #0D50BA;
+      --accent-btn: #0D50BA;
+      --accent-soft: #DCEBFF;
+      --accent-border: rgba(13, 80, 186, 0.22);
+      --accent-text: #0D50BA;
+      --check-green: #10b981;
+      --check-green-soft: #ecfdf5;
+      --warn-amber-bg: #fffbeb;
+      --warn-amber-border: #fde68a;
+      --warn-amber-text: #92400e;
+    }
+    html.dark {
+      --bg-page: #070B12;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --border-color: #1f2937;
+      --border-strong: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #7AA2F7;
+      --accent-btn: #3962AE;
+      --accent-soft: rgba(122, 162, 247, 0.14);
+      --accent-border: rgba(148, 190, 255, 0.34);
+      --accent-text: #88B4FF;
+      --check-green: #10b981;
+      --check-green-soft: rgba(16, 185, 129, 0.14);
+      --warn-amber-bg: rgba(245, 158, 11, 0.12);
+      --warn-amber-border: rgba(245, 158, 11, 0.35);
+      --warn-amber-text: #fcd34d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .surface-card { background-color: var(--bg-surface); border: 1px solid var(--border-color); }
+    .subtle-box { background-color: var(--bg-subtle); border: 1px solid var(--border-color); }
+    .app-header {
+      position: fixed; top: 0; left: 0; right: 0; height: 64px; z-index: 40;
+      background-color: var(--bg-surface); border-bottom: 1px solid var(--border-color);
+    }
+    .main-workspace { padding-top: 64px; min-height: 100vh; transition: margin-right 0.2s ease; }
+    @media (min-width: 900px) {
+      body.sidebar-open .main-workspace { margin-right: var(--sidebar-width); }
+    }
+    .ai-sidebar {
+      position: fixed; top: 64px; right: 0; bottom: 0; width: var(--sidebar-width);
+      background-color: var(--bg-surface); border-left: 1px solid var(--border-color);
+      display: flex; flex-direction: column; z-index: 35;
+      transform: translateX(0); transition: transform 0.22s ease;
+    }
+    .ai-sidebar.collapsed { transform: translateX(100%); }
+    @media (max-width: 899px) {
+      .ai-sidebar { width: 100vw; border-left: none; }
+      .resize-handle { display: none !important; }
+    }
+    .resize-handle {
+      position: absolute; top: 0; left: -3px; bottom: 0; width: 6px;
+      cursor: col-resize; z-index: 45; background: transparent;
+    }
+    .resize-handle:hover, .resize-handle:focus, .resize-handle.dragging {
+      background-color: var(--accent); outline: none;
+    }
+    .chat-messages { flex: 1; min-height: 0; overflow-y: auto; }
+    .msg-bubble { white-space: pre-wrap; word-break: break-word; line-height: 1.5; font-size: 0.875rem; }
+    .msg-user {
+      background-color: var(--accent-btn); color: #ffffff; border-radius: 16px 16px 4px 16px;
+      align-self: flex-end; max-width: 86%; padding: 10px 14px;
+    }
+    .msg-ai {
+      background-color: var(--bg-subtle); color: var(--text-primary); border: 1px solid var(--border-color);
+      border-radius: 16px 16px 16px 4px; align-self: flex-start; max-width: 90%; padding: 11px 14px;
+    }
+    .msg-system {
+      background-color: var(--warn-amber-bg); color: var(--warn-amber-text);
+      border: 1px solid var(--warn-amber-border); border-radius: 12px; padding: 10px 12px; font-size: 0.8125rem;
+    }
+    .check-circle {
+      width: 22px; height: 22px; border-radius: 9999px; border: 2px solid var(--border-strong);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.15s ease;
+    }
+    .check-circle.checked { background-color: var(--check-green); border-color: var(--check-green); color: #ffffff; }
+    .pill-active {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      border-width: 2px;
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+    .no-select { user-select: none; }
+  </style>
+</head>
+<body class="sidebar-open">
+  <header id="app-header" class="app-header px-3 sm:px-5 flex items-center justify-between gap-2">
+    <a href="./index.html" class="flex items-center gap-2.5 min-w-0 no-underline" style="color: inherit;">
+      <img
+        id="brand-app-icon"
+        src="./apple-touch-icon-180.png"
+        alt="WatchMyPet"
+        class="w-9 h-9 rounded-xl object-cover flex-shrink-0 shadow-sm"
+        style="border: 1px solid var(--accent-border);"
+      />
+      <div id="brand-fallback-icon" class="hidden w-9 h-9 rounded-xl items-center justify-center flex-shrink-0" style="background-color: var(--accent-soft); border: 1px solid var(--accent-border);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 10.5L12 3L21 10.5V19.5C21 20.3284 20.3284 21 19.5 21H4.5C3.67157 21 3 20.3284 3 19.5V10.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);" />
+          <circle cx="9.2" cy="12.2" r="1.15" fill="currentColor" style="color: var(--accent);" />
+          <circle cx="12" cy="11.1" r="1.15" fill="currentColor" style="color: var(--accent);" />
+          <circle cx="14.8" cy="12.2" r="1.15" fill="currentColor" style="color: var(--accent);" />
+          <path d="M9.6 15.8C9.6 14.55 10.67 13.7 12 13.7C13.33 13.7 14.4 14.55 14.4 15.8C14.4 16.75 13.65 17.3 12 17.3C10.35 17.3 9.6 16.75 9.6 15.8Z" fill="currentColor" style="color: var(--accent);" />
+        </svg>
+      </div>
+      <div class="truncate">
+        <div class="flex items-center gap-2">
+          <span class="font-extrabold text-sm sm:text-base tracking-tight">WatchMyPet</span>
+          <span class="text-xs px-2 py-0.5 rounded-full font-semibold hidden sm:inline-block" style="background-color: var(--accent-soft); color: var(--accent-text);">Help &amp; Support</span>
+        </div>
+        <p class="text-[11px] truncate hidden md:block" style="color: var(--text-muted);">Share pet sitter instructions, live checklists &amp; chat.</p>
+      </div>
+    </a>
+
+    <nav class="flex items-center gap-1 p-1 rounded-xl" style="background-color: var(--bg-subtle); border: 1px solid var(--border-color);" aria-label="Support views">
+      <button id="nav-web-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Help Center</button>
+      <button id="nav-ticket-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Email Support</button>
+    </nav>
+
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <div class="flex items-center p-0.5 rounded-lg text-xs" style="background-color: var(--bg-subtle); border: 1px solid var(--border-color);" role="group" aria-label="Color theme">
+        <button id="theme-light-btn" type="button" class="px-2 py-1 rounded-md font-medium transition">Light</button>
+        <button id="theme-dark-btn" type="button" class="px-2 py-1 rounded-md font-medium transition">Dark</button>
+      </div>
+      <button id="toggle-ai-header-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition" style="background-color: var(--accent-btn); color: #ffffff;">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        <span class="hidden sm:inline">AI Support</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-workspace" class="main-workspace">
+    <section id="view-web" class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+      <div class="surface-card rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full mb-2" style="background-color: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent-border);">
+              Sitter Guide • Live Lists • Chat
+            </span>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">How can we help care go smoothly today?</h1>
+            <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">
+              Quick fixes across <strong>Pets · House · Chat · Circle</strong> for pet owners, CareCrew neighbors, and sitters.
+            </p>
+          </div>
+          <div id="role-filter-group" class="flex items-center gap-1 p-1 rounded-xl self-start" style="background-color: var(--bg-subtle); border: 1px solid var(--border-color);">
+            <button type="button" data-role="all" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition">All</button>
+            <button type="button" data-role="owner" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition">Pet Owner</button>
+            <button type="button" data-role="sitter" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition">Sitter / Crew</button>
+          </div>
+        </div>
+
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2" style="color: var(--text-muted);"></i>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search Sitter Links, Your CareCrew, door codes, CareChat, 14-Day Sitter Pass, Fridge Booklet..."
+            class="w-full pl-10 pr-20 py-2.5 rounded-xl text-sm focus:outline-none"
+            style="background-color: var(--bg-subtle); border: 1px solid var(--border-color); color: var(--text-primary);"
+          />
+          <button
+            id="clear-search-btn"
+            type="button"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-1 rounded-md text-xs font-medium"
+            style="background-color: var(--bg-surface); color: var(--text-secondary); border: 1px solid var(--border-color);"
+          >
+            Clear
+          </button>
+        </div>
+
+        <div id="category-pills" class="flex flex-wrap gap-2">
+          <button type="button" data-category="all" class="px-3 py-1.5 rounded-full text-xs border transition" style="border-color: var(--border-color);">All Topics</button>
+          <button type="button" data-category="sitter-pass" class="px-3 py-1.5 rounded-full text-xs border transition" style="border-color: var(--border-color);">Your CareCrew &amp; Sitter Links</button>
+          <button type="button" data-category="house-access" class="px-3 py-1.5 rounded-full text-xs border transition" style="border-color: var(--border-color);">Private House Access &amp; Pay</button>
+          <button type="button" data-category="billing" class="px-3 py-1.5 rounded-full text-xs border transition" style="border-color: var(--border-color);">14-Day Sitter Pass &amp; Plans</button>
+          <button type="button" data-category="app-sync" class="px-3 py-1.5 rounded-full text-xs border transition" style="border-color: var(--border-color);">CareChat, Lists &amp; Booklet</button>
+          <button type="button" data-category="account" class="px-3 py-1.5 rounded-full text-xs border transition" style="border-color: var(--border-color);">Account &amp; Privacy</button>
+        </div>
+      </div>
+
+      <div class="surface-card rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold tracking-tight">60-Second Guided Troubleshooter</h2>
+            <p class="text-xs" style="color: var(--text-muted);">Pick a topic and check off each quick fix. Green checkmarks track what you have already tried.</p>
+          </div>
+          <span id="guide-progress-text" class="text-xs font-semibold px-2.5 py-1 rounded-full self-start sm:self-center" style="background-color: var(--bg-subtle); color: var(--text-secondary);">
+            0 of 3 steps checked
+          </span>
+        </div>
+
+        <div id="guide-selector" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+
+        <div class="subtle-box rounded-xl p-4 space-y-3.5" style="border: 2px solid var(--accent-border);">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 id="guide-title" class="font-bold text-sm sm:text-base"></h3>
+            <span id="guide-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full"></span>
+          </div>
+          <p id="guide-summary" class="text-xs sm:text-sm" style="color: var(--text-secondary);"></p>
+          <div id="guide-steps-list" class="space-y-2"></div>
+          <div id="guide-status-banner" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-medium flex items-center gap-2" style="background-color: var(--check-green-soft); color: var(--check-green); border: 1px solid rgba(16, 185, 129, 0.35);">
+            <span>✓</span>
+            <span>Marked as resolved! Your CareCrew and checklists are good to go.</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button id="guide-resolved-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5" style="background-color: var(--bg-surface); border: 1px solid var(--border-strong); color: var(--text-primary);">
+              <span style="color: var(--check-green);">✓</span> That fixed it
+            </button>
+            <button id="guide-ask-ai-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5" style="background-color: var(--accent-btn); color: #ffffff;">
+              <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Ask AI Assistant with my steps
+            </button>
+            <button id="guide-escalate-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5" style="background-color: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-secondary);">
+              <i data-lucide="mail" class="w-3.5 h-3.5"></i> Still stuck? Email Support
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="surface-card rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold tracking-tight">Frequently Asked Questions</h2>
+          <span id="faq-count-label" class="text-xs font-medium" style="color: var(--text-muted);"></span>
+        </div>
+        <div id="faq-list" class="space-y-2.5"></div>
+        <div id="faq-empty-state" class="hidden subtle-box rounded-xl p-6 text-center space-y-2">
+          <p class="text-sm font-semibold">No matching FAQ articles found</p>
+          <p class="text-xs" style="color: var(--text-muted);">Ask the WatchMyPet AI Assistant in the sidebar or reset your search filters.</p>
+          <button id="faq-reset-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold" style="background-color: var(--accent-btn); color: #ffffff;">Reset Filters</button>
+        </div>
+      </div>
+
+      <footer class="pt-2 pb-8 text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" style="color: var(--text-muted);">
+        <div>
+          WatchMyPet · Operated by <span class="font-medium" style="color: var(--text-secondary);">Seahawk Flats LLC</span> (Maryland, USA) · <a href="mailto:seahawkflats@gmail.com" class="underline">seahawkflats@gmail.com</a>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="./index.html" class="hover:underline">Home</a>
+          <a href="./privacy.html" class="hover:underline">Privacy Policy</a>
+          <a href="./terms.html" class="hover:underline">Terms of Service</a>
+          <a href="./delete-account.html" class="hover:underline">Delete Account</a>
+        </div>
+      </footer>
+    </section>
+
+    <section id="view-ticket" class="hidden max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
+      <div class="surface-card rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full mb-2" style="background-color: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent-border);">
+            Direct Support · WatchMyPet &amp; WatchMyHouse
+          </span>
+          <h2 class="text-xl font-bold tracking-tight">Contact Customer Support</h2>
+          <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">
+            Build a quick diagnostic note for <strong>seahawkflats@gmail.com</strong> so we can help with Sitter Links, CareCrew sharing, plans, or account requests fast.
+          </p>
+        </div>
+
+        <div id="ticket-p0-alert" class="hidden rounded-xl p-3.5 text-xs space-y-1" style="background-color: var(--warn-amber-bg); border: 1px solid var(--warn-amber-border); color: var(--warn-amber-text);">
+          <div class="font-bold">Priority P0 — Active Trip / Sitter Link Emergency</div>
+          <div>Quick check while waiting: In the app, open <strong>Circle (Your CareCrew)</strong>, make sure your helper's switch is set to <strong>Sharing</strong> (not Paused), and ask your sitter to open their Sitter Link directly in Safari or Chrome.</div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="ticket-role-select" class="block text-xs font-semibold mb-1">I am a</label>
+            <select id="ticket-role-select" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm" style="background-color: var(--bg-subtle); border: 1px solid var(--border-color); color: var(--text-primary);">
+              <option value="Pet / Home Owner">Pet / Home Owner</option>
+              <option value="Hired Sitter">Hired Sitter</option>
+              <option value="CareCrew Neighbor / Family">CareCrew Neighbor / Family</option>
+            </select>
+          </div>
+          <div>
+            <label for="ticket-platform-select" class="block text-xs font-semibold mb-1">App &amp; Device</label>
+            <select id="ticket-platform-select" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm" style="background-color: var(--bg-subtle); border: 1px solid var(--border-color); color: var(--text-primary);">
+              <option value="WatchMyPet — iPhone (App Store)">WatchMyPet — iPhone (App Store)</option>
+              <option value="WatchMyPet — Android (Google Play)">WatchMyPet — Android (Google Play)</option>
+              <option value="Mobile Web Browser (Sitter Link)">Mobile Web Browser (Sitter Link)</option>
+              <option value="WatchMyHouse — Standalone App">WatchMyHouse — Standalone App</option>
+            </select>
+          </div>
+          <div>
+            <label for="ticket-topic-select" class="block text-xs font-semibold mb-1">Issue Category</label>
+            <select id="ticket-topic-select" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm" style="background-color: var(--bg-subtle); border: 1px solid var(--border-color); color: var(--text-primary);">
+              <option value="Active Trip - Sitter Link or House Access (Urgent)">Active Trip - Sitter Link / Access (Urgent)</option>
+              <option value="Restore Purchases / Unlock 14-Day Sitter Pass">Restore Purchases / Unlock Pass</option>
+              <option value="Plans, Cancellation or Store Refund">Plans, Cancellation or Refund</option>
+              <option value="Account & Data Deletion Request">Account &amp; Data Deletion</option>
+              <option value="CareChat, Checklist Sync or Bug Report">CareChat, Sync or Bug Report</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="ticket-email-input" class="block text-xs font-semibold mb-1">Account Email</label>
+            <input id="ticket-email-input" type="email" placeholder="you@example.com" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm" style="background-color: var(--bg-subtle); border: 1px solid var(--border-color); color: var(--text-primary);" />
+          </div>
+          <div>
+            <label for="ticket-order-input" class="block text-xs font-semibold mb-1">Google Play Order ID (optional, e.g. GPA.xxxx)</label>
+            <input id="ticket-order-input" type="text" placeholder="Optional receipt or GPA order ID" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm" style="background-color: var(--bg-subtle); border: 1px solid var(--border-color); color: var(--text-primary);" />
+          </div>
+        </div>
+
+        <div>
+          <label for="ticket-notes-input" class="block text-xs font-semibold mb-1">What happened?</label>
+          <textarea id="ticket-notes-input" rows="3" placeholder="Include any error message or steps you already tried..." class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm" style="background-color: var(--bg-subtle); border: 1px solid var(--border-color); color: var(--text-primary);"></textarea>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold" style="color: var(--text-secondary);">Ready-to-Send Support Summary</span>
+            <button id="reset-ticket-btn" type="button" class="text-xs underline" style="color: var(--text-muted);">Clear form</button>
+          </div>
+          <pre id="ticket-preview-box" class="subtle-box rounded-xl p-3.5 text-xs whitespace-pre-wrap font-mono overflow-x-auto" style="color: var(--text-secondary);"></pre>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <button id="copy-ticket-btn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition" style="background-color: var(--accent-btn); color: #ffffff;">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Ticket Summary
+          </button>
+          <a id="mailto-ticket-btn" href="mailto:seahawkflats@gmail.com" class="px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition" style="background-color: var(--bg-subtle); border: 1px solid var(--border-strong); color: var(--text-primary);">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i> Open in Email App
+          </a>
+          <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 rounded-xl text-xs font-medium underline" style="color: var(--text-secondary);">
+            Apple iOS Refunds (reportaproblem.apple.com)
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="ai-sidebar" class="ai-sidebar" aria-label="WatchMyPet AI Support Assistant">
+    <div id="ai-resize-handle" class="resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize AI support assistant" tabindex="0"></div>
+    <div class="px-4 py-3 border-b flex items-center justify-between gap-2 flex-none" style="border-color: var(--border-color);">
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full" style="background-color: var(--check-green);"></span>
+          <h2 class="font-bold text-sm truncate">WatchMyPet AI Support</h2>
+        </div>
+        <p id="ai-context-pill" class="text-[11px] truncate" style="color: var(--text-muted);">Instant help across Pets · House · Chat · Circle</p>
+      </div>
+      <div class="flex items-center gap-1 flex-shrink-0">
+        <button id="ai-clear-btn" type="button" class="px-2 py-1 rounded-lg text-[11px] font-medium" style="background-color: var(--bg-subtle); color: var(--text-secondary);">Reset</button>
+        <button id="ai-close-btn" type="button" class="p-1.5 rounded-lg" style="background-color: var(--bg-subtle); color: var(--text-secondary);" aria-label="Collapse AI support panel">
+          <i data-lucide="panel-right-close" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="ai-quick-prompts" class="px-3.5 py-2.5 border-b flex flex-wrap gap-1.5 flex-none" style="border-color: var(--border-color); background-color: var(--bg-subtle);">
+      <button type="button" data-prompt="Does the 14-Day Sitter Pass ($4.99) auto-renew or do I need to cancel it?" class="px-2.5 py-1 rounded-full text-[11px] font-medium surface-card hover:opacity-90 transition">Does 14-Day Sitter Pass auto-renew?</button>
+      <button type="button" data-prompt="Where do I put private door codes or lockbox numbers so only one sitter sees them?" class="px-2.5 py-1 rounded-full text-[11px] font-medium surface-card hover:opacity-90 transition">Where do private door codes go?</button>
+      <button type="button" data-prompt="What is the difference between a Sitter Link and + Send CareCircle Invite?" class="px-2.5 py-1 rounded-full text-[11px] font-medium surface-card hover:opacity-90 transition">Sitter Link vs. CareCircle Invite</button>
+      <button type="button" data-prompt="Does WatchMyPet store credit cards or bank accounts for paying sitters?" class="px-2.5 py-1 rounded-full text-[11px] font-medium surface-card hover:opacity-90 transition">How do sitter payments work?</button>
+    </div>
+
+    <div id="ai-messages" class="chat-messages p-4 flex flex-col gap-3"></div>
+
+    <form id="ai-chat-form" class="p-3 border-t flex-none space-y-1.5" style="border-color: var(--border-color); background-color: var(--bg-surface);">
+      <div class="flex items-end gap-2">
+        <textarea id="ai-input" rows="2" placeholder="Ask about Sitter Links, Your CareCrew, private House Access, CareChat, or plans..." class="flex-1 px-3 py-2 rounded-xl text-xs sm:text-sm resize-none focus:outline-none" style="background-color: var(--bg-subtle); border: 1px solid var(--border-color); color: var(--text-primary);"></textarea>
+        <button id="ai-send-btn" type="submit" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-1 flex-shrink-0 transition" style="background-color: var(--accent-btn); color: #ffffff;">
+          <span>Send</span>
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+      <div class="flex items-center justify-between text-[10px]" style="color: var(--text-muted);">
+        <span>Enter to send · Shift+Enter for new line</span>
+        <span>Human help: seahawkflats@gmail.com</span>
+      </div>
+    </form>
+  </aside>
+
+  <button id="ai-reopen-btn" type="button" class="hidden fixed bottom-5 right-5 z-40 px-4 py-2.5 rounded-full shadow-lg text-xs font-semibold items-center gap-2" style="background-color: var(--accent-btn); color: #ffffff;">
+    <i data-lucide="sparkles" class="w-4 h-4"></i>
+    <span>Ask WatchMyPet AI</span>
+  </button>
+
+  <div id="app-toast" class="hidden fixed bottom-5 left-5 z-50 px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold items-center gap-2 surface-card" role="status" aria-live="polite">
+    <span style="color: var(--check-green);">✓</span>
+    <span id="app-toast-text"></span>
+  </div>
+
+  <script>
+    const SUPABASE_SUPPORT_FUNCTION_URL = '';
+
+    const GUIDES = [
+      {
+        id: 'sitter-link',
+        title: 'Sitter Link will not open or sync tasks',
+        badge: 'P0 Travel Priority',
+        urgent: true,
+        role: 'sitter',
+        category: 'sitter-pass',
+        ticketTopic: 'Active Trip - Sitter Link or House Access (Urgent)',
+        summary: 'Sitter Links open in any mobile browser with zero app download or login. Check these 3 items right away:',
+        steps: [
+          'Ask your sitter to open the Sitter Link directly in Safari or Chrome instead of an in-app SMS preview pane.',
+          'In WatchMyPet, tap Circle at the bottom (Your CareCrew) and make sure that helper is switched to "Sharing" (not Paused) with an active 14-Day Sitter Pass or Unlimited Yearly plan.',
+          'Expand their blue-bordered row in Your CareCrew to share a fresh Sitter Link in one tap.'
+        ]
+      },
+      {
+        id: 'house-access',
+        title: 'Share a door code or key spot privately with one helper',
+        badge: '1-to-1 House Access',
+        urgent: false,
+        role: 'owner',
+        category: 'house-access',
+        ticketTopic: 'Active Trip - Sitter Link or House Access (Urgent)',
+        summary: 'Keep door codes, lockboxes, and spare keys off shared House Info and printed Fridge Booklets:',
+        steps: [
+          'Tap Circle at the bottom to open Your CareCrew, then tap the helper row to expand their blue-bordered card.',
+          'Tap Edit next to "Role & House Access · Only [Name] sees this" and choose No Entry, Has Key, Door Code, Lockbox, or Hidden Key.',
+          'Flip their row switch to "Sharing" during your trip — only that specific helper can view their entry note while Sharing is active.'
+        ]
+      },
+      {
+        id: 'restore-pass',
+        title: 'Bought 14-Day Sitter Pass ($4.99) or Yearly, still locked',
+        badge: 'Restore & Sync',
+        urgent: false,
+        role: 'owner',
+        category: 'billing',
+        ticketTopic: 'Restore Purchases / Unlock 14-Day Sitter Pass',
+        summary: 'Sync your Apple App Store or Google Play entitlement in seconds:',
+        steps: [
+          'Open WatchMyPet and tap the top-right Settings (⚙) gear icon.',
+          'Tap "Restore Purchases" while signed into the exact Apple ID or Google Play account used at checkout.',
+          'Pull down once on your checklist or Circle tab to refresh your live pass status.'
+        ]
+      },
+      {
+        id: 'trip-renewal',
+        title: 'Check if 14-Day Sitter Pass ($4.99) auto-renews',
+        badge: 'One-Time · Non-Renewing',
+        urgent: false,
+        role: 'owner',
+        category: 'billing',
+        ticketTopic: 'Plans, Cancellation or Store Refund',
+        summary: 'The 14-Day Sitter Pass ($4.99) is one-time trip coverage — never a recurring subscription:',
+        steps: [
+          'Confirm on your receipt that you chose 14-Day Sitter Pass ($4.99, ONE-TIME TRIP COVERAGE · NON-RENEWING) rather than Unlimited Yearly ($24.99/yr).',
+          'Enjoy 14 days of live sitter and neighbor coverage, Sitter Links, and shared WatchMyHouse lists — it expires automatically with $0 recurring charge and nothing to cancel.',
+          'Keep all pet profiles, 30-day Care Schedule history, and 2 free CareCircle neighbor requests/month (up to 2 days each) in your Free ($0) account.'
+        ]
+      },
+      {
+        id: 'refund-cancel',
+        title: 'Cancel Unlimited Yearly ($24.99/yr) or request a refund',
+        badge: 'Apple & Google Play',
+        urgent: false,
+        role: 'owner',
+        category: 'billing',
+        ticketTopic: 'Plans, Cancellation or Store Refund',
+        summary: 'Apple App Store and Google Play manage all billing directly:',
+        steps: [
+          'Apple App Store (iOS): Request refunds directly from Apple at reportaproblem.apple.com, and cancel Unlimited Yearly at least 24h before renewal in iPhone Settings -> [Your Name] -> Subscriptions -> WatchMyPet.',
+          'Google Play (Android): Turn off Unlimited Yearly renewal in Google Play Store -> Profile -> Payments & subscriptions -> Subscriptions -> WatchMyPet.',
+          'Google Play refund review: Copy your Google Play Order ID (GPA.xxxx) from your receipt email and send it via our Email Support tab.'
+        ]
+      },
+      {
+        id: 'delete-account',
+        title: 'Delete my WatchMyPet account and data',
+        badge: 'Privacy & Store SLA',
+        urgent: false,
+        role: 'owner',
+        category: 'account',
+        ticketTopic: 'Account & Data Deletion Request',
+        summary: 'Permanently delete your login, pet profiles, photos, and CareCrew records anytime:',
+        steps: [
+          'Fastest in-app option: Tap top-right Settings (⚙) -> scroll to "Delete Account" and confirm.',
+          'If you have an active Unlimited Yearly ($24.99/yr) plan, also cancel auto-renewal in your phone Subscriptions settings (Apple and Google bill separately from app accounts).',
+          'Already uninstalled the app? Submit a request at delete-account.html or email seahawkflats@gmail.com from your registered email address.'
+        ]
+      }
+    ];
+
+    const FAQS = [
+      {
+        id: 'faq-plans',
+        role: 'owner',
+        category: 'billing',
+        q: 'What is included in Free ($0) vs. 14-Day Sitter Pass ($4.99) vs. Unlimited Yearly ($24.99/yr)?',
+        a: 'Free ($0) gives you full solo pet & house setup, 30-day Care Schedule history, multi-pet Foldable Fridge Booklet PDFs, CareChat, Loose-Pet Alerts, always-free helping for neighbors, and 2 free CareCircle neighbor requests per month (up to 2 days each) with zero ads and zero data selling. The 14-Day Sitter Pass ($4.99) is a one-time, non-renewing pass unlocking 14 days of no-login Sitter Links, shared WatchMyHouse lists, and multi-day CareCircle shifts. Unlimited Yearly ($24.99/yr) unlocks year-round multi-user household sync, unlimited CareCircle requests, and unlimited Sitter Passes.'
+      },
+      {
+        id: 'faq-house-access',
+        role: 'all',
+        category: 'house-access',
+        q: 'How do I keep door codes, lockboxes, and key spots private from other helpers or printed booklets?',
+        a: 'Shared House Info (under House -> House Info) and printed Foldable Fridge Booklet PDFs hold only general household basics like Wi-Fi and trash night. Put private entry details inside Circle (Your CareCrew) -> expand a helper card -> Edit "Role & House Access · Only [Name] sees this" (No Entry, Has Key, Door Code, Lockbox, or Hidden Key). Only that person can see their entry instructions while Sharing is turned on.'
+      },
+      {
+        id: 'faq-sitter-vs-invite',
+        role: 'all',
+        category: 'sitter-pass',
+        q: 'When should I use a Sitter Link vs. tapping "+ Send CareCircle Invite" in Your CareCrew?',
+        a: 'A Sitter Link opens right in Safari or Chrome with zero app download and zero login — great for hired sitters or quick drop-ins (and Fridge Booklet-only helpers show a simple "Nudge to try Sitter Link" first). Tap the blue "+ Send CareCircle Invite" pill when inviting trusted neighbors, friends, or family into the free WatchMyPet app so everyone stays organized with instant push notifications and 1-to-2 day neighbor favors.'
+      },
+      {
+        id: 'faq-payments',
+        role: 'all',
+        category: 'house-access',
+        q: 'Does WatchMyPet store credit cards or bank accounts for paying sitters?',
+        a: 'No — WatchMyPet never collects or stores credit cards, bank accounts, or ACH details. Inside Your CareCrew ("Sit Tally & Payment / Favor"), you can automatically tally days and completed Pet + House tasks, mark Favor vs. Paid, log thank-you notes, keep Past History neatly collapsed, or open direct external shortcuts to Venmo, Zelle, Cash App, or PayPal.'
+      },
+      {
+        id: 'faq-carechat',
+        role: 'all',
+        category: 'app-sync',
+        q: 'How do the CareChat Trip-Start Banner, emoji reactions, and Loose-Pet Alerts work?',
+        a: 'Whenever you flip helpers from Paused to Sharing in Your CareCrew, CareChat pins a silent Trip-Start Banner at the top showing live pills for everyone currently helping (updating automatically if your CareCrew changes mid-sit, without sending a fake message). Anyone helping can tap or long-press messages to add emoji reactions, sitters can leave a "Happy to help again" note at the end of a sit, and owners can post a pinned Loose-Pet Alert banner with a 1-tap Mark Found button if a pet ever slips out.'
+      },
+      {
+        id: 'faq-tabs-booklet',
+        role: 'all',
+        category: 'app-sync',
+        q: 'Where do I find medications, 30-day symptom history, task claiming, and the Foldable Fridge Booklet PDF?',
+        a: 'Swipe or tap across the 4 bottom tabs: Pets (WatchMyPet), House (WatchMyHouse), Chat (CareChat), and Circle (CareCircle). Tap a pet under Pets to view Care & Food (Dry, Wet / Canned, Raw / Fresh, Mixed), Contacts, and Health, or export a multi-pet Foldable Fridge Booklet PDF with a QR code using the All Pets toggle. Tap the top Calendar icon to view 30 days of past completed meds/tasks and claim upcoming shifts ("Covered by [Name]").'
+      },
+      {
+        id: 'faq-watchmyhouse',
+        role: 'owner',
+        category: 'app-sync',
+        q: 'Do you also support the standalone WatchMyHouse app?',
+        a: 'Yes! Standalone WatchMyHouse uses the same Your CareCrew sharing switches, private 1-to-1 House Access, CareChat Trip-Start Banner, and Free / $4.99 14-Day Sitter Pass / $24.99 Unlimited Yearly plans in a streamlined 3-tab layout (House · Chat · Circle) with House, Pets, and Plants task pills. You can reach support for either app right here or at seahawkflats@gmail.com.'
+      },
+      {
+        id: 'faq-refunds',
+        role: 'owner',
+        category: 'billing',
+        q: 'How do refunds and Unlimited Yearly cancellations work on iPhone and Android?',
+        a: 'Apple processes all iOS App Store payments directly — submit iOS refund requests at https://reportaproblem.apple.com, and turn off Unlimited Yearly auto-renewal at least 24 hours before renewal in iPhone Settings -> [Your Name] -> Subscriptions. On Android, manage renewals in Google Play Store -> Profile -> Payments & subscriptions -> Subscriptions, or email your Google Play Order ID (GPA.xxxx) to seahawkflats@gmail.com.'
+      },
+      {
+        id: 'faq-delete',
+        role: 'owner',
+        category: 'account',
+        q: 'How do I permanently delete my account and uploaded photos?',
+        a: 'In WatchMyPet (or WatchMyHouse), tap Settings (⚙) in the top right -> Delete Account to permanently remove your login, profiles, photos, and CareCrew records immediately. You can also request deletion on the web at delete-account.html or by emailing seahawkflats@gmail.com from your registered email address.'
+      }
+    ];
+
+    const state = {
+      theme: (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light',
+      activeView: 'web',
+      visitorRole: 'all',
+      activeCategory: 'all',
+      searchQuery: '',
+      selectedGuideId: 'sitter-link',
+      checkedSteps: {},
+      guideOutcome: {},
+      openFaqIds: { 'faq-plans': true, 'faq-house-access': true },
+      sidebarOpen: window.innerWidth >= 900,
+      sidebarWidth: 380,
+      ticketRole: 'Pet / Home Owner',
+      ticketPlatform: 'WatchMyPet — iPhone (App Store)',
+      ticketTopic: 'Active Trip - Sitter Link or House Access (Urgent)',
+      ticketEmail: '',
+      ticketOrder: '',
+      ticketNotes: ''
+    };
+
+    const chatHistory = [];
+    let toastTimer = null;
+
+    const brandImg = document.getElementById('brand-app-icon');
+    brandImg.addEventListener('error', () => {
+      brandImg.classList.add('hidden');
+      const fallback = document.getElementById('brand-fallback-icon');
+      fallback.classList.remove('hidden');
+      fallback.classList.add('flex');
+    });
+
+    function showToast(message) {
+      const toast = document.getElementById('app-toast');
+      document.getElementById('app-toast-text').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function clip(val, max) {
+      return String(val ?? '').slice(0, max);
+    }
+
+    function applyThemeAndLayout() {
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+      const lightBtn = document.getElementById('theme-light-btn');
+      const darkBtn = document.getElementById('theme-dark-btn');
+      lightBtn.style.backgroundColor = state.theme === 'light' ? 'var(--bg-surface)' : 'transparent';
+      lightBtn.style.color = state.theme === 'light' ? 'var(--text-primary)' : 'var(--text-muted)';
+      darkBtn.style.backgroundColor = state.theme === 'dark' ? 'var(--bg-surface)' : 'transparent';
+      darkBtn.style.color = state.theme === 'dark' ? 'var(--text-primary)' : 'var(--text-muted)';
+
+      const clampedWidth = Math.max(280, Math.min(state.sidebarWidth || 380, Math.floor(window.innerWidth * 0.6)));
+      document.documentElement.style.setProperty('--sidebar-width', clampedWidth + 'px');
+
+      document.body.classList.toggle('sidebar-open', Boolean(state.sidebarOpen));
+      document.getElementById('ai-sidebar').classList.toggle('collapsed', !state.sidebarOpen);
+      const reopenBtn = document.getElementById('ai-reopen-btn');
+      reopenBtn.classList.toggle('hidden', Boolean(state.sidebarOpen));
+      reopenBtn.classList.toggle('flex', !state.sidebarOpen);
+
+      ['web', 'ticket'].forEach((v) => {
+        const active = state.activeView === v;
+        document.getElementById('view-' + v).classList.toggle('hidden', !active);
+        const btn = document.getElementById('nav-' + v + '-btn');
+        btn.style.backgroundColor = active ? 'var(--bg-surface)' : 'transparent';
+        btn.style.color = active ? 'var(--accent-text)' : 'var(--text-secondary)';
+      });
+
+      document.getElementById('ai-context-pill').textContent =
+        state.activeView === 'ticket' ? 'Viewing Email Support Ticket Builder' : 'Instant help across Pets · House · Chat · Circle';
+    }
+
+    function renderWebHelpCenter() {
+      document.querySelectorAll('#role-filter-group button[data-role]').forEach((btn) => {
+        const active = btn.getAttribute('data-role') === state.visitorRole;
+        btn.style.backgroundColor = active ? 'var(--bg-surface)' : 'transparent';
+        btn.style.color = active ? 'var(--accent-text)' : 'var(--text-secondary)';
+      });
+
+      const searchInput = document.getElementById('search-input');
+      if (searchInput.value !== state.searchQuery) searchInput.value = state.searchQuery;
+      document.getElementById('clear-search-btn').classList.toggle('hidden', !state.searchQuery.trim());
+
+      document.querySelectorAll('#category-pills button[data-category]').forEach((btn) => {
+        const active = btn.getAttribute('data-category') === state.activeCategory;
+        btn.classList.toggle('pill-active', active);
+        btn.style.backgroundColor = active ? '' : 'var(--bg-subtle)';
+        btn.style.color = active ? '' : 'var(--text-secondary)';
+      });
+
+      const activeGuide = GUIDES.find((g) => g.id === state.selectedGuideId) || GUIDES[0];
+      document.getElementById('guide-selector').innerHTML = GUIDES.map((g) => {
+        const selected = g.id === activeGuide.id;
+        const doneCount = g.steps.filter((_, idx) => state.checkedSteps[g.id + ':' + idx]).length;
+        const isResolved = state.guideOutcome[g.id] === 'resolved';
+        return `<button type="button" data-guide-id="${escapeHtml(g.id)}" class="text-left p-3 rounded-xl border text-xs transition flex flex-col justify-between gap-1.5 ${selected ? 'pill-active' : ''}" style="${selected ? '' : 'background-color: var(--bg-surface); border-color: var(--border-color); color: var(--text-primary);'}"><span class="font-semibold leading-snug">${escapeHtml(g.title)}</span><span class="flex items-center justify-between text-[11px]" style="color: ${isResolved ? 'var(--check-green)' : 'var(--text-muted)'};"><span>${escapeHtml(g.badge)}</span><span>${isResolved ? '✓ Resolved' : doneCount + '/' + g.steps.length}</span></span></button>`;
+      }).join('');
+
+      document.getElementById('guide-title').textContent = activeGuide.title;
+      const badgeEl = document.getElementById('guide-badge');
+      badgeEl.textContent = activeGuide.badge;
+      badgeEl.style.backgroundColor = activeGuide.urgent ? 'var(--warn-amber-bg)' : 'var(--accent-soft)';
+      badgeEl.style.color = activeGuide.urgent ? 'var(--warn-amber-text)' : 'var(--accent-text)';
+      badgeEl.style.border = activeGuide.urgent ? '1px solid var(--warn-amber-border)' : '1px solid var(--accent-border)';
+      document.getElementById('guide-summary').textContent = activeGuide.summary;
+
+      let checkedCount = 0;
+      document.getElementById('guide-steps-list').innerHTML = activeGuide.steps.map((stepText, idx) => {
+        const key = activeGuide.id + ':' + idx;
+        const checked = Boolean(state.checkedSteps[key]);
+        if (checked) checkedCount++;
+        return `<button type="button" data-step-key="${escapeHtml(key)}" class="w-full text-left p-3 rounded-xl border flex items-start gap-3 transition" style="background-color: var(--bg-surface); border-color: var(--border-color);"><span class="check-circle mt-0.5 ${checked ? 'checked' : ''}">${checked ? '✓' : ''}</span><span class="text-xs sm:text-sm leading-relaxed ${checked ? 'line-through opacity-70' : ''}"><strong>Step ${idx + 1}:</strong> ${escapeHtml(stepText)}</span></button>`;
+      }).join('');
+
+      document.getElementById('guide-progress-text').textContent = `${checkedCount} of ${activeGuide.steps.length} steps checked`;
+      document.getElementById('guide-status-banner').classList.toggle('hidden', state.guideOutcome[activeGuide.id] !== 'resolved');
+
+      const qLower = state.searchQuery.trim().toLowerCase();
+      const filteredFaqs = FAQS.filter((item) => {
+        const roleMatch = state.visitorRole === 'all' || item.role === 'all' || item.role === state.visitorRole;
+        const catMatch = state.activeCategory === 'all' || item.category === state.activeCategory;
+        const textMatch = !qLower || item.q.toLowerCase().includes(qLower) || item.a.toLowerCase().includes(qLower);
+        return roleMatch && catMatch && textMatch;
+      });
+
+      document.getElementById('faq-count-label').textContent = `${filteredFaqs.length} ${filteredFaqs.length === 1 ? 'article' : 'articles'}`;
+      const faqListEl = document.getElementById('faq-list');
+      const emptyEl = document.getElementById('faq-empty-state');
+      if (!filteredFaqs.length) {
+        faqListEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+      } else {
+        emptyEl.classList.add('hidden');
+        faqListEl.innerHTML = filteredFaqs.map((item) => {
+          const isOpen = Boolean(state.openFaqIds[item.id]);
+          return `<div class="subtle-box rounded-xl overflow-hidden"><button type="button" data-faq-id="${escapeHtml(item.id)}" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 font-semibold text-xs sm:text-sm"><span>${escapeHtml(item.q)}</span><span class="text-sm font-bold flex-shrink-0" style="color: var(--accent-text);">${isOpen ? '−' : '+'}</span></button>${isOpen ? `<div class="px-4 pb-3.5 text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(item.a)}</div>` : ''}</div>`;
+        }).join('');
+      }
+    }
+
+    function buildTicketText() {
+      const lines = [
+        'WatchMyPet / WatchMyHouse Support Request',
+        'Role: ' + state.ticketRole,
+        'App & Device: ' + state.ticketPlatform,
+        'Category: ' + state.ticketTopic,
+        'Account Email: ' + (state.ticketEmail.trim() || '[Not entered yet]')
+      ];
+      if (state.ticketOrder.trim()) lines.push('Google Play Order ID: ' + state.ticketOrder.trim());
+      lines.push('', 'Details:', state.ticketNotes.trim() || '[Describe what happened or what your sitter is seeing]');
+      return lines.join('\n');
+    }
+
+    function renderTicketBuilder() {
+      document.getElementById('ticket-role-select').value = state.ticketRole;
+      document.getElementById('ticket-platform-select').value = state.ticketPlatform;
+      document.getElementById('ticket-topic-select').value = state.ticketTopic;
+      document.getElementById('ticket-email-input').value = state.ticketEmail;
+      document.getElementById('ticket-order-input').value = state.ticketOrder;
+      document.getElementById('ticket-notes-input').value = state.ticketNotes;
+      document.getElementById('ticket-p0-alert').classList.toggle('hidden', !state.ticketTopic.includes('Active Trip'));
+      const summary = buildTicketText();
+      document.getElementById('ticket-preview-box').textContent = summary;
+      document.getElementById('mailto-ticket-btn').setAttribute(
+        'href',
+        `mailto:seahawkflats@gmail.com?subject=${encodeURIComponent('[WatchMyPet Support] ' + state.ticketTopic)}&body=${encodeURIComponent(summary)}`
+      );
+    }
+
+    function renderAll() {
+      applyThemeAndLayout();
+      renderWebHelpCenter();
+      renderTicketBuilder();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function getActiveContextSummary() {
+      const guide = GUIDES.find((g) => g.id === state.selectedGuideId) || GUIDES[0];
+      const unchecked = guide.steps
+        .map((s, idx) => (!state.checkedSteps[guide.id + ':' + idx] ? `Step ${idx + 1}: ${s}` : null))
+        .filter(Boolean);
+      return { guide, unchecked };
+    }
+
+    function matchVerifiedSupportAnswer(queryText) {
+      const q = String(queryText || '').toLowerCase();
+      if (/what should i try next|already checked off|walk me through fixing/.test(q)) {
+        const { guide, unchecked } = getActiveContextSummary();
+        if (unchecked.length) {
+          return `For "${guide.title}", here is your next unchecked step:\n${unchecked[0]}${unchecked[1] ? '\n\nAfter that: ' + unchecked[1] : ''}`;
+        }
+        return `You have already tried all 3 quick steps for "${guide.title}"! Click "Still stuck? Email Support" to send your pre-filled ticket directly to seahawkflats@gmail.com so we can check your account.`;
+      }
+      if (/door code|lockbox|hidden key|spare key|entry|house access|private/.test(q) && !/delete/.test(q)) {
+        return 'To keep door codes, lockboxes, and spare-key spots completely private:\n1. Tap Circle at the bottom to open Your CareCrew and tap that helper to expand their blue-bordered card.\n2. Tap Edit on "Role & House Access · Only [Name] sees this" and choose No Entry, Has Key, Door Code, Lockbox, or Hidden Key.\n3. Shared House Info and printed Fridge Booklets stay free of door codes, and only that specific helper sees their entry note while Sharing is turned on.';
+      }
+      if (/card|bank|ach|venmo|zelle|cash app|paypal|pay sitter|payment/.test(q) && !/refund|restore/.test(q)) {
+        return 'WatchMyPet never collects or stores credit cards, bank accounts, or ACH details. Under Circle (Your CareCrew) -> "Sit Tally & Payment / Favor", the app tallies days and completed Pet + House tasks automatically, lets you log Favor vs. Paid or thank-you notes in collapsible Past History, and opens direct external shortcuts to Venmo, Zelle, Cash App, or PayPal.';
+      }
+      if (/auto.?renew|cancel.*pass|pass.*cancel|recurring|one.?time|14.?day/.test(q) && !/refund/.test(q)) {
+        return 'Good news: the 14-Day Sitter Pass ($4.99, ONE-TIME TRIP COVERAGE · NON-RENEWING) is a single one-time purchase, not a subscription. It unlocks 14 days of live sitter and neighbor coverage, no-login Sitter Links, shared WatchMyHouse lists, and multi-day CareCircle shifts, then expires automatically with $0 recurring charge and nothing to cancel.';
+      }
+      if (/refund|money back|charged twice|double charge/.test(q)) {
+        return 'Refunds follow the app store where you checked out:\n1. Apple App Store (iOS): Apple processes all iOS payments directly — submit a refund request at https://reportaproblem.apple.com (and turn off Unlimited Yearly renewal at least 24h before renewal under iPhone Settings -> [Your Name] -> Subscriptions).\n2. Google Play (Android): Manage renewals under Google Play -> Profile -> Payments & subscriptions -> Subscriptions, or click Email Support above to send your Google Play Order ID (GPA.xxxx) to seahawkflats@gmail.com.';
+      }
+      if (/difference|carecircle|carecrew|invite|nudge/.test(q)) {
+        return 'Inside Circle (Your CareCrew):\n• Sitter Link: Opens right in Safari or Chrome with zero app download and zero login — ideal for hired sitters or quick drop-ins.\n• + Send CareCircle Invite (blue pill): Invites trusted neighbors, friends, or family into the free WatchMyPet app for push alerts, CareChat, and 2 free CareCircle neighbor requests/month (up to 2 days each).';
+      }
+      if (/carechat|trip.?start|banner|reaction|loose pet|escaped|lost pet/.test(q)) {
+        return 'When you switch helpers from Paused to Sharing in Your CareCrew, CareChat pins a silent Trip-Start Banner showing live pills for everyone currently helping (updating automatically if your CareCrew changes mid-sit). Helpers can add emoji reactions to messages, sitters can leave a "Happy to help again" note, and owners can trigger a pinned Loose-Pet Alert banner with a 1-tap Mark Found button.';
+      }
+      if (/sitter|link|safari|chrome|won't open|wont open|can't open|cant open|paused|sharing/.test(q)) {
+        return 'To fix a Sitter Link right away:\n1. Ask your sitter to open the link directly in Safari or Chrome (not inside an SMS text preview).\n2. Open WatchMyPet -> tap Circle (Your CareCrew) -> confirm their row switch is set to "Sharing" (not Paused) and your 14-Day Sitter Pass or Unlimited Yearly plan is active.\n3. Expand their card in Your CareCrew to share a fresh Sitter Link. Traveling right now and still stuck? Click Email Support above to send an urgent P0 ticket to seahawkflats@gmail.com.';
+      }
+      if (/restore|still locked|unlock|bought|purchased/.test(q)) {
+        return 'To unlock your 14-Day Sitter Pass ($4.99) or Unlimited Yearly ($24.99/yr) right after purchase:\n1. Tap the top-right Settings (⚙) gear.\n2. Tap "Restore Purchases" while signed into the same Apple ID or Google Play account used at checkout.\n3. Pull down once on your checklist or Circle tab to refresh. Still locked? Send your account email via Email Support (seahawkflats@gmail.com).';
+      }
+      if (/fridge|booklet|pdf|qr|print/.test(q)) {
+        return 'To print a Foldable Fridge Booklet PDF with a scan-ready QR code, open Pets -> tap a pet (or use the All Pets toggle for multi-pet households) -> tap Sitter Report / Fridge Booklet. Door codes stay private in 1-to-1 House Access rather than printed on the fridge sheet, and paper-only helpers in Your CareCrew show a gentle "Nudge to try Sitter Link" button.';
+      }
+      if (/delete|remove account|erase|gdpr|privacy/.test(q)) {
+        return 'You can permanently delete your account, profiles, photos, and CareCrew records anytime in the app under Settings (⚙) -> Delete Account (if you have an active Unlimited Yearly plan, remember to also cancel auto-renewal in your phone Subscriptions settings). If you already uninstalled the app, visit delete-account.html or email seahawkflats@gmail.com from your registered email.';
+      }
+      if (/free|price|cost|yearly|annual|how much|plan/.test(q)) {
+        return 'WatchMyPet has 3 simple options:\n• Free ($0 forever): Solo pet & house setup, 30-day Care Schedule, Fridge Booklet PDFs, CareChat, Loose-Pet Alerts, always-free helping, and 2 free CareCircle neighbor requests/month (up to 2 days each).\n• 14-Day Sitter Pass ($4.99 one-time, non-renewing): 14 days of live Sitter Links, shared WatchMyHouse lists, and multi-day CareCircle shifts.\n• Unlimited Yearly ($24.99/yr): Year-round household sync, unlimited CareCircle requests, and unlimited Sitter Passes.';
+      }
+      if (/watchmyhouse/.test(q)) {
+        return 'Standalone WatchMyHouse uses the exact same Your CareCrew sharing switches, private 1-to-1 House Access, CareChat Trip-Start Banner, and Free / $4.99 14-Day Sitter Pass / $24.99 Unlimited Yearly plans in a 3-tab layout (House · Chat · Circle) with House, Pets, and Plants task pills.';
+      }
+      return 'I want to make sure you get an exact answer for your account. Try the 60-Second Guided Troubleshooter on this page, or click "Email Support" at the top to send your details directly to seahawkflats@gmail.com and WatchMyPet Support will help you right away.';
+    }
+
+    async function getAssistantReply(userMessage) {
+      if (SUPABASE_SUPPORT_FUNCTION_URL) {
+        try {
+          const res = await Promise.race([
+            fetch(SUPABASE_SUPPORT_FUNCTION_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                message: clip(userMessage, 1500),
+                role: state.visitorRole,
+                history: chatHistory.slice(-8)
+              })
+            }),
+            new Promise((_, reject) => setTimeout(() => reject(new Error('TIMEOUT')), 12000))
+          ]);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.reply) {
+              chatHistory.push({ role: 'user', text: clip(userMessage, 1500) });
+              chatHistory.push({ role: 'model', text: String(data.reply) });
+              return String(data.reply);
+            }
+          }
+        } catch (_) {
+          // Fall back cleanly to verified WatchMyPet matcher
+        }
+      }
+      return matchVerifiedSupportAnswer(userMessage);
+    }
+
+    function appendChatMessage(text, kind) {
+      const container = document.getElementById('ai-messages');
+      const bubble = document.createElement('div');
+      bubble.className = 'msg-bubble ' + (kind === 'user' ? 'msg-user' : kind === 'system' ? 'msg-system' : 'msg-ai');
+      bubble.textContent = text;
+      container.appendChild(bubble);
+      container.scrollTop = container.scrollHeight;
+      return bubble;
+    }
+
+    function seedGreetingMessage() {
+      const container = document.getElementById('ai-messages');
+      container.innerHTML = '';
+      appendChatMessage(
+        "Hi! I'm the WatchMyPet Support Assistant. Ask me anything about Your CareCrew, private 1-to-1 House Access door codes, Sitter Links, CareChat, the $4.99 14-Day Sitter Pass, or your account!",
+        'ai'
+      );
+    }
+
+    async function sendChatQuery(rawQuery) {
+      const inputEl = document.getElementById('ai-input');
+      const sendBtn = document.getElementById('ai-send-btn');
+      const query = String(rawQuery ?? inputEl.value).trim();
+      if (!query || sendBtn.disabled) return;
+      if (!state.sidebarOpen) {
+        state.sidebarOpen = true;
+        applyThemeAndLayout();
+      }
+      inputEl.value = '';
+      inputEl.disabled = true;
+      sendBtn.disabled = true;
+      appendChatMessage(query, 'user');
+      try {
+        const reply = await getAssistantReply(query);
+        appendChatMessage(reply, 'ai');
+      } finally {
+        inputEl.disabled = false;
+        sendBtn.disabled = false;
+        inputEl.focus();
+      }
+    }
+
+    function escalateGuideToTicket(guide) {
+      const triedSteps = guide.steps
+        .map((s, idx) => (state.checkedSteps[guide.id + ':' + idx] ? `[Tried] Step ${idx + 1}: ${s}` : null))
+        .filter(Boolean);
+      state.ticketTopic = guide.ticketTopic;
+      state.ticketRole = guide.role === 'sitter' ? 'Hired Sitter' : 'Pet / Home Owner';
+      state.ticketNotes = triedSteps.length
+        ? 'Steps already tried:\n' + triedSteps.join('\n') + '\n\nWhat I am still seeing: '
+        : 'Issue: ' + guide.title + '\nWhat I am seeing: ';
+      state.activeView = 'ticket';
+      renderAll();
+      showToast('Pre-filled support ticket with your troubleshooting steps');
+    }
+
+    function setupResizeHandle() {
+      const handle = document.getElementById('ai-resize-handle');
+      let dragging = false;
+      handle.addEventListener('pointerdown', (e) => {
+        if (window.innerWidth < 900) return;
+        dragging = true;
+        handle.classList.add('dragging');
+        document.body.classList.add('no-select');
+        handle.setPointerCapture(e.pointerId);
+      });
+      handle.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const maxW = Math.floor(window.innerWidth * 0.6);
+        state.sidebarWidth = Math.max(280, Math.min(window.innerWidth - e.clientX, maxW));
+        document.documentElement.style.setProperty('--sidebar-width', state.sidebarWidth + 'px');
+      });
+      const finishDrag = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        handle.classList.remove('dragging');
+        document.body.classList.remove('no-select');
+        try { handle.releasePointerCapture(e.pointerId); } catch (_) {}
+      };
+      handle.addEventListener('pointerup', finishDrag);
+      handle.addEventListener('pointercancel', finishDrag);
+      handle.addEventListener('dblclick', () => { state.sidebarWidth = 380; applyThemeAndLayout(); });
+      handle.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        const maxW = Math.floor(window.innerWidth * 0.6);
+        state.sidebarWidth = Math.max(280, Math.min((state.sidebarWidth || 380) + (e.key === 'ArrowLeft' ? 20 : -20), maxW));
+        applyThemeAndLayout();
+      });
+    }
+
+    document.getElementById('theme-light-btn').addEventListener('click', () => { state.theme = 'light'; applyThemeAndLayout(); });
+    document.getElementById('theme-dark-btn').addEventListener('click', () => { state.theme = 'dark'; applyThemeAndLayout(); });
+    document.getElementById('nav-web-btn').addEventListener('click', () => { state.activeView = 'web'; renderAll(); });
+    document.getElementById('nav-ticket-btn').addEventListener('click', () => { state.activeView = 'ticket'; renderAll(); });
+    document.getElementById('toggle-ai-header-btn').addEventListener('click', () => { state.sidebarOpen = !state.sidebarOpen; applyThemeAndLayout(); });
+    document.getElementById('ai-close-btn').addEventListener('click', () => { state.sidebarOpen = false; applyThemeAndLayout(); });
+    document.getElementById('ai-reopen-btn').addEventListener('click', () => { state.sidebarOpen = true; applyThemeAndLayout(); });
+    document.getElementById('ai-clear-btn').addEventListener('click', () => { chatHistory.length = 0; seedGreetingMessage(); showToast('Conversation reset'); });
+
+    document.getElementById('role-filter-group').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-role]');
+      if (!btn) return;
+      state.visitorRole = btn.getAttribute('data-role');
+      renderWebHelpCenter();
+    });
+    document.getElementById('search-input').addEventListener('input', (e) => { state.searchQuery = e.target.value; renderWebHelpCenter(); });
+    document.getElementById('clear-search-btn').addEventListener('click', () => { state.searchQuery = ''; renderWebHelpCenter(); });
+    document.getElementById('category-pills').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-category]');
+      if (!btn) return;
+      state.activeCategory = btn.getAttribute('data-category');
+      renderWebHelpCenter();
+    });
+    document.getElementById('guide-selector').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-guide-id]');
+      if (!btn) return;
+      state.selectedGuideId = btn.getAttribute('data-guide-id');
+      renderWebHelpCenter();
+    });
+    document.getElementById('guide-steps-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-step-key]');
+      if (!btn) return;
+      const key = btn.getAttribute('data-step-key');
+      state.checkedSteps[key] = !state.checkedSteps[key];
+      renderWebHelpCenter();
+    });
+    document.getElementById('guide-resolved-btn').addEventListener('click', () => {
+      const guide = GUIDES.find((g) => g.id === state.selectedGuideId) || GUIDES[0];
+      state.guideOutcome[guide.id] = state.guideOutcome[guide.id] === 'resolved' ? 'pending' : 'resolved';
+      renderWebHelpCenter();
+    });
+    document.getElementById('guide-ask-ai-btn').addEventListener('click', () => {
+      const guide = GUIDES.find((g) => g.id === state.selectedGuideId) || GUIDES[0];
+      const checked = guide.steps.filter((_, i) => state.checkedSteps[guide.id + ':' + i]);
+      sendChatQuery(checked.length
+        ? `I'm troubleshooting "${guide.title}". I already checked off ${checked.length} of ${guide.steps.length} steps — what should I try next?`
+        : `Walk me through fixing "${guide.title}".`);
+    });
+    document.getElementById('guide-escalate-btn').addEventListener('click', () => {
+      escalateGuideToTicket(GUIDES.find((g) => g.id === state.selectedGuideId) || GUIDES[0]);
+    });
+    document.getElementById('faq-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-faq-id]');
+      if (!btn) return;
+      const id = btn.getAttribute('data-faq-id');
+      state.openFaqIds[id] = !state.openFaqIds[id];
+      renderWebHelpCenter();
+    });
+    document.getElementById('faq-reset-btn').addEventListener('click', () => {
+      state.visitorRole = 'all'; state.activeCategory = 'all'; state.searchQuery = '';
+      renderWebHelpCenter();
+    });
+
+    const syncTicket = () => {
+      state.ticketRole = document.getElementById('ticket-role-select').value;
+      state.ticketPlatform = document.getElementById('ticket-platform-select').value;
+      state.ticketTopic = document.getElementById('ticket-topic-select').value;
+      state.ticketEmail = document.getElementById('ticket-email-input').value;
+      state.ticketOrder = document.getElementById('ticket-order-input').value;
+      state.ticketNotes = document.getElementById('ticket-notes-input').value;
+      renderTicketBuilder();
+    };
+    ['ticket-role-select', 'ticket-platform-select', 'ticket-topic-select'].forEach((id) => document.getElementById(id).addEventListener('change', syncTicket));
+    ['ticket-email-input', 'ticket-order-input', 'ticket-notes-input'].forEach((id) => document.getElementById(id).addEventListener('input', syncTicket));
+    document.getElementById('reset-ticket-btn').addEventListener('click', () => {
+      state.ticketEmail = ''; state.ticketOrder = ''; state.ticketNotes = '';
+      renderTicketBuilder();
+      showToast('Support ticket form cleared');
+    });
+    document.getElementById('copy-ticket-btn').addEventListener('click', async () => {
+      const summary = buildTicketText();
+      let copied = false;
+      try { if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(summary); copied = true; } } catch (_) {}
+      if (!copied) {
+        const temp = document.createElement('textarea');
+        temp.value = summary; temp.style.position = 'fixed'; temp.style.opacity = '0';
+        document.body.appendChild(temp); temp.select();
+        try { document.execCommand('copy'); copied = true; } catch (_) {}
+        temp.remove();
+      }
+      showToast(copied ? 'Ticket summary copied!' : 'Select the summary box above to copy');
+    });
+
+    document.getElementById('ai-quick-prompts').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-prompt]');
+      if (btn) sendChatQuery(btn.getAttribute('data-prompt'));
+    });
+    document.getElementById('ai-chat-form').addEventListener('submit', (e) => { e.preventDefault(); sendChatQuery(); });
+    document.getElementById('ai-input').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatQuery(); } });
+    window.addEventListener('resize', applyThemeAndLayout);
+
+    setupResizeHandle();
+    seedGreetingMessage();
+    renderAll();
+  </script>
+</body>
+</html>
