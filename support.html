@@ -442,7 +442,8 @@
   </div>
 
   <script>
-    const SUPABASE_SUPPORT_FUNCTION_URL = '';
+    const SUPABASE_SUPPORT_FUNCTION_URL = 'https://laqltffynjmhsbvflaql.backend.onspace.ai/functions/v1/support-assistant';
+    const WATCHMYHOUSE_SUPPORT_FUNCTION_URL = 'https://cbuqmzjydggrqchpcbuq.backend.onspace.ai/functions/v1/support-assistant';
 
     const GUIDES = [
       {
@@ -599,7 +600,7 @@
         role: 'owner',
         category: 'sitter-pass',
         q: 'Do you also support the standalone WatchMyHouse app?',
-        a: 'Yes! Standalone WatchMyHouse shares the exact same Cobalt 2-button [ Task Checklist | House Info ] bar, pop-out All House Supplies quick list (Plenty | Low -> CareChat), unified Circle tab (with a Plant / Yard preset), private 1-to-1 House Access, Simple View, Urgent Home Alerts, and Free / $4.99 14-Day Sitter Pass / $24.99 Unlimited Yearly plans in a 3-tab layout (House · Chat · Circle).'
+        a: 'Yes! Standalone WatchMyHouse shares the exact same Cobalt 2-button [ Task Checklist | House Info ] bar, pop-out All House Supplies quick list (Plenty | Low -> CareChat), unified Circle tab (with a Plant / Yard preset), private 1-to-1 House Access, Simple View, Urgent Home Alerts, in-app Settings (⚙) -> Help & Support, and Free / $4.99 14-Day Sitter Pass / $24.99 Unlimited Yearly plans in a 3-tab layout (House · Chat · Circle).'
       },
       {
         id: 'faq-delete-refunds',
@@ -864,15 +865,30 @@
     }
 
     async function getAssistantReply(userMessage) {
-      if (SUPABASE_SUPPORT_FUNCTION_URL) {
+      const isStepAdvancePrompt = /what should i try next|already checked off|walk me through fixing/i.test(userMessage);
+      const isHouseSpecific = /\bwatchmyhouse\b|urgent home|home alert|plant \/ yard/i.test(userMessage);
+      const primaryUrl = isHouseSpecific && WATCHMYHOUSE_SUPPORT_FUNCTION_URL
+        ? WATCHMYHOUSE_SUPPORT_FUNCTION_URL
+        : SUPABASE_SUPPORT_FUNCTION_URL;
+      const candidateUrls = [primaryUrl, SUPABASE_SUPPORT_FUNCTION_URL].filter(
+        (url, idx, arr) => Boolean(url) && arr.indexOf(url) === idx
+      );
+
+      const guide = GUIDES.find((g) => g.id === state.selectedGuideId) || GUIDES[0];
+      const checkedSummary = guide.steps
+        .map((s, idx) => `Step ${idx + 1} (${state.checkedSteps[guide.id + ':' + idx] ? 'checked' : 'unchecked'}): ${s}`)
+        .join(' | ');
+
+      for (const endpoint of candidateUrls) {
         try {
           const res = await Promise.race([
-            fetch(SUPABASE_SUPPORT_FUNCTION_URL, {
+            fetch(endpoint, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 message: clip(userMessage, 1500),
                 role: state.visitorRole,
+                context: clip(`Active web Help Center topic: ${guide.title} | ${checkedSummary}`, 1200),
                 history: chatHistory.slice(-8)
               })
             }),
@@ -881,13 +897,16 @@
           if (res.ok) {
             const data = await res.json();
             if (data && data.reply) {
+              if (isStepAdvancePrompt && data.source === 'kb-fallback') {
+                return matchVerifiedSupportAnswer(userMessage);
+              }
               chatHistory.push({ role: 'user', text: clip(userMessage, 1500) });
               chatHistory.push({ role: 'model', text: String(data.reply) });
               return String(data.reply);
             }
           }
         } catch (_) {
-          // Fall back cleanly to verified WatchMyPet matcher
+          // Try secondary endpoint or fall back cleanly to verified client matcher
         }
       }
       return matchVerifiedSupportAnswer(userMessage);
