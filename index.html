@@ -353,6 +353,73 @@
       border-color: #0D50BA;
       color: #ffffff;
     }
+    .promo-cut-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+    .promo-cut-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .promo-cut-pill.active {
+      background: #0D50BA;
+      border-color: #0D50BA;
+      color: #ffffff;
+    }
+    .video-dir-wrap {
+      margin-top: 1.35rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border-color);
+    }
+    .video-dir-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.7rem;
+      margin-top: 0.75rem;
+    }
+    .video-dir-link {
+      display: block;
+      padding: 0.75rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+    }
+    .video-dir-link:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      text-decoration: none;
+    }
+    .video-dir-kicker {
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-text);
+    }
+    .video-dir-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 0.15rem;
+    }
+    .video-dir-sub {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
     @media (max-width: 820px) {
       .promo-layout { grid-template-columns: 1fr; }
       .promo-beat-list { grid-template-columns: 1fr; }
@@ -366,7 +433,8 @@
       <a class="brand" href="./index.html"><img class="brand-badge" src="./watchmypet-badge-128.png" width="34" height="34" alt="" /><span><span class="brand-prefix">WatchMy</span><span class="brand-main">Pet</span></span></a>
       <nav>
         <a href="./index.html">Home</a>
-        <a href="#video-tour">30s Video Tour</a>
+        <a href="#video-tour">Video Tour</a>
+        <a href="./tutorials.html">All Videos (13)</a>
         <a href="./support.html">Support</a>
         <a href="./privacy.html">Privacy</a>
         <a href="./terms.html">Terms</a>
@@ -380,7 +448,8 @@
         <span class="tag">Sitter Guide &bull; Live Lists &bull; Chat</span>
         <h1>Share pet sitter instructions, live checklists &amp; chat.</h1>
         <p>WatchMyPet gives your pet sitter clear daily care instructions, real-time check-off lists with no app login needed, and one shared chat thread while you are away.</p>
-        <a class="btn" href="#video-tour">&#9654; Watch 30s Video Tour</a>
+        <a class="btn" href="#video-tour">&#9654; Watch Video Tours</a>
+        <a class="btn secondary" href="./tutorials.html">All 13 Videos &amp; App Tours</a>
         <a class="btn secondary" href="#pricing">View Pricing</a>
         <a class="btn secondary" href="./support.html">Support Center</a>
       </div>
@@ -403,22 +472,31 @@
         <p>Keep quick sitter updates, care notes, and household messages organized right alongside every daily checklist.</p>
       </div>
     </section>
-    <section id="video-tour" aria-label="30-second interactive app video tour">
+    <section id="video-tour" aria-label="Interactive app video tours and complete video library">
       <div class="promo-section-card">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.85rem;">
           <div>
-            <span class="tag" style="margin-bottom:0.25rem;">30-SECOND LIVE UI TOUR &bull; MUTED-SAFE CAPTIONS</span>
-            <h2 style="margin-bottom:0.15rem;">See WatchMyPet &amp; WatchMyHouse in Action</h2>
-            <p style="color:var(--text-secondary);font-size:0.93rem;">Real app tabs, live timestamps, CareCircle neighbor favors, and private 1-to-1 Sitter Web Links.</p>
+            <span class="tag" style="margin-bottom:0.25rem;">MARKETING PROMOS &bull; STORE PREVIEWS &bull; NEW-USER &amp; SITTER TOURS</span>
+            <h2 style="margin-bottom:0.15rem;">Watch Every WatchMyPet &amp; WatchMyHouse Video</h2>
+            <p style="color:var(--text-secondary);font-size:0.93rem;">Switch apps and video cuts live below, or launch any of the 13 full interactive tours in our Video Studio.</p>
           </div>
-          <div class="promo-switcher" role="group" aria-label="Choose app tour">
-            <button type="button" id="promo-mode-wmp" class="promo-switch-btn active">WatchMyPet (4-Tab)</button>
-            <button type="button" id="promo-mode-wmh" class="promo-switch-btn">WatchMyHouse (3-Tab)</button>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;">
+            <div class="promo-switcher" role="group" aria-label="Choose app tour">
+              <button type="button" id="promo-mode-wmp" class="promo-switch-btn active">WatchMyPet (4-Tab)</button>
+              <button type="button" id="promo-mode-wmh" class="promo-switch-btn">WatchMyHouse (3-Tab)</button>
+            </div>
           </div>
         </div>
 
+        <div class="promo-cut-pills" id="promo-variant-pills" role="group" aria-label="Choose video cut or interactive tour">
+          <button type="button" data-variant="promo_web" class="promo-cut-pill active">&#127916; 30s Web &amp; Google Play Promo</button>
+          <button type="button" data-variant="promo_apple" class="promo-cut-pill">&#63743; Apple App Store 2.3.4 Cut</button>
+          <button type="button" data-variant="tour_owner" class="promo-cut-pill">&#128070; New-User Owner Tour (Set 2)</button>
+          <button type="button" data-variant="tour_sitter" class="promo-cut-pill">&#129309; Visiting Sitter &amp; Neighbor Tour</button>
+        </div>
+
         <div class="promo-layout">
-          <div class="promo-phone">
+          <div class="promo-phone" id="promo-phone-chassis">
             <div class="promo-screen" id="promo-phone-mount"></div>
           </div>
 
@@ -428,6 +506,7 @@
                 <button type="button" id="promo-play-btn" class="promo-ctrl-btn primary">&#10074;&#10074; Auto-Playing</button>
                 <button type="button" id="promo-replay-btn" class="promo-ctrl-btn">&#8634; Replay</button>
                 <button type="button" id="promo-audio-btn" class="promo-ctrl-btn">&#128263; Sound Off</button>
+                <a id="promo-open-full-link" href="./tutorials.html?video=wmp-promo-web" class="promo-ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:0.25rem;color:var(--accent-text);border-color:var(--accent-border);background:var(--accent-soft);">Open in Full Studio &#8599;</a>
               </div>
               <span id="promo-timecode" style="font-size:0.8rem;font-weight:800;color:var(--accent-text);">0:00&ndash;0:05 / 0:28</span>
             </div>
@@ -442,6 +521,68 @@
             </div>
 
             <div class="promo-beat-list" id="promo-beat-buttons"></div>
+          </div>
+        </div>
+
+        <div class="video-dir-wrap">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
+            <div>
+              <h3 style="font-size:1.05rem;font-weight:800;color:var(--text-primary);">All Videos &amp; Interactive App Tours (Direct Links)</h3>
+              <p style="font-size:0.84rem;color:var(--text-secondary);">Every marketing cut, App Store preview, and hands-on new-user or sitter walkthrough opens with real app icons, captions, and voiceover.</p>
+            </div>
+            <a href="./tutorials.html?video=compare-all" class="btn secondary" style="margin:0;padding:0.48rem 0.9rem;font-size:0.82rem;">Compare All 6 Styles Live &rarr;</a>
+          </div>
+
+          <div class="video-dir-grid">
+            <a class="video-dir-link" href="./tutorials.html?video=wmp-promo-web">
+              <div class="video-dir-kicker">Set 1 &middot; Marketing Video</div>
+              <div class="video-dir-title">&#9654; WatchMyPet 30s Web &amp; Play Promo</div>
+              <div class="video-dir-sub">4-Tab live UI + story header &amp; -22 dB music</div>
+            </a>
+            <a class="video-dir-link" href="./tutorials.html?video=wmh-promo-web">
+              <div class="video-dir-kicker">Set 1 &middot; Marketing Video</div>
+              <div class="video-dir-title">&#9654; WatchMyHouse 30s Web &amp; Play Promo</div>
+              <div class="video-dir-sub">3-Tab House &middot; Chat &middot; Circle promo cut</div>
+            </a>
+            <a class="video-dir-link" href="./tutorials.html?video=wmp-promo-apple">
+              <div class="video-dir-kicker">Set 1 &middot; Apple Rule 2.3.4</div>
+              <div class="video-dir-title">&#63743; WatchMyPet App Store Preview</div>
+              <div class="video-dir-sub">Frameless 886&times;1920 pure in-app UI cut</div>
+            </a>
+            <a class="video-dir-link" href="./tutorials.html?video=wmh-promo-apple">
+              <div class="video-dir-kicker">Set 1 &middot; Apple Rule 2.3.4</div>
+              <div class="video-dir-title">&#63743; WatchMyHouse App Store Preview</div>
+              <div class="video-dir-sub">Frameless 886&times;1920 house-first pure UI cut</div>
+            </a>
+            <a class="video-dir-link" href="./tutorials.html?video=wmp-tour-owner">
+              <div class="video-dir-kicker">Set 2 &middot; New-User Onboarding</div>
+              <div class="video-dir-title">&#128070; Pet Owner Interactive Day-1 Tour</div>
+              <div class="video-dir-sub">6-beat Docked Story + live hands-on taps</div>
+            </a>
+            <a class="video-dir-link" href="./tutorials.html?video=wmp-tour-sitter">
+              <div class="video-dir-kicker">Set 2 &middot; Helper Onboarding</div>
+              <div class="video-dir-title">&#129309; Visiting Pet Sitter &amp; Neighbor Tour</div>
+              <div class="video-dir-sub">Invited Sitter POV for checkoffs &amp; Low alerts</div>
+            </a>
+            <a class="video-dir-link" href="./tutorials.html?video=wmh-tour-owner">
+              <div class="video-dir-kicker">Set 2 &middot; New-User Onboarding</div>
+              <div class="video-dir-title">&#128070; Homeowner Interactive Day-1 Tour</div>
+              <div class="video-dir-sub">6-beat house-first tasks, codes &amp; Home Alerts</div>
+            </a>
+            <a class="video-dir-link" href="./tutorials.html?video=wmh-tour-sitter">
+              <div class="video-dir-kicker">Set 2 &middot; Helper Onboarding</div>
+              <div class="video-dir-title">&#129309; Visiting House Sitter &amp; Neighbor Tour</div>
+              <div class="video-dir-sub">Mail, plants, private entry &amp; CareChat sync</div>
+            </a>
+          </div>
+
+          <div style="margin-top:0.75rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;font-size:0.78rem;">
+            <span style="font-weight:700;color:var(--text-muted);">Bonus Interactive Styles:</span>
+            <a href="./tutorials.html?video=wmp-spotlight" style="padding:0.22rem 0.6rem;border-radius:99px;background:var(--bg-subtle);border:1px solid var(--border-color);font-weight:600;">Style A &middot; Spotlight Coachmarks</a>
+            <a href="./tutorials.html?video=wmp-inline" style="padding:0.22rem 0.6rem;border-radius:99px;background:var(--bg-subtle);border:1px solid var(--border-color);font-weight:600;">Style C &middot; Inline Live Nudges</a>
+            <a href="./tutorials.html?video=wmp-storysheet" style="padding:0.22rem 0.6rem;border-radius:99px;background:var(--bg-subtle);border:1px solid var(--border-color);font-weight:600;">Style B &middot; Micro-Motion Bottom Sheet</a>
+            <a href="./tutorials.html?video=wmp-carousel" style="padding:0.22rem 0.6rem;border-radius:99px;background:var(--bg-subtle);border:1px solid var(--border-color);font-weight:600;">Style D &middot; Full-Screen Hero Carousel</a>
+            <a href="./tutorials.html" style="padding:0.22rem 0.65rem;border-radius:99px;background:var(--accent-soft);border:1px solid var(--accent-border);font-weight:700;">Open Full Studio &rarr;</a>
           </div>
         </div>
       </div>
@@ -466,13 +607,14 @@
     <section>
       <div class="card">
         <h2>Helpful Links</h2>
-        <p>Need help or reviewing store disclosures? Visit our <a href="./support.html">Support Center</a>, <a href="./privacy.html">Privacy Policy</a>, <a href="./terms.html">Terms of Service &amp; IAP Disclosures</a>, or <a href="./delete-account.html">Account &amp; Data Deletion</a> page.</p>
+        <p>Need help or reviewing store disclosures? Visit our <a href="./tutorials.html">Video &amp; Interactive Tour Hub</a>, <a href="./support.html">Support Center</a>, <a href="./privacy.html">Privacy Policy</a>, <a href="./terms.html">Terms of Service &amp; IAP Disclosures</a>, or <a href="./delete-account.html">Account &amp; Data Deletion</a> page.</p>
       </div>
     </section>
   </main>
   <footer>
     <nav>
       <a href="./index.html">Home</a>
+      <a href="./tutorials.html">Videos &amp; Tours</a>
       <a href="./support.html">Support</a>
       <a href="./privacy.html">Privacy Policy</a>
       <a href="./terms.html">Terms</a>
@@ -510,6 +652,7 @@
     };
 
     let mode = 'wmp';
+    let variant = 'promo_web';
     let idx = 0;
     let playing = true;
     let soundOn = false;
@@ -552,8 +695,23 @@
 
     function renderPhone() {
       const isWmp = mode === 'wmp';
+      const isApple = variant === 'promo_apple';
+      const isTour = variant === 'tour_owner' || variant === 'tour_sitter';
+      const isSitter = variant === 'tour_sitter';
       const beats = BEATS[mode];
       const b = beats[idx] || beats[0];
+      const slugMap = {
+        wmp: { promo_web: 'wmp-promo-web', promo_apple: 'wmp-promo-apple', tour_owner: 'wmp-tour-owner', tour_sitter: 'wmp-tour-sitter' },
+        wmh: { promo_web: 'wmh-promo-web', promo_apple: 'wmh-promo-apple', tour_owner: 'wmh-tour-owner', tour_sitter: 'wmh-tour-sitter' }
+      };
+      const fullLink = document.getElementById('promo-open-full-link');
+      if (fullLink) fullLink.href = './tutorials.html?video=' + slugMap[mode][variant];
+      const chassis = document.getElementById('promo-phone-chassis');
+      if (chassis) {
+        chassis.style.padding = isApple ? '0px' : '10px';
+        chassis.style.borderRadius = isApple ? '20px' : '38px';
+        chassis.style.border = isApple ? '2px solid #0D50BA' : 'none';
+      }
       const titleMap = { Pets: ['WatchMy', 'Pet'], House: ['WatchMy', 'House'], Chat: ['Care', 'Chat'], Circle: ['Care', 'Circle'] };
       const pair = titleMap[b.tab] || ['WatchMy', 'Pet'];
 
@@ -648,10 +806,10 @@
             '<span style="line-height:1;"><span style="font-size:13.5px;font-weight:600;color:#475569;">' + pair[0] + '</span><span style="font-size:18.5px;font-weight:800;color:#0D50BA;">' + pair[1] + '</span></span>' +
             '<span style="font-size:9.5px;font-weight:700;color:#64748b;border:1px solid #e2e8f0;background:#fff;padding:2px 8px;border-radius:99px;">Contacts &middot; &#9881;</span>' +
           '</div>' +
-          '<div style="margin:2px 10px 4px;padding:8px 10px;border-radius:13px;background:#0f172a;color:#fff;">' +
-            '<div style="display:flex;justify-content:space-between;font-size:8.5px;font-weight:800;color:#93c5fd;"><span>' + b.time + '</span><span>' + b.beat + ' / 6</span></div>' +
-            '<div style="font-size:10.5px;font-weight:800;margin-top:2px;">' + b.superTop + '</div>' +
-            '<div style="font-size:9px;color:#cbd5e1;margin-top:1px;">' + b.superSub + '</div>' +
+          '<div style="margin:2px 10px 4px;padding:8px 10px;border-radius:13px;background:' + (isApple ? '#0D50BA' : (isTour ? '#eff6ff;border:1.5px solid #0D50BA' : '#0f172a')) + ';color:' + (isTour ? '#0f172a' : '#fff') + ';">' +
+            '<div style="display:flex;justify-content:space-between;font-size:8.5px;font-weight:800;color:' + (isTour ? '#0D50BA' : '#bfdbfe') + ';"><span>' + (isApple ? 'APPLE 2.3.4 PURE UI · ' + b.time : (isTour ? (isSitter ? 'VISITING SITTER TOUR · STEP ' + b.beat : 'NEW-USER OWNER TOUR · STEP ' + b.beat) : b.time)) + '</span><span>' + b.beat + ' / 6</span></div>' +
+            '<div style="font-size:10.5px;font-weight:800;margin-top:2px;">' + (isSitter && b.beat === 2 ? 'SITTER CHECKOFF + PHOTO PROOF' : b.superTop) + '</div>' +
+            '<div style="font-size:9px;color:' + (isTour ? '#475569' : '#e2e8f0') + ';margin-top:1px;">' + (isTour ? '👆 Hands-on interactive tour · ' + b.superSub : b.superSub) + '</div>' +
           '</div>' +
           middle +
         '</div>' +
@@ -663,6 +821,9 @@
       document.getElementById('promo-caption-text').textContent = '“' + b.vo + '”';
       document.getElementById('promo-mode-wmp').className = 'promo-switch-btn' + (isWmp ? ' active' : '');
       document.getElementById('promo-mode-wmh').className = 'promo-switch-btn' + (!isWmp ? ' active' : '');
+      document.querySelectorAll('#promo-variant-pills [data-variant]').forEach(function(el) {
+        el.className = 'promo-cut-pill' + (el.getAttribute('data-variant') === variant ? ' active' : '');
+      });
       document.getElementById('promo-play-btn').innerHTML = playing ? '&#10074;&#10074; Auto-Playing' : '&#9654; Play Tour';
       document.getElementById('promo-audio-btn').innerHTML = soundOn ? '&#128266; Voice + Music On' : '&#128263; Sound Off';
 
@@ -678,9 +839,12 @@
       stopTimersAndSpeech();
       if (!playing) return;
       const b = BEATS[mode][idx];
+      const allowMusicBed = variant === 'promo_web' || variant === 'promo_apple';
       if (soundOn && 'speechSynthesis' in window) {
-        playAmbientChord(true);
-        chordTimer = setInterval(function() { playAmbientChord(true); }, 2400);
+        if (allowMusicBed) {
+          playAmbientChord(true);
+          chordTimer = setInterval(function() { playAmbientChord(true); }, 2400);
+        }
         try {
           const u = new SpeechSynthesisUtterance(b.vo);
           u.rate = 1.02;
@@ -715,6 +879,14 @@
     });
     document.getElementById('promo-mode-wmh').addEventListener('click', function() {
       mode = 'wmh'; idx = 0; renderPhone(); scheduleNext();
+    });
+    document.getElementById('promo-variant-pills').addEventListener('click', function(e) {
+      const pill = e.target.closest('[data-variant]');
+      if (!pill) return;
+      variant = pill.getAttribute('data-variant') || 'promo_web';
+      idx = 0;
+      renderPhone();
+      scheduleNext();
     });
     document.getElementById('promo-play-btn').addEventListener('click', function() {
       playing = !playing; renderPhone(); scheduleNext();
