@@ -247,6 +247,116 @@
       color: var(--text-secondary);
       font-size: 0.92rem;
     }
+    .promo-section-card {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--accent-border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 30px rgba(13, 80, 186, 0.08);
+    }
+    .promo-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.75rem;
+      align-items: center;
+      margin-top: 1.15rem;
+    }
+    .promo-switcher {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1.5px solid var(--accent);
+      border-radius: 11px;
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+    .promo-switch-btn {
+      border: 0;
+      padding: 0.45rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: var(--accent-text);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .promo-switch-btn.active {
+      background: #0D50BA;
+      color: #ffffff;
+    }
+    .promo-phone {
+      width: 312px;
+      max-width: 100%;
+      margin: 0 auto;
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border-radius: 38px;
+      padding: 10px;
+      box-shadow: 0 20px 42px -12px rgba(15, 23, 42, 0.34);
+    }
+    .promo-screen {
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 29px;
+      overflow: hidden;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .promo-tint-icon {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      background-color: currentColor;
+      -webkit-mask-position: center;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-size: contain;
+      mask-position: center;
+      mask-repeat: no-repeat;
+      mask-size: contain;
+      vertical-align: middle;
+    }
+    .promo-beat-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.9rem;
+    }
+    .promo-beat-btn {
+      text-align: left;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 0.6rem 0.75rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .promo-beat-btn.active {
+      border: 1.5px solid #0D50BA;
+      background: var(--accent-soft);
+    }
+    .promo-ctrl-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-radius: 9px;
+      padding: 0.45rem 0.8rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .promo-ctrl-btn.primary {
+      background: #0D50BA;
+      border-color: #0D50BA;
+      color: #ffffff;
+    }
+    @media (max-width: 820px) {
+      .promo-layout { grid-template-columns: 1fr; }
+      .promo-beat-list { grid-template-columns: 1fr; }
+    }
     @media (max-width: 760px) { .hero, .triad-strip { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -256,6 +366,7 @@
       <a class="brand" href="./index.html"><img class="brand-badge" src="./watchmypet-badge-128.png" width="34" height="34" alt="" /><span><span class="brand-prefix">WatchMy</span><span class="brand-main">Pet</span></span></a>
       <nav>
         <a href="./index.html">Home</a>
+        <a href="#video-tour">30s Video Tour</a>
         <a href="./support.html">Support</a>
         <a href="./privacy.html">Privacy</a>
         <a href="./terms.html">Terms</a>
@@ -269,7 +380,8 @@
         <span class="tag">Sitter Guide &bull; Live Lists &bull; Chat</span>
         <h1>Share pet sitter instructions, live checklists &amp; chat.</h1>
         <p>WatchMyPet gives your pet sitter clear daily care instructions, real-time check-off lists with no app login needed, and one shared chat thread while you are away.</p>
-        <a class="btn" href="#pricing">View Pricing</a>
+        <a class="btn" href="#video-tour">&#9654; Watch 30s Video Tour</a>
+        <a class="btn secondary" href="#pricing">View Pricing</a>
         <a class="btn secondary" href="./support.html">Support Center</a>
       </div>
       <div><img src="./hero.jpg" alt="WatchMyPet pet care overview" /></div>
@@ -291,20 +403,63 @@
         <p>Keep quick sitter updates, care notes, and household messages organized right alongside every daily checklist.</p>
       </div>
     </section>
+    <section id="video-tour" aria-label="30-second interactive app video tour">
+      <div class="promo-section-card">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.85rem;">
+          <div>
+            <span class="tag" style="margin-bottom:0.25rem;">30-SECOND LIVE UI TOUR &bull; MUTED-SAFE CAPTIONS</span>
+            <h2 style="margin-bottom:0.15rem;">See WatchMyPet &amp; WatchMyHouse in Action</h2>
+            <p style="color:var(--text-secondary);font-size:0.93rem;">Real app tabs, live timestamps, CareCircle neighbor favors, and private 1-to-1 Sitter Web Links.</p>
+          </div>
+          <div class="promo-switcher" role="group" aria-label="Choose app tour">
+            <button type="button" id="promo-mode-wmp" class="promo-switch-btn active">WatchMyPet (4-Tab)</button>
+            <button type="button" id="promo-mode-wmh" class="promo-switch-btn">WatchMyHouse (3-Tab)</button>
+          </div>
+        </div>
+
+        <div class="promo-layout">
+          <div class="promo-phone">
+            <div class="promo-screen" id="promo-phone-mount"></div>
+          </div>
+
+          <div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.6rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+                <button type="button" id="promo-play-btn" class="promo-ctrl-btn primary">&#10074;&#10074; Auto-Playing</button>
+                <button type="button" id="promo-replay-btn" class="promo-ctrl-btn">&#8634; Replay</button>
+                <button type="button" id="promo-audio-btn" class="promo-ctrl-btn">&#128263; Sound Off</button>
+              </div>
+              <span id="promo-timecode" style="font-size:0.8rem;font-weight:800;color:var(--accent-text);">0:00&ndash;0:05 / 0:28</span>
+            </div>
+
+            <div style="height:6px;background:var(--bg-subtle);border-radius:99px;overflow:hidden;border:1px solid var(--border-color);">
+              <div id="promo-progress-bar" style="height:100%;width:17%;background:#0D50BA;transition:width 0.35s ease;"></div>
+            </div>
+
+            <div style="margin-top:0.85rem;padding:0.85rem 1rem;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border-color);">
+              <div id="promo-caption-kicker" style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--accent-text);">Beat 1 of 6 &middot; Hook</div>
+              <div id="promo-caption-text" style="font-size:0.96rem;font-weight:600;color:var(--text-primary);margin-top:0.2rem;"></div>
+            </div>
+
+            <div class="promo-beat-list" id="promo-beat-buttons"></div>
+          </div>
+        </div>
+      </div>
+    </section>
     <section>
       <h2>Core Features</h2>
       <div class="grid">
         <div class="card"><h3>Uncapped Free Daily Care &amp; Notes</h3><p>Log unlimited meals, walks, potty breaks, and daily notes for free—no daily caps or paywalls on essential routines.</p></div>
         <div class="card"><h3>Health Records &amp; Medication Reminders</h3><p>Track vaccinations, vet visits, allergies, prescriptions, and timely medication reminders in one timeline.</p></div>
         <div class="card"><h3>No-Login Sitter Pass</h3><p>Share clear care instructions with a pet sitter via a revocable link—no app download or sitter account required.</p></div>
-        <div class="card"><h3>WatchMyHouse Add-On</h3><p>Keep house-sitting notes, mail, plants, alarm codes, and home routines organized alongside your pets.</p></div>
+        <div class="card"><h3>WatchMyHouse Built In</h3><p>Keep shared house-sitting notes, mail, plants, Wi-Fi, and home routines organized alongside your pets&mdash;while private 1-to-1 door codes, lockboxes, and spare-key spots stay protected inside Your CareCrew.</p></div>
       </div>
     </section>
     <section id="pricing">
       <h2>Simple, Transparent Pricing</h2>
       <div class="grid">
-        <div class="card"><span class="tag">Always Free</span><h3>Free</h3><div class="price">$0</div><p>No credit card required &middot; Zero ads.</p><ul><li>Full solo WatchMyPet &amp; WatchMyHouse setup</li><li>CareChat &amp; Loose-Pet Alerts</li><li>Help neighbors in any CareCircle for free</li><li>2 structured 1-day CareCircle requests / month</li></ul></div>
-        <div class="card featured"><span class="tag">ONE-TIME TRIP COVERAGE · NON-RENEWING</span><h3>14-Day Sitter Pass</h3><div class="price">$4.99</div><p>One-time, non-renewing (+24h travel buffer).<br /><span class="sku">watchmypet_trip_handoff_14d</span></p><ul><li>Multi-day CareCircle shifts &amp; Live Sitter Pass</li><li>Shared WatchMyHouse checklists &amp; Fridge Booklet QR</li><li>14 days + 24-hour travel buffer &mdash; never auto-renews</li></ul></div>
+        <div class="card"><span class="tag">Always Free</span><h3>Free</h3><div class="price">$0</div><p>No credit card required &middot; Zero ads.</p><ul><li>Full solo WatchMyPet &amp; WatchMyHouse setup</li><li>Big-Button Simple View &amp; Printable QR Fridge Booklet</li><li>CareChat, Loose-Pet Alerts &amp; always-$0 neighbor helping</li><li>2 free CareCircle neighbor requests / month (up to 2 days each)</li></ul></div>
+        <div class="card featured"><span class="tag">ONE-TIME TRIP COVERAGE &middot; NON-RENEWING</span><h3>14-Day Sitter Pass</h3><div class="price">$4.99</div><p>One-time, non-renewing 14-day trip pass.<br /><span class="sku">watchmypet_trip_handoff_14d</span></p><ul><li>Multi-day CareCircle shifts &amp; Live Sitter Web Link</li><li>Shared WatchMyHouse checklists &amp; Printable QR Fridge Booklet</li><li>14 full days of trip coverage &mdash; never auto-renews</li></ul></div>
         <div class="card"><span class="tag">Year-Round Sync</span><h3>Unlimited Yearly</h3><div class="price">$24.99/yr</div><p>Auto-renewing annual subscription.<br /><span class="sku">watchmypet_unlimited_yearly</span></p><ul><li>Multi-user household sync (whole household covered)</li><li>Unlimited CareCircle requests &amp; Live Sitter Passes</li><li>Cancel anytime in store settings</li></ul></div>
       </div>
     </section>
@@ -325,5 +480,265 @@
     </nav>
     <p>&copy; 2026 Seahawk Flats LLC &middot; WatchMyPet (<code>com.watchmypet.app</code>) &middot; Maryland, United States</p>
   </footer>
+  <script>
+  (function() {
+    const WMP_PROMO_ASSETS = {
+  wmp: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABIBAMAAACnw650AAAAMFBMVEX///////////////////////////////////////////////////////////////9Or7hAAAAAEHRSTlMAESIzRFVmd4iZqrvM3e7/dpUBFQAAAq9JREFUeNrVVr9v00AUthPHoQUkbyABVdQFCSnBAwtCNJGQgAXSgQ2kRGIJEpDyF1CE6NqysDZLJwbTlYGCQEyVQgZYGKJGDGwWoEDS2Hm8u3N8d/b5ssIb/OPT53vvvvfjbBj/rp19kYLMe49kIO/D+yTpBoQlCTgGMK3JHBsAXklIA5HfMukxQr8kpIsINEWkSJBDKSSCwFCE2gSZikEdoSRwOVJgiLj4cYBbPkCPIxWA8JoceRW9lwEmUpDv8DKQdjIkUvHV0X9YctpSmB4cUBkGfGmy/fMwEkh94nxB2DJ6WyMSCwGYPqzTK9RitUO8LdIrl6nJNH7LgDNMtCJMnZhksSWWYj0jui1KV2AvuKWg9XJ///VGny1dSJFad03gNjWuPpt5EEhd+NjlpMkD3GqadBoStiu7o1/kfJkTOnLgTIJ2FE1EHiYkyFExMRXwdePK8vKF1ht8PEiIafahY+T6EDyNPjSv44sjpeWE68En4ygcCq1gebCF6o6stVnKv3uY88ZYaqC8hxCMN3/wuoQ/xklX7hbribEtdBVpjEDV1pgdWOVxS00gyCd8XAeyl5QReXmRF3yseoWVIXQFnUJHRcr5gdjSA/VAqsZxk4KvqUm20J2VUdZs83hT13sqwu3PWPY/49dTKm/3SZ3Yu9ohegfEYlLbJVT72xxOEcUOSnpOvksbQW8Pk/MysnM7/HmBNMKWgrQHX+JU7iFHqS9W4Yfo8XLWQrSBn7NaI403VsZq4oZCqvxNslBHvaNydHLQCT7J0sZnkdQJqZclToOKY9F54GaR6NnRWUmdMkbqqJqQ9iLjI8sq8ZjTZMyekQa6vHoRaVVHivyNtRUS+evp64jN6JqeVIWMahNtEdhE1Rqd5c15vyybGTNPsiVt3vgpsz7/F+nijvF/2F+gvB5pG2o0agAAAABJRU5ErkJggg==",
+  wmh: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABIBAMAAACnw650AAAAMFBMVEX///////////////////////////////////////////////////////////////9Or7hAAAAAEHRSTlMAESIzRFVmd4iZqrvM3e7/dpUBFQAAAg5JREFUeNrllb0vQ1EUwF9VP3wMnQyE+AOQJsxSsRm0i4REaP8AKaOEYjFY2IxIWLr4+Ad8LMam2LuQ2AyU6tdxzz3vvr6279xr71nevef+3rvn+1lWZ0lX1Mz4c1WeCmSze/hcASiyUD/Ap3iEQMg6B/URdILQrx4aAik3OshfIKgW1UDzYMsbDwXxvHTI244QHYd42wVUxdNvy0rj85qBpCREXD84223oFdfzzsoTovcpEkkOeqDNGGP7MOorEdr4btts704JY+UNZ0rVK+8WTgzEbE2odrxZaLlAJhr1u6oWVTJ2G1BY6ZxI7ND+x21Dmy5IyW/yOUAhUbpJYXqhPXoY0Zowe0ruLi+mtoSi3pIHPybncXapLHdxuv2pNXLjpKe26JHr6mgr5MvJg1PaZZjSkAX/rl5Z/ICyV/lcQn0/4oQA4MgLCrvDEm+OozuiRReU9IaC8NVYn3MtO5c0zJcF8wjybfNzw5E1gCsTsyySGTMwgyLWzwYGK74aMUAn7qZwe3OQctbYdp7JDEBtQ7UY1qlnMv3UZyir3IfkwClH7JpwSq09mQAvqpkqnEuH1FWyLe85CPu/RB+qj7IplU7JifnFh3AaP7Wq/W/YbgHvv+oOkrwOGrEhbY3QJEEXdSJHJdzpoYnm4eYt4X/cRvHMm+o/TX8XvfRrCsAdhE9z42bqCTPUNWN1mvwBXGvOaILlzQkAAAAASUVORK5CYII=",
+  chat: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABIBAMAAACnw650AAAAMFBMVEX///////////////////////////////////////////////////////////////9Or7hAAAAAEHRSTlMAESIzRFVmd4iZqrvM3e7/dpUBFQAAAtJJREFUeNrVVj1oE2EY/vLfxBZipIpgJUHBRUIGRUWkwU4pSsRBx0YEUWhJFVxcGhBnI4pSRGyV4lhQBwehCurgchXBRcJRNwcbaGNJ2niP39/dfXe5u3TtO4Qv7z3v+z3v7x0hO0XCl2dnbxd8HobS/Lekg8q/Rx6IyI33jcbXe1kSXoKQzz0YYQ5075KoBmOVnV+7MJOw5C3ZdzWXOf4MMC44MOf441Vuj5dCNw78VTEDjOjjs7szh+/QW42K0J4HikpUlOpv+X94EehY6hUbdABoZ60oKWpOHHeZcCZL6Cqpi+mWqyYs2yQwrzI8CkhWVdRMZRmbzsRr+CVOQ/hgKjX7KGTEtEqaaBKDkXWCYpBc4liXqpQagxlJTYJaUnMQa27QhCRgexrlmhO0TkeuELL3FrdbkZzWLLM6o9Eh4WY3HdIMmrJB6WEIyxI0wwgMUq40XxXKuc5otqS9maeqLyiko9D3upSdZUH8JCN+00l80col1ay7U1DmdvRqqzV9kxnHhqWJ9pQlSqPYc41E1Cs8C6zhDdE7KoNOT6tQPnh4X7kiyXPjbLoRNja62ceCZ4u42nf8SYnB2uogKCBrEE41oeRAFDvXM1LDTxs/C0o0y2Tgz6uxXOaYOpzuHqvFNHvMX3iuJR2XNHVheEkSitDVIywnfzhAM/zhxetyiQnMFIy0golzTMVah1ym6JpRQQkaz7uik8FpavfdoTk0lnOxZPuqmw1e0REW63yfPV4FehuRkViwz/tZJDUPkIYv1vtAc5bfFlrWT/J4xs8RW5t4IBq86eeIhGn1xeKcYI7q3hHl6aMNMWzAlk/YUcmEO/oYnBzuyPBNNm+YuTL7bfnnmaVni7/Qpv1Bo2bfbQZULGGCvgXV1XytFoNAeYFpB3ZIYhu3EaL3v43tIJ9uUyW1jdtIGI494iPPab/0/ZLJB9bNHuZa/4+i0sIO+Xr7D94iIV5eCguMAAAAAElFTkSuQmCC",
+  circle: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABIBAMAAACnw650AAAAMFBMVEX///////////////////////////////////////////////////////////////9Or7hAAAAAEHRSTlMAESIzRFVmd4iZqrvM3e7/dpUBFQAAApBJREFUeNrtVb+LE1EQnt3c71yxiNiIEBs9hNOT01ITsbAQVBDEwnBqoeUJgoVwmItYWcT2CjnF4hpJLC2EqGCjRVQ4xSJsoVWaBe9yF7LJjvPm7W7cH2/fP3BTZB/zvjdv3nwzXwD2LG4HXn++pcNM2IjDmxpQDcl2szHjyHYlE3RIgr4qtnN3b9PvkgR1aXnkwUIcYzbRqwCsS1APYArRLcRA87TlAjQkqA/QpM/3GEj48N4INInyVCQjP9+aBO36L4hmxQdxC4oYWUSrOsW+bchL0Bu4jPL+CBvs+wumI75eAU6kRDLZ9x7gkvj+AZhlRyGFsxKh64idgs9PL1aCmYBX8/oTPv+IHC/iJV/BQYTW8Rb+TJK3yAH2P3z3ZeMch1xUdcGcLXIZVhMbV/nceUvU1JF18kSBjFMc+zSD6rSea2FnAQxBnedIhnN1jmh2GLS8aR0VG79Fvd37h/ddaIqHnRUHqkZ5h0HHsU2YX0979GyXKc01qRy1t88J1SYaQkp+WHCHyv5MpjlNzFwDo/wffzcc7Fu85Y7aqyJSb6D3KXC1iHaegq3AU5SzkMdh4BnzmSxKrLBZiaemKAXN5MlrlvgOv7+68loncOX9kS23Q/Ym2psgaQ6Cj61VlTStZQ8znNRLkLEytPQYDB+mNCq2q4t0jPh4qdM7JzkFiYQaicH07eLjcHmGMDupx218FQyKo1REumIVIBi5bnoiB2lKSqF4KFTaaPkzvJ4l0vOyNtMiUEUFEmo3sDhQX12eZdr+yBl9U4PERYOaFDF1oW0cab3SfFkNpi/dpLyipttsX6AzTQpzJRs0w7dpGollfFvX2rU0zU3558yqZPj30dPPZBM/6EGTGxbsWdL+AZS/5qOOoRaAAAAAAElFTkSuQmCC",
+  heroWmp: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIcAAACyBAMAAACafsEnAAAAMFBMVEX///////////////////////////////////////////////////////////////9Or7hAAAAAEHRSTlMAESIzRFVmd4iZqrvM3e7/dpUBFQAACOlJREFUeNrtWklsG1UYfvZ4nMRJJJdCVVoSGShUlUjibhIgIG5YJCTU5FBx4IAjQVtOjQ9shUN8QKVIQFx6YJNwWIUEyAGJVUhOEYtYpykqQkAZOS036Kh1Yif2eB7vzZvlzZvFM+MekOh/iMbz3nzz/+/f/wkA/0W65Cr/W690WVgvKt8k/WFsEZWvHBc4EUJ40hfGegltLTitDENMr/rA4AS8s+G0pK5AOdUeZErdCXP2lS6yAs+0xejRdi7alwa1JTjZBiNS0jY6yDOtg9TbgGzUN8K0DV8y1vLejAjGRpt+4sYSXPUEucLcaDuUPnPNk5VI2dxnE3ycAlnxAOml9rVY+y5Ri14KsuybcD1XRMttbYTQnHWRJ3c1KCXtBqIbguh0sgn15tHNGsoJFwztXfDLtaqiaw72ikzwZrKp6QIyrNlqklw1HZRTBSAqemlZN7S85mqK1Vtn8L15dDHkdbQ9pglEJbt6yrpmOXIqSsojBswaui7YNKyotnOLo/ZIMCJLsvojiy+P08sx07V5d1/uo11GVcV5ermbUljRVZ5p2p4TtqPr1ZSDacBNHnKWeiyK27ysX1eOLprNkEzfq1AHZIkaI/RREx9TbCkoa/VO0Thj2tZyVrNk41ZEtBqz+q4UawAT1iBXdU4Hixb7TLMGa9wQHf1nmHGIadZki5ZD0ITPWEGKzFFl2fBVsgQ7zagWrOYqMUY4zjqqYDlpzWibGDWyZs0aFf1mi4JZjeoH32TTMvxlx90v/3jq7NlT3z106/USGyOGDV+k/K/pkA3tlLKCzDmBRG7bairCgbDNR2/PGB447wRyHVS+3aVFXCdaBpE7f8Lh0QsE6005GnMFqcSe0U1q2AlENlP+264gv5pFkjuI5iBtaM5Q8Ryj4pZ6OeQDg0SUUUbFqmEQg+Ykn4wQiy2waTpFO44HKdTGPOtcaSqhelGNCh+TbCjI0JHUg+apZybYOD5JLWqM//HZC4cPH37qpXdp5Ax1BGk2fOYZx/n90DYjOqy94zGRKW3KbCCm1KVXD7/dx0Rq7nGNndOsWdCVxXFKO/ITDv3GNe9R2uFsIbTPyInETn51LpUi96irxxyS1zVJUjMsGxb7hmvNtk7QLVZ9ZAmAnZpOT5J0sKqf+VGPEjRW0vSjMd9FjhIJ9+EWvWTAVvKcZ0UdKxNLUXWxfK0Az+nWJemhDyG+3qZB4AVVBdNWTzLqW5xHnz7att/hP5/QayvTRsddaltPMrxDS1dGb1ANABJnugTeT2Pg2ihU6NKRrTba0DB9kJYbKf8gWfbFunxy0j+Iro3TTNXg2hZ4tQoTTI/RCiCNXl3X2ED9c6ARR9zWe2FHaKWDDUqm2BJ03HJE/lmRmSZDCcgIccFJa/uwFHjw02Ot6xI+5gzO7W3NEqcbIWZQV1gidZatN/0RDuopOotmwozDpmhDKbeZVHjEgzxVniyEAkHhzaxyhOBGostjhtTScsgZYQ8lzrqAjES36lf7kyFfDzYLSq7TOecNklObGYxudJwEhcBwmLGFwFA64WSLr1lcm2imZ+DZ8BhcuXNGIjNs7gxBd0HfM1tX6tYx/EyPPSfTfufYLnQgTBnD0AbY+alyItPuuNfLLz7YZsxun586TQW/dnaKy32MWSkd/uIYygS/jGi1jtOXjt2+GdHnk1+5fl3wwYg+YYOvsQtF/4wYRT8bhjcGYMQcY8tpl1P1FZ+LTmN9anzgy1iNifoHFCMiDOg1OiutjBMjBX8gCZv0FCO+qymBfeuAycgxvyAG840k+znHf/9gDmHeb/s5p30jQyIpxUiQss70kxNWRgIVAkaHizoGmpF8EBBTHadpr2kGi6bmIGdXOdSxWmeg/8BQx2ppeaHPj2mO8VpyHdAFoHHXAV3Aboih4C2Vwyg0HxjELk8zOIZdnsUQIDZ5QjSItnlquDqPmaeGbqk8vsYG9x8Yrt21DKvCS0PHg/DS0IVAKEtjhlXBxm+udU0+NIhptJ10alMBiqP2Sp7rAIR3/beMIFTuvNszlLzQEUh3h+ZKVSYN0BkNmVVKB6yUOj1W1ZUPPp8GF+kiXaQwid1vpOeQk0W2oYvthvsaj2bVnBMhK5xWQUa2b9/GgoygnJBAJWbUGMDtNlqsmQJputXwVsybPbgxUegl4bO3gcflkyBuZKlsxQrCq9/seL2j4+Fn7xhpcZD8bw9+OCsVQAIl7uieVDQFin9tRczfhrifyW8aw08tqd1HYS0W6EpeRu9Bd7g96Ge2rs5moyizFGEFDNRB5FnY2H2+CxcCMQF3gcVPJOUIAmmodU8hi3jvWubR2xJ1/D2wkeT1L7XCJBBeqYLR86jP+l6EVV5qfQSyyjsovpbh32ID57EUrvgLw6j7Gq1gkJ46mJJfgsdiYutTIvhsVEnUwNQckkNlfbqK8vkX4N4VIKwkN8A03yrnkdRioQcJUipgkKFaFB4Bu+tgVEvV4wvxZncDFHMRdDJgZglkFwGvpAF3PxDmUc00yTdHKqB/qVSIwXRUyvDKQw9IC90IkG+BQa16Gaz21GNKUkxzuDMaVUESpDwSZhFPk7yMGM3OlwtAyMdlNUvL6b7Wk/sOKikdJFHrr0albS1kAMjuhlWQXpK0BMSakONlTgbCBAKZPt5XQyBv7U1rVYMBEl8dmQelvauIcwQyQoOUNBAg3NECCGSwOlrBQuDSQz60b99eQ5xoq5QHUz/UMOdIkypINzKeyJhqbEIuJoPsn3UMkmiiP7z6kSpBXjO4ZBQRGTCKP6HPnAExqQrGl5DxFMDQCkDooJxDwvSjRgM9H8cNZUwmxp8DN62CAT1HTiGv6cWmPQA/LcJzYLD1JpiRH5VOgFIOiZSLNtHTs6BYQNgIgICAmcZBaREdzcdaO72Cq1+0P1qCzQNzIC7JoEvCk6XSBAaJIFUJadWlxTraSgRBO5opwAmKdii70J8d2P24/RkcQi5FDnPZI0jfm9C9nSlwKwBXk+BSxr45Rh677GGcqbmxwFFKzHce6WLBW1uHZmrlAsTckcoFANmQ+T+kp38BAG4f6eColF4AAAAASUVORK5CYII=",
+  heroWmh: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIcAAACyBAMAAACafsEnAAAAMFBMVEX///////////////////////////////////////////////////////////////9Or7hAAAAAEHRSTlMAESIzRFVmd4iZqrvM3e7/dpUBFQAABhFJREFUeNrtWW1oW1UYfu9N0rRZCmkHuq12pp2KjjamxSmF2UZQFFxXJwzUUVsdCCKz+bHh0Enzww9wxUZQsPZHNwbOj7m0fv0p2o+BrXSSdNYpKsZ+jXZ0CdgvkyY53ntzz809SW5yz737532gNPfec577nve85z3Pey6AAQMGDBSH+dXjujlMIwhd0tCvtra2RrpoQxyeoObYFYlEbnjFCyvPgf6lJuniu82KF70CCXqPlqSb7/VP+ndVmgNtObSQzKW9GhRJ0M/aSQ5iDpTyaCUpiUokaFMrSS+SwaeNZJecg9K3mIQNEiR0cYtJmkkOOt+KJGbs1aWoBt+KJN1i16S7HtvipY3YMtzzCrBh8WfcQWnJCDbECVCHCb+kI7mB+53l7jAB7Fs3FQlGXLhlw5fXNJH40/cGaH0rJ8HZqIS0jI6kk8hUFL6VkWxINy1IChtKkpQsQbfimwuUJPJ0JkWcOt9Kw+fjLAMp+GMqOBgcq2icuJ/JDGcL9HZkDT57pUgRl/QQHeQoWRb83iR55Ex2i4A0IIGlKU/4lqLEiYY7XkPKYSUtbJQ4XrPvVL59kY+ElCy9ewu4HKEI97eex6FhIhlu5PFaCZkvp6Hge+QBT9ekVN4gf1yaonkWp+KiUVohDxbdzUwXUbH92yQ5LnUu92mF4NunRHO3nEoRibVG7JDQgYg35idhwd4jNhlUjmtxUcSE17QSE8Sirecd7DN42y2wOHDwx58E9iWshTIv+COYlViLZIqpYLbJHUitFLEqh8o2VDDgFSIhQT7JJK68AU8sskzEXcl6tBep3uUkzZEbCUfEJ/PFlbpoSiKP0H7gQlTllrCfp1g571Z8w5DaNDyvPFZ18q5K0XesWkPEdDsHCvlEbTmh2NZKo8q6FQKbG456fWhVGA7sX6FQqgeUGjtpNDNV42w85gG9YF7XUBDmciDkvgkcNOo8H44hbVWyHI9TqdD82KuljstOi2EtFWXWqghoqm1JtGursgnsFPOqnmjHAnRIbYemj3Nz5LOUxTGnAH9zKqgo1YbwO+oSycIM0Fbpwra8RDSvozVELG1m8mzUNMcFXdknQK3UhmDNm/RkV10JqnOLAXKRYAE0RhVZNsJ6bEiKMlgDckXcQVX8ZVCd7rZI1KG0CQ3LmE6ZIRpP/QTfmhULMVW7fjqxt2iaX0J9b0qqcl5D/nCJfU/h0WjJipasoy1te2eAJBnVRFJNnrFpS63morWpGvTmORXSNZ6kQyOJfH7WNG81Af2jycSbjtHI6zTtowEI6h+N+AVC32gyxeWGDg4pvw3qEmkDlOenBSY5potDnOQ5nQI6rHeCcdLXNcF4P50HvTiG4k7dJMzDbjBgwIABAwYMGLipYA57wHKYvh+hsUxcCbg7VVR2lbrhFTD7+LcKqoblv5e86ISdPuGK08PVxbVbuZ+JOGx8yWkOCd14pTbig65pTFLOkTz96XNgfQt2vAm3fv6JB2756A3SklHLsKfcu+8oWBcegruOsnP3O2F4DIZHtwPUmtBQhSvpsPGnIeVJaIkxXAES4j/neYnac7bspM/VOHXRX3X9a+v1C5W/Dy/CxLemH0IuJ7NoQqlINOnojj8aHbUnwBUzo0N3eu3Jhl6iEmIW7I8MvswAM88Np83NMMvQAxNHyt6f3eYvCbHpgiU4C4HV8gTcy5F84OYMqj1ISvbJ8spQP9z94TXzNPRzXpiDVpisrrtv1jJt97FovLE5CeFR6F0TSJgRlPJ15HzsO30ALk2Yl1+4ypF8Jji2HSZtU5a/4ReXM+1YCIfSJC0xsPRHV9u2Tr59giBp74O+GZsfrnLD6cEk5k1LCN45jac4sM6EZ+2phkCMcULb+u1xgEaylF7nprNsbMeGaa3C5d1eKZBADWdJ/RoXbIOwO+loRt8hbymKoJgp0RdetaIfvyCLMts01PvZy5PfQM+M+c/LFeNwAM5zFfYo2ELA/nUGblsB8/foV2BGEu1LbBAlOznNnvoqZ4Vwo3AKEc/9c/CXwoXdJ3zDZbg/lreedTPcwz18yz01ak8v3nXoX8Gl54wsZsDA/wD/AfA2gowPkBbHAAAAAElFTkSuQmCC"
+};
+    const BEATS = {
+      wmp: [
+        { beat: 1, time: '0:00–0:05', pct: 17, tab: 'Pets', sub: 'checklist', label: '1 · Daily & Travel Sync', superTop: 'NO MORE “DID ANYONE FEED THE DOG?”', superSub: 'Effortless daily pet care · Worry-free trips · $0 Free', vo: 'No more asking "Did anyone feed the dog?" WatchMyPet keeps daily care free and travel handoffs effortless.' },
+        { beat: 2, time: '0:05–0:09', pct: 33, tab: 'Pets', sub: 'checklist', checked: true, label: '2 · Timestamps & Simple View', superTop: 'WHO FED + KIDS’ 7-DAY SCOREBOARD', superSub: 'Live timestamps, scoop photos & Big-Button Simple View', vo: 'See who fed or walked with live timestamps and scoop photos, plus a kids’ weekly scoreboard in Simple View.' },
+        { beat: 3, time: '0:09–0:14', pct: 50, tab: 'Circle', sub: 'friend', label: '3 · CareCircle ($0 Neighbors)', superTop: 'CARECIRCLE · NEIGHBORS HELP $0 FREE', superSub: '2 free 2-day favors/mo · Friends never hit a paywall', vo: 'Invite neighbors to CareCircle once. Helping you is always free, with two free two-day favors every month.' },
+        { beat: 4, time: '0:14–0:19', pct: 68, tab: 'Circle', sub: 'sitter', label: '4 · Browser Sitter Web Link', superTop: 'SITTER WEB LINK · CODE, LOCKBOX OR KEY', superSub: 'No app needed · Direct Venmo/Zelle pay (0% cut)', vo: 'Send sitters a browser link—no app needed—with a private code, lockbox, or key spot and direct Venmo pay.' },
+        { beat: 5, time: '0:19–0:23', pct: 84, tab: 'Pets', sub: 'info', label: '5 · Scan Label & Supplies Low', superTop: 'SCAN LABEL + 1-TAP LOW → CARECHAT', superSub: 'Snap a label photo to autofill · Low alerts CareChat', vo: 'Snap any food or medicine label to autofill supplies, and tap Low to alert CareChat right away.' },
+        { beat: 6, time: '0:23–0:28', pct: 100, tab: 'Pets', sub: 'finale', label: '6 · $0 / $4.99 / $24.99 Plans', superTop: '$0 FREE · $4.99 TRIPS · $24.99/YR UNLIMITED', superSub: 'Zero ads · Printable QR Fridge Booklet · Co-Owners Sync', vo: 'Start free with zero ads and a printable Fridge Booklet, grab a $4.99 trip pass, or go Unlimited for $24.99.' }
+      ],
+      wmh: [
+        { beat: 1, time: '0:00–0:05', pct: 17, tab: 'House', sub: 'checklist', label: '1 · 3-Tab Home & Sitter Guide', superTop: 'NO MORE KEYS OR CODES IN GROUP TEXTS', superSub: 'Organized weekly home routines · Effortless sitter handoffs', vo: 'Stop texting lockbox combos and plant notes in scattered threads. WatchMyHouse keeps home routines free and sitter handoffs effortless.' },
+        { beat: 2, time: '0:05–0:09', pct: 33, tab: 'House', sub: 'checklist', checked: true, label: '2 · Mail, Plants & Scoreboard', superTop: 'WHO DID IT + KIDS’ 7-DAY SCOREBOARD', superSub: 'Mail, plants & trash timestamps + Big-Button Simple View', vo: 'See who grabbed mail or watered plants with live timestamps, photos, and a kids’ weekly scoreboard in Simple View.' },
+        { beat: 3, time: '0:09–0:14', pct: 50, tab: 'Circle', sub: 'friend', label: '3 · CareCircle ($0 Neighbors)', superTop: 'CARECIRCLE · NEIGHBORS HELP $0 FREE', superSub: '2 free 2-day favors/mo · Neighbors never hit a paywall', vo: 'Invite neighbors to CareCircle once. Helping you is always free, with two free two-day favors every month.' },
+        { beat: 4, time: '0:14–0:19', pct: 68, tab: 'Circle', sub: 'sitter', label: '4 · Browser House Web Link', superTop: 'SITTER WEB LINK · CODE, LOCKBOX OR KEY', superSub: 'Browser guide · Direct Venmo/Zelle pay · 1-tap shutoff', vo: 'Send sitters a browser house guide—no app needed—with a private code, lockbox, or key spot only they see.' },
+        { beat: 5, time: '0:19–0:23', pct: 84, tab: 'House', sub: 'info', label: '5 · House Supplies Low → Chat', superTop: 'SUPPLIES LOW? AUTO-ALERTS CARECHAT', superSub: '1-tap restock flags inside one calm, trip-pinned thread', vo: 'When paper towels or plant supplies run low mid-trip, one tap marks them Low and alerts CareChat right away.' },
+        { beat: 6, time: '0:23–0:28', pct: 100, tab: 'House', sub: 'finale', label: '6 · $0 / $4.99 / $24.99 Plans', superTop: '$0 FREE · $4.99 TRIPS · $24.99/YR UNLIMITED', superSub: 'Urgent Home Alerts · Printable Fridge Booklet · Zero ads', vo: 'Start free with Urgent Home Alerts and a printable Fridge Booklet, grab a $4.99 trip pass, or go Unlimited.' }
+      ]
+    };
+
+    let mode = 'wmp';
+    let idx = 0;
+    let playing = true;
+    let soundOn = false;
+    let timer = null;
+    let audioCtx = null;
+    let chordTimer = null;
+
+    function tintIcon(url) {
+      return '<span class="promo-tint-icon" style="-webkit-mask-image:url(\'' + url + '\');mask-image:url(\'' + url + '\');"></span>';
+    }
+
+    function playAmbientChord(ducked) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const gainVal = ducked ? 0.018 : 0.045;
+        [261.63, 329.63, 392.0].forEach(function(freq) {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(gainVal, now + 0.18);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+          osc.connect(g);
+          g.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 2.25);
+        });
+      } catch (_) {}
+    }
+
+    function stopTimersAndSpeech() {
+      if (timer) { clearTimeout(timer); timer = null; }
+      if (chordTimer) { clearInterval(chordTimer); chordTimer = null; }
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (_) {}
+    }
+
+    function renderPhone() {
+      const isWmp = mode === 'wmp';
+      const beats = BEATS[mode];
+      const b = beats[idx] || beats[0];
+      const titleMap = { Pets: ['WatchMy', 'Pet'], House: ['WatchMy', 'House'], Chat: ['Care', 'Chat'], Circle: ['Care', 'Circle'] };
+      const pair = titleMap[b.tab] || ['WatchMy', 'Pet'];
+
+      let middle = '';
+      if (b.sub === 'finale') {
+        const heroSrc = isWmp ? WMP_PROMO_ASSETS.heroWmp : WMP_PROMO_ASSETS.heroWmh;
+        middle = '<div style="padding:10px;display:flex;flex-direction:column;gap:8px;">' +
+          '<div style="background:linear-gradient(135deg,#0D50BA,#1D6AE5);border-radius:14px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;">' +
+            '<img src="' + heroSrc + '" alt="Brand Logo" style="height:36px;width:auto;object-fit:contain;" />' +
+            '<span style="color:#fff;font-size:10px;font-weight:800;">ZERO ADS</span>' +
+          '</div>' +
+          '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center;">' +
+            '<div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:6px 4px;"><div style="font-size:11px;font-weight:800;color:#065f46;">$0 Free</div><div style="font-size:9px;color:#047857;">Daily + 2 Favors</div></div>' +
+            '<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:6px 4px;"><div style="font-size:11px;font-weight:800;color:#0D50BA;">$4.99</div><div style="font-size:9px;color:#1e40af;">14-Day Pass</div></div>' +
+            '<div style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:10px;padding:6px 4px;"><div style="font-size:11px;font-weight:800;color:#3730a3;">$24.99/yr</div><div style="font-size:9px;color:#3730a3;">Co-Owners</div></div>' +
+          '</div>' +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:10px;font-weight:700;">' +
+            '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:9px;padding:7px;">' + (isWmp ? '&#128227; Pet Loose Alert' : '&#128680; Urgent Home Alert') + '</div>' +
+            '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:9px;padding:7px;">&#128184; 0%-Fee Direct Pay</div>' +
+            '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:9px;padding:7px;">&#127942; Simple View</div>' +
+            '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:9px;padding:7px;">&#128196; QR Fridge PDF</div>' +
+          '</div>' +
+        '</div>';
+      } else if (b.tab === 'Circle') {
+        const focusSitter = b.sub === 'sitter';
+        middle = '<div style="padding:8px 10px;display:flex;flex-direction:column;gap:7px;">' +
+          '<div style="background:#fff;border:' + (!focusSitter ? '2px solid #0D50BA' : '1px solid #e2e8f0') + ';border-radius:12px;padding:8px 10px;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:11.5px;">Mike R. &middot; Neighbor</strong><span style="background:#10b981;color:#fff;font-size:9.5px;font-weight:800;padding:2px 8px;border-radius:99px;">Sharing On &#9679;</span></div>' +
+            '<div style="font-size:10px;color:#475569;margin-top:2px;">Helps you $0 Free &middot; 2 free 2-day favors/mo</div>' +
+          '</div>' +
+          '<div style="background:#fff;border:' + (focusSitter ? '2px solid #0D50BA' : '1px solid #e2e8f0') + ';border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:5px;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:11.5px;">Sarah M. &middot; Hired Sitter</strong><span style="background:#0D50BA;color:#fff;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:6px;">Share Link &#8599;</span></div>' +
+            '<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:5px 7px;font-size:10px;"><strong style="color:#0D50BA;">&#128273; Only Sarah sees:</strong> Door Code &middot; 4829# (or Lockbox / Key)</div>' +
+            '<div style="font-size:9.5px;color:#047857;font-weight:700;">&#128184; Direct Venmo / Zelle &middot; 0% cut &middot; 0 cards stored</div>' +
+          '</div>' +
+        '</div>';
+      } else if (b.sub === 'info') {
+        middle = '<div style="padding:8px 10px;display:flex;flex-direction:column;gap:7px;">' +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;border:1.5px solid #0D50BA;border-radius:9px;overflow:hidden;font-size:10.5px;font-weight:800;text-align:center;">' +
+            '<div style="padding:5px;color:#0D50BA;background:#fff;">Task Checklist</div>' +
+            '<div style="padding:5px;background:#0D50BA;color:#fff;">' + (isWmp ? 'Pet Info' : 'House Info') + '</div>' +
+          '</div>' +
+          '<div style="background:#fff;border:2px solid #f59e0b;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:11px;">' + (isWmp ? 'All Pet Supplies' : 'All House Supplies') + '</strong>' + (isWmp ? '<span style="background:#0D50BA;color:#fff;font-size:9px;font-weight:800;padding:2px 7px;border-radius:99px;">&#128248; Scan Label</span>' : '') + '</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:6px 8px;">' +
+              '<span style="font-size:10.5px;font-weight:700;">' + (isWmp ? 'Salmon Kibble' : 'Kitchen Paper Towels') + '</span>' +
+              '<span style="background:#f59e0b;color:#fff;font-size:9.5px;font-weight:800;padding:2px 8px;border-radius:6px;">Low &#8594; Chat</span>' +
+            '</div>' +
+            '<div style="font-size:9.5px;color:#b45309;font-weight:700;">&#128230; Auto-posted Running Low alert to CareChat</div>' +
+          '</div>' +
+        '</div>';
+      } else {
+        const checked = Boolean(b.checked);
+        const task1 = isWmp ? 'Morning Kibble (1.5 scoops)' : 'Bring in Mail & Front Packages';
+        const task2 = isWmp ? 'Fresh Water & Evening Walk' : 'Water Sunroom Plants & Herbs';
+        middle = '<div style="padding:8px 10px;display:flex;flex-direction:column;gap:7px;">' +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;border:1.5px solid #0D50BA;border-radius:9px;overflow:hidden;font-size:10.5px;font-weight:800;text-align:center;">' +
+            '<div style="padding:5px;background:#0D50BA;color:#fff;">Task Checklist</div>' +
+            '<div style="padding:5px;color:#0D50BA;background:#fff;">' + (isWmp ? 'Pet Info' : 'House Info') + '</div>' +
+          '</div>' +
+          '<div style="background:#fff;border:' + (checked ? '2px solid #10b981' : '1.5px solid #0D50BA') + ';border-radius:11px;padding:8px 10px;display:flex;align-items:center;gap:8px;">' +
+            '<span style="width:20px;height:20px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;' + (checked ? 'background:#10b981;color:#fff;' : 'border:2px solid #0D50BA;') + '">' + (checked ? '&#10003;' : '') + '</span>' +
+            '<div style="min-width:0;flex:1;"><div style="font-size:11px;font-weight:700;' + (checked ? 'text-decoration:line-through;opacity:0.72;' : '') + '">' + task1 + '</div>' +
+            '<div style="font-size:9.5px;font-weight:700;color:' + (checked ? '#059669' : '#64748b') + ';">' + (checked ? '&#10003; Alex &middot; 7:32 AM &middot; &#128247; Photo' : '7:30 AM &middot; Live household sync') + '</div></div>' +
+          '</div>' +
+          '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:11px;padding:8px 10px;display:flex;align-items:center;gap:8px;">' +
+            '<span style="width:20px;height:20px;border-radius:6px;border:1.5px solid #cbd5e1;display:inline-flex;"></span>' +
+            '<div><div style="font-size:11px;font-weight:600;">' + task2 + '</div><div style="font-size:9.5px;color:#64748b;">&#127942; Kids’ 7-Day Scoreboard in Simple View</div></div>' +
+          '</div>' +
+        '</div>';
+      }
+
+      const tabs = isWmp
+        ? [{ id: 'Pets', icon: WMP_PROMO_ASSETS.wmp }, { id: 'House', icon: WMP_PROMO_ASSETS.wmh }, { id: 'Chat', icon: WMP_PROMO_ASSETS.chat }, { id: 'Circle', icon: WMP_PROMO_ASSETS.circle }]
+        : [{ id: 'House', icon: WMP_PROMO_ASSETS.wmh }, { id: 'Chat', icon: WMP_PROMO_ASSETS.chat }, { id: 'Circle', icon: WMP_PROMO_ASSETS.circle }];
+
+      const navHTML = '<div style="display:grid;grid-template-columns:repeat(' + tabs.length + ',1fr);gap:5px;padding:6px 8px 9px;background:#fff;border-top:1px solid #e2e8f0;">' +
+        tabs.map(function(t) {
+          const act = b.tab === t.id;
+          const st = act ? 'background:#DCEBFF;border:1px solid rgba(13,80,186,0.22);color:#0D50BA;font-weight:800;' : 'color:#64748b;font-weight:600;border:1px solid transparent;';
+          return '<div style="border-radius:13px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;' + st + '">' +
+            '<span style="font-size:9.5px;line-height:1;">' + t.id + '</span>' +
+            tintIcon(t.icon) +
+          '</div>';
+        }).join('') +
+      '</div>';
+
+      document.getElementById('promo-phone-mount').innerHTML =
+        '<div>' +
+          '<div style="padding:7px 14px 3px;display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;color:#475569;"><span>9:41</span><span>5G 100%</span></div>' +
+          '<div style="padding:4px 12px 6px;display:flex;justify-content:space-between;align-items:center;">' +
+            '<span style="line-height:1;"><span style="font-size:13.5px;font-weight:600;color:#475569;">' + pair[0] + '</span><span style="font-size:18.5px;font-weight:800;color:#0D50BA;">' + pair[1] + '</span></span>' +
+            '<span style="font-size:9.5px;font-weight:700;color:#64748b;border:1px solid #e2e8f0;background:#fff;padding:2px 8px;border-radius:99px;">Contacts &middot; &#9881;</span>' +
+          '</div>' +
+          '<div style="margin:2px 10px 4px;padding:8px 10px;border-radius:13px;background:#0f172a;color:#fff;">' +
+            '<div style="display:flex;justify-content:space-between;font-size:8.5px;font-weight:800;color:#93c5fd;"><span>' + b.time + '</span><span>' + b.beat + ' / 6</span></div>' +
+            '<div style="font-size:10.5px;font-weight:800;margin-top:2px;">' + b.superTop + '</div>' +
+            '<div style="font-size:9px;color:#cbd5e1;margin-top:1px;">' + b.superSub + '</div>' +
+          '</div>' +
+          middle +
+        '</div>' +
+        navHTML;
+
+      document.getElementById('promo-timecode').textContent = b.time + ' / 0:28';
+      document.getElementById('promo-progress-bar').style.width = b.pct + '%';
+      document.getElementById('promo-caption-kicker').textContent = 'Beat ' + b.beat + ' of 6 · ' + (isWmp ? 'WatchMyPet' : 'WatchMyHouse');
+      document.getElementById('promo-caption-text').textContent = '“' + b.vo + '”';
+      document.getElementById('promo-mode-wmp').className = 'promo-switch-btn' + (isWmp ? ' active' : '');
+      document.getElementById('promo-mode-wmh').className = 'promo-switch-btn' + (!isWmp ? ' active' : '');
+      document.getElementById('promo-play-btn').innerHTML = playing ? '&#10074;&#10074; Auto-Playing' : '&#9654; Play Tour';
+      document.getElementById('promo-audio-btn').innerHTML = soundOn ? '&#128266; Voice + Music On' : '&#128263; Sound Off';
+
+      document.getElementById('promo-beat-buttons').innerHTML = beats.map(function(item, i) {
+        return '<button type="button" data-beat-idx="' + i + '" class="promo-beat-btn' + (i === idx ? ' active' : '') + '">' +
+          '<div style="font-size:0.74rem;font-weight:800;color:var(--accent-text);">' + item.time + '</div>' +
+          '<div style="font-size:0.86rem;font-weight:700;margin-top:1px;">' + item.label + '</div>' +
+        '</button>';
+      }).join('');
+    }
+
+    function scheduleNext() {
+      stopTimersAndSpeech();
+      if (!playing) return;
+      const b = BEATS[mode][idx];
+      if (soundOn && 'speechSynthesis' in window) {
+        playAmbientChord(true);
+        chordTimer = setInterval(function() { playAmbientChord(true); }, 2400);
+        try {
+          const u = new SpeechSynthesisUtterance(b.vo);
+          u.rate = 1.02;
+          u.onend = function() {
+            if (!playing) return;
+            timer = setTimeout(function() {
+              idx = (idx + 1) % BEATS[mode].length;
+              renderPhone();
+              scheduleNext();
+            }, 700);
+          };
+          u.onerror = function() {
+            timer = setTimeout(function() {
+              idx = (idx + 1) % BEATS[mode].length;
+              renderPhone();
+              scheduleNext();
+            }, 4700);
+          };
+          window.speechSynthesis.speak(u);
+          return;
+        } catch (_) {}
+      }
+      timer = setTimeout(function() {
+        idx = (idx + 1) % BEATS[mode].length;
+        renderPhone();
+        scheduleNext();
+      }, 4700);
+    }
+
+    document.getElementById('promo-mode-wmp').addEventListener('click', function() {
+      mode = 'wmp'; idx = 0; renderPhone(); scheduleNext();
+    });
+    document.getElementById('promo-mode-wmh').addEventListener('click', function() {
+      mode = 'wmh'; idx = 0; renderPhone(); scheduleNext();
+    });
+    document.getElementById('promo-play-btn').addEventListener('click', function() {
+      playing = !playing; renderPhone(); scheduleNext();
+    });
+    document.getElementById('promo-replay-btn').addEventListener('click', function() {
+      idx = 0; playing = true; renderPhone(); scheduleNext();
+    });
+    document.getElementById('promo-audio-btn').addEventListener('click', function() {
+      soundOn = !soundOn;
+      if (soundOn && !playing) playing = true;
+      renderPhone();
+      scheduleNext();
+    });
+    document.getElementById('promo-beat-buttons').addEventListener('click', function(e) {
+      const btn = e.target.closest('[data-beat-idx]');
+      if (!btn) return;
+      idx = Number(btn.getAttribute('data-beat-idx')) || 0;
+      renderPhone();
+      scheduleNext();
+    });
+
+    renderPhone();
+    scheduleNext();
+  })();
+  </script>
 </body>
 </html>
