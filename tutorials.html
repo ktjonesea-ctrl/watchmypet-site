@@ -349,12 +349,11 @@
 
  <div class="bg-slate-900 text-slate-200 border-b border-slate-800 text-xs">
   <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
-   <nav class="flex flex-wrap items-center gap-3 sm:gap-4 font-semibold" aria-label="WatchMyPet site navigation">
-    <a href="./index.html" class="text-white hover:text-blue-300 transition inline-flex items-center gap-1.5">
-     <span>&larr;</span><span>WatchMyPet Home</span>
-    </a>
+   <nav class="flex flex-wrap items-center gap-3 sm:gap-4 font-semibold" aria-label="Sister app site navigation">
+    <a href="./index.html" class="text-white hover:text-blue-300 transition">WatchMyPet</a>
+    <a href="./watchmyhouse.html" class="text-white hover:text-blue-300 transition">WatchMyHouse</a>
     <span class="text-slate-600">|</span>
-    <a href="./tutorials.html" class="text-[#7AA2F7] font-extrabold">All Videos &amp; Tours</a>
+    <a href="./tutorials.html" class="text-[#7AA2F7] font-extrabold">All Videos &amp; Tours (17)</a>
     <a href="./support.html" class="text-slate-300 hover:text-white transition">Support Center</a>
     <a href="./privacy.html" class="text-slate-400 hover:text-white transition hidden sm:inline">Privacy</a>
     <a href="./terms.html" class="text-slate-400 hover:text-white transition hidden sm:inline">Terms</a>
@@ -473,12 +472,19 @@
  <main class="max-w-7xl mx-auto px-4 py-5">
 
   <section aria-label="Direct Video and Interactive Tour Directory" class="mb-5 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-   <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+   <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
     <div>
-     <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-[#0D50BA] border border-blue-200">Complete Video &amp; Tour Library · 13 Live Presets</span>
-     <h2 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">Jump Directly to Any Marketing Video or Interactive App Tour</h2>
+     <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-[#0D50BA] border border-blue-200">Complete Sister-App Video Library · 17 Live Presets</span>
+     <h2 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">WatchMyPet &amp; WatchMyHouse Marketing Videos &amp; Interactive Tours</h2>
     </div>
-    <span id="activePresetUrlBadge" class="text-[11px] font-mono text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">?video=wmp-promo-web</span>
+    <div class="flex flex-wrap items-center gap-2">
+     <div id="presetShelfFilterBtns" class="inline-flex rounded-xl p-0.5 bg-slate-100 border border-slate-200 text-xs font-bold">
+      <button type="button" data-shelf-filter="all" class="px-2.5 py-1 rounded-lg bg-[#0D50BA] text-white">All (17)</button>
+      <button type="button" data-shelf-filter="wmp" class="px-2.5 py-1 rounded-lg text-slate-600">WatchMyPet (8)</button>
+      <button type="button" data-shelf-filter="wmh" class="px-2.5 py-1 rounded-lg text-slate-600">WatchMyHouse (9)</button>
+     </div>
+     <span id="activePresetUrlBadge" class="text-[11px] font-mono text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">?video=wmp-promo-web</span>
+    </div>
    </div>
    <div id="videoPresetShelf" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs"></div>
   </section>
@@ -689,7 +695,8 @@
  <footer class="mt-10 bg-white border-t border-slate-200 py-6 px-4 text-center text-xs text-slate-500">
   <div class="max-w-7xl mx-auto space-y-2">
    <div class="flex flex-wrap justify-center gap-4 font-semibold text-slate-600">
-    <a href="./index.html" class="hover:text-[#0D50BA]">Home</a>
+    <a href="./index.html" class="hover:text-[#0D50BA]">WatchMyPet</a>
+    <a href="./watchmyhouse.html" class="hover:text-[#0D50BA]">WatchMyHouse</a>
     <a href="./tutorials.html" class="text-[#0D50BA] font-bold">Videos &amp; Tours</a>
     <a href="./support.html" class="hover:text-[#0D50BA]">Support</a>
     <a href="./privacy.html" class="hover:text-[#0D50BA]">Privacy Policy</a>
@@ -1320,13 +1327,13 @@
    if (state.activeStyle === 'storysheet') {
     const idx = demo.frameIndex % 3;
     const lines = isWmp ? [
-     'Check off feedings, meds, and walks in real time, or turn on Simple View for kids helping out.',
-     'When food or litter runs low, tap Low. It moves to the top and posts straight to CareChat.',
-     'Flip Sharing On when you travel so your sitter sees their own private keypad code, plus a printable Fridge Booklet.'
+     'Check off feedings, meds, and walks with live timestamps, or turn on Simple View in Settings for kids.',
+     'When food or litter runs low, tap Low. It floats to the top and posts straight to CareChat.',
+     'Flip Sharing On when you travel so only your sitter sees their private door code, lockbox, or key spot.'
     ] : [
-     'Organize daily mail, plants, and pet tasks across swipeable three-tab House pages, or switch on Simple View.',
-     'Mark paper towels or plant supplies Low in House Info, and everyone is notified automatically in CareChat.',
-     'Toggle Sharing On for a trip so only your active sitter sees their private door code.'
+     'Check off mail, plants, and trash with live timestamps, or turn on Big-Button Simple View in Settings.',
+     'Open Supplies in House Info and tap Low on any item to notify your CareChat thread right away.',
+     'Flip Sharing On when you travel so only your sitter sees their private door code, lockbox, or spare-key spot.'
     ];
     return lines[idx];
    }
@@ -1334,13 +1341,13 @@
    if (state.activeStyle === 'carousel') {
     const idx = demo.frameIndex % 3;
     const lines = isWmp ? [
-     'Welcome to WatchMyPet. Everyday family pet checklists, instructions, and supply tracking are always free.',
-     'Heading out of town? Flip a neighbor or hired sitter to Sharing with a private one-to-one door code.',
-     'Pinned trip banners keep CareChat aligned, alongside a foldable Fridge Booklet PDF for the kitchen counter.'
+     'Welcome to WatchMyPet. Everyday family pet checklists, scoop photos, and supply tracking are always free.',
+     'Heading out of town? Send a browser Sitter Link with a private door code, lockbox combo, or spare-key spot.',
+     'Pinned trip banners keep CareChat aligned, alongside a printable QR Fridge Booklet with private codes excluded.'
     ] : [
-     'Welcome to WatchMyHouse. Keep your entire home guide, live checklists, and CareChat in three clean tabs.',
-     'Share private one-to-one door and alarm codes that only your active sitter can view.',
-     'Swipe smoothly across House, Chat, and Circle, or print a foldable Fridge Booklet before you leave.'
+     'Welcome to WatchMyHouse. Keep your home guide, live checklists, and CareChat across three swipeable tabs.',
+     'Send sitters a browser House Link with a private door code, lockbox combo, or spare-key spot only they see.',
+     'Swipe smoothly across House, Chat, and Circle, or print a QR Fridge Booklet with private codes excluded.'
     ];
     return lines[idx];
    }
@@ -2095,15 +2102,21 @@
       tab: 'House',
       subMode: 'checklist',
       target: 'taskRow1',
-      spotlightTarget: 'housePills',
+      spotlightTarget: 'topSwitcher',
       sceneIndex: 1,
-      silentTag: '$0 Free · Who Did It + 7-Day Scoreboard',
+      silentTag: isSitter ? 'Sitter Checkoff · Live Timestamp' : '$0 Free · Who Did It + 7-Day Scoreboard',
       winBadge: '✓ Timestamp Synced!',
-      title: 'Who Did It + Kids’ 7-Day Scoreboard',
-      body: 'See who grabbed mail or watered plants with timestamps, photos & Big-Button Simple View. Tap below!',
+      title: isSitter ? 'Check Off Mail, Plants & Trash Live' : 'Who Did It + Kids’ 7-Day Scoreboard',
+      body: isSitter
+       ? 'Helping with the house today? Tap the front mail checkbox—everyone sees your live timestamp & hall-table photo.'
+       : 'See who grabbed mail or watered plants with timestamps, photos & Big-Button Simple View. Tap below!',
       actionLabel: 'Tap task checkbox',
-      voiceover: 'See who brought in mail or watered plants with live timestamps, photos, and a kids’ weekly scoreboard.',
-      fullHybridScript: 'See who brought in mail or watered plants with live timestamps and photos. Tap the front mail checkbox below.'
+      voiceover: isSitter
+       ? 'Helping out today? Check off mail, plants, or trash so the homeowner sees your live timestamp and photo.'
+       : 'See who brought in mail or watered plants with live timestamps, photos, and a kids’ weekly scoreboard.',
+      fullHybridScript: isSitter
+       ? 'Helping with the house today? Tap the front mail checkbox below so the homeowner sees your live timestamp.'
+       : 'See who brought in mail or watered plants with live timestamps and photos. Tap the front mail checkbox below.'
      },
      {
       tab: 'Circle',
@@ -2113,11 +2126,17 @@
       sceneIndex: 2,
       silentTag: 'Neighbors Help $0 Free · 2 Favors/Mo',
       winBadge: '✓ $0 Neighbor Favor Active!',
-      title: 'CareCircle ($0 Free for Neighbors)',
-      body: 'Neighbors never pay a dime to help you—with two free 2-day favors every month. Tap Mike’s card below.',
+      title: isSitter ? 'Helping Neighbors Is Always $0 Free' : 'CareCircle ($0 Free for Neighbors)',
+      body: isSitter
+       ? 'Joining a neighbor’s CareCircle is always 100% free with zero paywalls. Tap Sharing On below to preview active access.'
+       : 'Neighbors never pay a dime to help you—with two free 2-day favors every month. Tap Mike’s card below.',
       actionLabel: 'Tap Neighbor Sharing',
-      voiceover: 'Neighbors always help free in CareCircle, with two free two-day favors every month.',
-      fullHybridScript: 'Neighbors always help free in CareCircle, with two free two-day favors monthly. Tap Mike’s switch below to turn Sharing On.'
+      voiceover: isSitter
+       ? 'Helping a neighbor in CareCircle is always completely free—you only see their house list while Sharing is On.'
+       : 'Neighbors always help free in CareCircle, with two free two-day favors every month.',
+      fullHybridScript: isSitter
+       ? 'Helping a neighbor in CareCircle is always free. Tap Mike’s switch below to see active Sharing On access.'
+       : 'Neighbors always help free in CareCircle, with two free two-day favors monthly. Tap Mike’s switch below to turn Sharing On.'
      },
      {
       tab: 'Circle',
@@ -2127,11 +2146,17 @@
       sceneIndex: 3,
       silentTag: 'Browser Guide · Code, Lockbox or Key',
       winBadge: '✓ Private Entry Link Ready!',
-      title: 'Sitter Web Link & Private Entry',
-      body: 'Sitters open your guide in any browser—with a private door code, lockbox combo, or key spot you shut off anytime.',
+      title: isSitter ? 'Browser House Guide & Private Entry' : 'Sitter Web Link & Private Entry',
+      body: isSitter
+       ? 'Open your Sitter Web Link in any browser—no app login needed—to see the private code, lockbox, or key spot shared just with you.'
+       : 'Sitters open your guide in any browser—with a private door code, lockbox combo, or key spot you shut off anytime.',
       actionLabel: 'Tap Sitter Link',
-      voiceover: 'Sitters open your live house guide in any browser, with a private door code, lockbox, or spare-key spot.',
-      fullHybridScript: 'Sitters open your live house guide in any browser, with a private code, lockbox, or key spot. Tap Live Sitter Web Link below.'
+      voiceover: isSitter
+       ? 'Open your browser House Link anytime with zero login to check your private door code, lockbox, or spare-key spot.'
+       : 'Sitters open your live house guide in any browser, with a private door code, lockbox, or spare-key spot.',
+      fullHybridScript: isSitter
+       ? 'Open your browser House Link with zero login to view your private entry details. Tap Live Sitter Web Link below.'
+       : 'Sitters open your live house guide in any browser, with a private code, lockbox, or key spot. Tap Live Sitter Web Link below.'
      },
      {
       tab: 'House',
@@ -2142,10 +2167,16 @@
       silentTag: '1-Tap Low → Auto-Alerts Chat',
       winBadge: '✓ CareChat Alert Sent!',
       title: 'House Supplies Low → CareChat',
-      body: 'When household or plant supplies run low mid-trip, one tap notifies your pinned CareChat thread. Tap Low below.',
+      body: isSitter
+       ? 'Notice paper towels or plant water getting low? Tap Low below—it alerts the homeowner in CareChat automatically.'
+       : 'When household or plant supplies run low mid-trip, one tap notifies your pinned CareChat thread. Tap Low below.',
       actionLabel: 'Tap Low on Towels',
-      voiceover: 'When household or plant supplies run low mid-trip, one tap notifies your pinned CareChat thread.',
-      fullHybridScript: 'When household supplies run low mid-trip, one tap notifies CareChat. Tap Low on Kitchen Paper Towels below.'
+      voiceover: isSitter
+       ? 'If household or plant supplies run low during a sit, one tap on Low notifies the homeowner in CareChat.'
+       : 'When household or plant supplies run low mid-trip, one tap notifies your pinned CareChat thread.',
+      fullHybridScript: isSitter
+       ? 'If supplies run low during your sit, tap Low on Kitchen Paper Towels below to alert CareChat automatically.'
+       : 'When household supplies run low mid-trip, one tap notifies CareChat. Tap Low on Kitchen Paper Towels below.'
      }
     ];
    }
@@ -2378,16 +2409,16 @@
       <rect x="164" y="22" width="96" height="17" rx="8.5" fill="${cobaltDeep}"/>
       <text x="212" y="33.5" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="800">FRIENDS &amp; TRIPS</text>
 
-      <path d="M 25 76 V 58 H 34 V 68" fill="none" stroke="${cobalt}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M 16 84 L 58 50 L 100 84" fill="none" stroke="${cobalt}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 27 74 V 55 H 36 V 66" fill="none" stroke="${cobalt}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 13 85 Q 37 69 58 49 Q 79 69 103 85" fill="none" stroke="${cobalt}" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
 
       <g class="anim-char-bob">
        ${personFigure({ x: 44, y: 158, role: 'owner', flip: false, armPose: 'phone', scale: 0.88 })}
       </g>
       ${petOrPlantSVG(92, 158, 0.9)}
       <g transform="translate(74, 96)" class="anim-float-badge">
-       <rect x="-22" y="-8.5" width="44" height="17" rx="8.5" fill="${emerald}"/>
-       <text x="0" y="3" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="800">✓ Fed</text>
+       <rect x="${isWmp ? '-22' : '-34'}" y="-8.5" width="${isWmp ? '44' : '68'}" height="17" rx="8.5" fill="${emerald}"/>
+       <text x="0" y="3" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="800">${isWmp ? '✓ Fed' : '✓ Mail &amp; Plants'}</text>
       </g>
 
       <path class="anim-dash-flow" d="M 96 106 Q 140 62 180 106" fill="none" stroke="${cobalt}" stroke-width="2.3" stroke-linecap="round"/>
@@ -2416,8 +2447,8 @@
      <g ${scaleGroup}>
       <line x1="16" y1="158" x2="264" y2="158" stroke="${groundLine}" stroke-width="2.5" stroke-linecap="round"/>
 
-      <path d="M 28 78 V 56 H 38 V 68" fill="none" stroke="${cobalt}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M 16 88 L 60 50 L 104 88" fill="none" stroke="${cobalt}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 29 76 V 55 H 39 V 66" fill="none" stroke="${cobalt}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 14 88 Q 38 71 60 49 Q 82 71 106 88" fill="none" stroke="${cobalt}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 
       <g class="anim-char-bob">
        ${personFigure({ x: 58, y: 158, role: 'friend', flip: false, armPose: 'phone' })}
@@ -2554,13 +2585,13 @@
       </g>
 
       <g transform="translate(46, 84)">
-       <rect x="-36" y="-9.5" width="72" height="18" rx="9" fill="${iceFill}" stroke="${cobalt}" stroke-width="1.6"/>
-       <text x="0" y="3" text-anchor="middle" fill="${cobalt}" font-size="7.8" font-weight="800">🏠 House Tab</text>
+       <rect x="-38" y="-9.5" width="76" height="18" rx="9" fill="${iceFill}" stroke="${cobalt}" stroke-width="1.6"/>
+       <text x="0" y="3" text-anchor="middle" fill="${cobalt}" font-size="7.8" font-weight="800">${isWmp ? '🏠 House Tab' : '🔑 1-to-1 Entry'}</text>
       </g>
 
       <g transform="translate(234, 84)">
        <rect x="-36" y="-9.5" width="72" height="18" rx="9" fill="${cardFill}" stroke="${emerald}" stroke-width="1.8"/>
-       <text x="0" y="3" text-anchor="middle" fill="${emerald}" font-size="7.8" font-weight="800">✨ Simple Mode</text>
+       <text x="0" y="3" text-anchor="middle" fill="${emerald}" font-size="7.8" font-weight="800">✨ Simple View</text>
       </g>
      </g>
     `;
@@ -2956,22 +2987,20 @@
 
    const appTitle = isWmp ? 'WatchMyPet' : 'WatchMyHouse';
    const gearBtnHTML = `<button type="button" data-phone-action="toggleSimpleView" title="Settings · Tap to preview Big-Button Simple View" class="w-6 h-6 rounded-full flex items-center justify-center text-[11px] border transition ${demo.simpleView ? `${cobaltBg} ${activeBtnText} border-transparent` : `${cardBg} ${subText}`}">⚙</button>`;
+   const calIconHTML = `<span title="Care Schedule Calendar" class="w-6 h-6 rounded-full flex items-center justify-center border ${cardBg} ${cobaltText}"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M8 2v4M16 2v4M3 9h18"/></svg></span>`;
+   const bookletIconHTML = `<button type="button" data-phone-action="bragFeatureTap" data-brag="booklet" title="Printable QR Fridge Booklet" class="w-6 h-6 rounded-full flex items-center justify-center border ${cardBg} ${cobaltText}"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 0 4 23.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5A2.5 2.5 0 0 1 20 23.5z"/></svg></button>`;
    const headerRight = currentTab === 'Chat'
     ? `<div class="flex items-center gap-1">
-      <button type="button" data-phone-action="triggerAlert" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-red-500/15 text-red-500 border border-red-500/30">
-       ${iconMegaphone('w-3 h-3')}<span>${isWmp ? 'Loose Alert' : 'Home Alert'}</span>
+      <button type="button" data-phone-action="triggerAlert" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-red-500/15 text-red-500 border border-red-500/35">
+       ${iconMegaphone('w-3 h-3')}<span>Alert</span>
       </button>
       ${gearBtnHTML}
      </div>`
-    : ((currentTab === 'Pets' || currentTab === 'House')
-     ? `<div class="flex items-center gap-1">
-       <span class="px-2 py-0.5 rounded-full text-[9.5px] font-semibold border ${cardBg} ${subText}">Contacts</span>
-       ${gearBtnHTML}
-      </div>`
-     : `<div class="flex items-center gap-1">
-       <button type="button" data-phone-action="bragFeatureTap" data-brag="booklet" class="px-2 py-0.5 rounded-full text-[9.5px] font-bold border ${cardBg} ${cobaltText}">Fridge PDF</button>
-       ${gearBtnHTML}
-      </div>`);
+    : (currentTab === 'House'
+     ? `<div class="flex items-center gap-1">${bookletIconHTML}${calIconHTML}${gearBtnHTML}</div>`
+     : (currentTab === 'Pets'
+       ? `<div class="flex items-center gap-1">${calIconHTML}${gearBtnHTML}</div>`
+       : `<div class="flex items-center gap-1">${gearBtnHTML}</div>`));
 
    let topCoachBarHTML = '';
 
@@ -3105,23 +3134,33 @@
      </div>
     `;
 
+    const doneTotal = ['t1', 't2', 't3'].filter(id => Boolean(demo.tasksChecked[id])).length;
+    const heroProgressHTML = `
+     <div class="px-2.5 py-2 rounded-xl border ${cardBg} space-y-1">
+      <div class="flex items-center justify-between text-[10px] font-extrabold ${cobaltText}">
+       <span>${doneTotal === 3 ? 'All routines complete today ★' : (isPetsTab ? 'Today’s pet care' : 'Today’s home routines')}</span>
+       <span>${doneTotal}/3</span>
+      </div>
+      <div class="h-1.5 rounded-full overflow-hidden ${isDark ? 'bg-slate-800' : 'bg-slate-100'}">
+       <div class="h-full ${cobaltBg} transition-all duration-300" style="width:${Math.round((doneTotal / 3) * 100)}%;"></div>
+      </div>
+     </div>
+    `;
+
     if (demo.subMode === 'checklist') {
      const housePillsHTML = !isPetsTab ? `
-      <div class="relative flex items-center gap-1.5 pt-0.5 ${targetHighlightClass('housePills')}" style="${(isSpotlightUIFrame || isHybridActive) && activeTarget === 'housePills' ? `background:${isDark ? '#0B1120' : '#F8FAFC'}; padding:3px;` : ''}">
-       ${['All', 'House', 'Pets', 'Plants'].map(p => `
-        <button type="button" data-phone-action="setHouseFilter" data-filter="${p}"
-         class="px-2.5 py-1 rounded-full text-[10px] font-semibold border transition ${demo.houseFilter === p ? `${cobaltBg} ${activeBtnText} border-transparent` : `${cardBg} ${subText}`}">
-         ${p}
+      <div class="flex items-center justify-between px-0.5 pt-0.5">
+       <span class="text-[10.5px] font-extrabold ${cobaltText}">Today’s checklist · 3</span>
+       <div class="flex items-center gap-1">
+        <button type="button" data-phone-action="toggleSimpleView" class="text-[8.5px] font-bold px-2 py-0.5 rounded-full ${demo.simpleView ? 'bg-emerald-500 text-white' : mutedPill}">
+         ${demo.simpleView ? 'Simple View ✓' : 'Simple View'}
         </button>
-       `).join('')}
-       ${ghostTapBadge('housePills')}
+        <span class="px-2 py-0.5 rounded-lg text-[9px] font-extrabold ${cobaltBg} ${activeBtnText}">+ Add</span>
+       </div>
       </div>
      ` : `
-      <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl border ${cardBg}">
-       <div class="flex items-center gap-1.5 text-[10px] font-bold">
-        <span class="${cobaltText}">Today’s Routines</span>
-        <span class="${subText}">· Barnaby &amp; Mochi</span>
-       </div>
+      <div class="flex items-center justify-between px-0.5 pt-0.5">
+       <span class="text-[10.5px] font-extrabold ${cobaltText}">Today’s checklist · 3</span>
        <button type="button" data-phone-action="toggleSimpleView" class="text-[8.5px] font-bold px-2 py-0.5 rounded-full ${demo.simpleView ? 'bg-emerald-500 text-white' : mutedPill}">
         ${demo.simpleView ? 'Simple View On ✓' : 'Simple View (Settings)'}
        </button>
@@ -3138,9 +3177,7 @@
       { id: 't3', title: 'Roll Trash Bins to Curb', meta: 'Thu Evening · Garage Side', photo: '', doneBy: '✓ You · 7:00 PM', tag: 'House' }
      ];
 
-     const filteredTasks = (!isPetsTab && demo.houseFilter !== 'All')
-      ? tasks.filter(t => t.tag === demo.houseFilter)
-      : tasks;
+     const filteredTasks = tasks;
 
      const taskRowsHTML = filteredTasks.map((t, idx) => {
       const checked = Boolean(demo.tasksChecked[t.id]);
@@ -3175,12 +3212,13 @@
         <div class="text-[10px] font-extrabold">🏆 Kids’ 7-Day Chore Scoreboard</div>
         <div class="text-[8.5px] text-emerald-500 font-bold">12 Chores Done This Week ★ · Big-Button Mode</div>
        </div>
-       <span class="px-2 py-1 rounded-lg text-[8.5px] font-extrabold bg-red-500/15 text-red-500 border border-red-500/30 shrink-0">📞 1-Tap Vet/SOS</span>
+       <span class="px-2 py-1 rounded-lg text-[8.5px] font-extrabold bg-red-500/15 text-red-500 border border-red-500/30 shrink-0">${isPetsTab ? "📞 1-Tap Vet/SOS" : "📞 1-Tap Emergency"}</span>
       </div>
      ` : '';
 
      bodyContentHTML = `
-      <div class="space-y-2">
+      <div class="space-y-1.5">
+       ${heroProgressHTML}
        ${topSwitcherHTML}
        ${housePillsHTML}
        ${scoreboardHTML}
@@ -3190,6 +3228,24 @@
       </div>
      `;
     } else {
+     const sectionBarHTML = isPetsTab ? `
+      <div class="flex items-center justify-between px-0.5 pt-0.5">
+       <span class="text-[10.5px] font-extrabold ${cobaltText}">Your Pets · 2</span>
+       <div class="flex items-center gap-1">
+        <span class="px-2 py-0.5 rounded-lg text-[8.5px] font-bold border" style="border-color:${cobalt};color:${cobalt};">Contacts</span>
+        <span class="px-2 py-0.5 rounded-lg text-[8.5px] font-extrabold ${cobaltBg} ${activeBtnText}">+ Add</span>
+       </div>
+      </div>
+     ` : `
+      <div class="flex items-center justify-between px-0.5 pt-0.5">
+       <span class="text-[10.5px] font-extrabold ${cobaltText}">House Info · 2</span>
+       <div class="flex items-center gap-1">
+        <span class="px-2 py-0.5 rounded-lg text-[8.5px] font-bold border ${cardBg} ${cobaltText}">⇅ Reorder</span>
+        <span class="px-2 py-0.5 rounded-lg text-[8.5px] font-extrabold ${cobaltBg} ${activeBtnText}">+ Add</span>
+       </div>
+      </div>
+     `;
+
      const infoHeaderCard = isPetsTab ? `
       <div class="grid grid-cols-2 gap-1.5">
        <div class="flex items-center gap-2 p-2 rounded-xl border ${cardBg}">
@@ -3215,14 +3271,15 @@
        <button type="button" data-phone-action="tapScanLabel" class="shrink-0 text-[9px] font-extrabold px-2.5 py-1 rounded-full ${cobaltBg} ${activeBtnText}">📸 Scan Label</button>
       </div>
      ` : `
-      <div class="p-2.5 rounded-xl border ${cardBg} space-y-1">
-       <div class="flex items-center justify-between">
-        <span class="text-[10px] font-bold uppercase tracking-wider ${cobaltText}">Shared House Guide</span>
-        <span class="text-[8.5px] font-semibold px-2 py-0.5 rounded-full ${mutedPill}">Codes kept in Circle</span>
+      <div class="grid grid-cols-2 gap-1.5">
+       <div class="p-2 rounded-xl border ${cardBg}">
+        <div class="text-[9.5px] font-bold ${cobaltText}">📶 Guest Wi-Fi</div>
+        <div class="text-[9.5px] font-semibold mt-0.5 truncate">BirchGuest</div>
        </div>
-       <p class="text-[10.5px] leading-snug ${isDark ? 'text-slate-300' : 'text-slate-700'}">
-        Wi-Fi: <strong>BirchGuest</strong> · Water shutoff by basement stairs · Trash out Thu PM.
-       </p>
+       <div class="p-2 rounded-xl border ${cardBg}">
+        <div class="text-[9.5px] font-bold ${cobaltText}">💧 Water Shutoff</div>
+        <div class="text-[9.5px] font-semibold mt-0.5 truncate">Basement stairs</div>
+       </div>
       </div>
      `;
 
@@ -3272,10 +3329,10 @@
      `;
 
      bodyContentHTML = `
-      <div class="space-y-2">
+      <div class="space-y-1.5">
        ${topSwitcherHTML}
-       ${infoHeaderCard}
-       ${suppliesCardHTML}
+       ${sectionBarHTML}
+       ${isPetsTab ? `${infoHeaderCard}${suppliesCardHTML}` : `${suppliesCardHTML}${infoHeaderCard}`}
       </div>
      `;
     }
@@ -3638,8 +3695,8 @@
       badge: isWmp ? 'Everyday Care · Free' : '3-Tab House Guide · Free',
       title: isWmp ? 'Live Checklists & Simple View' : 'House, Pets & Plants in Sync',
       desc: isWmp
-       ? 'Check off feedings, meds, and walks in real time—or switch on Simple View for kids on allowance.'
-       : 'Filter daily tasks across House, Pets, and Plants with swipeable 3-tab pages and Simple View.',
+       ? 'Check off feedings, meds, and walks with live timestamps—or turn on Big-Button Simple View for kids.'
+       : 'Check off mail, plants, and trash across House · Chat · Circle—plus Big-Button Simple View for kids.',
       scene: `
        <div class="w-full px-3 py-2.5 rounded-xl border ${isDark ? 'bg-[#0F172A] border-slate-800' : 'bg-slate-50 border-slate-200'} space-y-1.5">
         <div class="flex items-center justify-between p-2 rounded-lg ${isDark ? 'bg-[#172236]' : 'bg-white shadow-sm'}">
@@ -3732,8 +3789,8 @@
       eyebrow: isWmp ? 'CLEAN DAILY PET CARE' : 'CLEAN HOME & SITTER GUIDE',
       headline: isWmp ? 'Everyday Pet Care, Always $0 Free' : 'Your Entire Home Guide in 3 Clean Tabs',
       copy: isWmp
-       ? 'Share live feeding checklists, Care Instructions, and synchronized Plenty | Low supply tracking with family.'
-       : 'Swipe smoothly across House · Chat · Circle with a recessed 12px page border and live House, Pets & Plants lists.',
+       ? 'Share live feeding checklists, scoop photos, and synchronized Plenty | Low supply tracking with family.'
+       : 'Swipe smoothly across House · Chat · Circle with live mail, plant, trash, and household supply lists.',
       cardHTML: `
        <div class="hero-float w-full rounded-2xl p-3 border shadow-lg ${isDark ? 'bg-[#131C2E] border-slate-700' : 'bg-white border-slate-200'} space-y-2">
         <div class="grid grid-cols-2 rounded-lg overflow-hidden text-[9.5px] font-bold text-center" style="border:1.5px solid ${cobalt};">
@@ -3779,8 +3836,8 @@
       eyebrow: 'STAY CONNECTED ON THE GO',
       headline: 'Pinned Trip Banners & Printable Fridge PDF',
       copy: isWmp
-       ? 'CareChat pins your active trip dates & CareCrew at the top, plus a foldable Fridge Booklet PDF for the kitchen counter.'
-       : 'Glide horizontally with a 12px recessed gutter between House, Chat & Circle—plus a foldable Fridge Booklet PDF.',
+       ? 'CareChat pins your active trip dates & CareCrew at the top, plus a printable QR Fridge Booklet (private codes excluded).'
+       : 'CareChat pins your active sit & Urgent Home Alerts, plus a printable QR Fridge Booklet (private codes excluded).',
       cardHTML: `
        <div class="hero-float w-full rounded-2xl p-3 border shadow-lg ${isDark ? 'bg-[#131C2E] border-slate-700' : 'bg-white border-slate-200'} space-y-2">
         <div class="p-2 rounded-lg ${isDark ? 'bg-[#172542]' : 'bg-blue-50'} text-[9.5px]">
@@ -3801,10 +3858,10 @@
      <div class="absolute inset-0 z-40 flex flex-col justify-between p-4 ${isDark ? 'bg-[#0B1120] text-white' : 'bg-[#F8FAFC] text-slate-900'}">
       <div class="flex items-center justify-between pt-4">
        <div class="flex items-center gap-1.5">
-        <span class="w-6 h-6 rounded-lg flex items-center justify-center text-white" style="background:#0D50BA;">
-         ${isWmp ? iconPetPaw('w-3.5 h-3.5') : iconHouseLeftChimney('w-3.5 h-3.5')}
+        <span class="w-6 h-6 rounded-lg flex items-center justify-center text-white p-1" style="background:#0D50BA;">
+         <img src="${isWmp ? BRAND_ASSETS.wmp : BRAND_ASSETS.wmh}" alt="${appTitle}" class="w-full h-full object-contain" />
         </span>
-        <span class="text-xs font-extrabold tracking-tight">${appTitle}</span>
+        ${renderTwoToneTitle(isWmp ? 'Pets' : 'House', isDark, cobalt)}
        </div>
        <button type="button" data-phone-action="dismissTour" class="text-[10.5px] font-semibold ${subText} hover:underline">
         Skip
@@ -4374,25 +4431,32 @@
   }
 
   const VIDEO_PRESET_CATALOG = [
-   { slug: 'wmp-promo-web', group: 'Marketing Promo', title: 'WatchMyPet · 30s Web & Play Promo', sub: '4-Tab · Split Story + Live UI', patch: { appMode: 'wmp', activeStyle: 'set1_promo', promoCut: 'web_play', persona: 'owner', viewMode: 'studio' } },
-   { slug: 'wmh-promo-web', group: 'Marketing Promo', title: 'WatchMyHouse · 30s Web & Play Promo', sub: '3-Tab · Split Story + Live UI', patch: { appMode: 'wmh', activeStyle: 'set1_promo', promoCut: 'web_play', persona: 'owner', viewMode: 'studio' } },
-   { slug: 'wmp-promo-apple', group: 'App Store 2.3.4', title: 'WatchMyPet · Apple App Store Cut', sub: '4-Tab · 100% Pure In-App UI', patch: { appMode: 'wmp', activeStyle: 'set1_promo', promoCut: 'apple_store', persona: 'owner', viewMode: 'studio' } },
-   { slug: 'wmh-promo-apple', group: 'App Store 2.3.4', title: 'WatchMyHouse · Apple App Store Cut', sub: '3-Tab · 100% Pure In-App UI', patch: { appMode: 'wmh', activeStyle: 'set1_promo', promoCut: 'apple_store', persona: 'owner', viewMode: 'studio' } },
-   { slug: 'wmp-tour-owner', group: 'New-User Tour', title: 'WatchMyPet · Pet Owner Day-1 Tour', sub: '6-Beat Docked Story + Live Tap', patch: { appMode: 'wmp', activeStyle: 'hybrid_ac', hybridBlend: 'docked_story', persona: 'owner', viewMode: 'studio' } },
-   { slug: 'wmp-tour-sitter', group: 'Sitter Tour', title: 'WatchMyPet · Visiting Sitter Tour', sub: 'Helper & Neighbor Interactive POV', patch: { appMode: 'wmp', activeStyle: 'hybrid_ac', hybridBlend: 'docked_story', persona: 'sitter', viewMode: 'studio' } },
-   { slug: 'wmh-tour-owner', group: 'New-User Tour', title: 'WatchMyHouse · Homeowner Day-1 Tour', sub: '6-Beat House · Chat · Circle Tap', patch: { appMode: 'wmh', activeStyle: 'hybrid_ac', hybridBlend: 'docked_story', persona: 'owner', viewMode: 'studio' } },
-   { slug: 'wmh-tour-sitter', group: 'Sitter Tour', title: 'WatchMyHouse · Visiting Sitter Tour', sub: 'House Sitter & Neighbor POV', patch: { appMode: 'wmh', activeStyle: 'hybrid_ac', hybridBlend: 'docked_story', persona: 'sitter', viewMode: 'studio' } },
-   { slug: 'wmp-spotlight', group: 'Alt Style A', title: 'Style A · Spotlight Coachmarks', sub: 'Narrated Story + Spotlight Cutouts', patch: { appMode: 'wmp', activeStyle: 'spotlight', spotlightFlow: 'leadin', persona: 'owner', viewMode: 'studio' } },
-   { slug: 'wmp-inline', group: 'Alt Style C', title: 'Style C · Inline Live Nudges', sub: 'Zero-Popup Pulsing Tap Rings', patch: { appMode: 'wmp', activeStyle: 'inline', persona: 'owner', viewMode: 'studio' } },
-   { slug: 'wmp-storysheet', group: 'Alt Style B', title: 'Style B · Micro-Motion Bottom Sheet', sub: '10-Second 3-Slide Bottom Card', patch: { appMode: 'wmp', activeStyle: 'storysheet', persona: 'owner', viewMode: 'studio' } },
-   { slug: 'wmp-carousel', group: 'Alt Style D', title: 'Style D · Full-Screen Hero Carousel', sub: '3-Slide Pre-Home Walkthrough', patch: { appMode: 'wmp', activeStyle: 'carousel', persona: 'owner', viewMode: 'studio' } },
-   { slug: 'compare-all', group: '6-Up Matrix', title: 'Compare All 6 Videos & Tours Live', sub: 'Side-by-Side Live Phone Grid', patch: { viewMode: 'grid' } }
+   { slug: 'wmp-promo-web', app: 'wmp', group: 'WatchMyPet · Promo', title: 'WatchMyPet · 30s Web & Play Promo', sub: '4-Tab · Split Story + Live UI', patch: { appMode: 'wmp', activeStyle: 'set1_promo', promoCut: 'web_play', persona: 'owner', viewMode: 'studio' } },
+   { slug: 'wmp-promo-apple', app: 'wmp', group: 'WatchMyPet · Store 2.3.4', title: 'WatchMyPet · Apple App Store Cut', sub: '4-Tab · 100% Pure In-App UI', patch: { appMode: 'wmp', activeStyle: 'set1_promo', promoCut: 'apple_store', persona: 'owner', viewMode: 'studio' } },
+   { slug: 'wmp-tour-owner', app: 'wmp', group: 'WatchMyPet · Owner Tour', title: 'WatchMyPet · Pet Owner Day-1 Tour', sub: '6-Beat Docked Story + Live Tap', patch: { appMode: 'wmp', activeStyle: 'hybrid_ac', hybridBlend: 'docked_story', persona: 'owner', viewMode: 'studio' } },
+   { slug: 'wmp-tour-sitter', app: 'wmp', group: 'WatchMyPet · Sitter Tour', title: 'WatchMyPet · Visiting Sitter Tour', sub: 'Helper & Neighbor Interactive POV', patch: { appMode: 'wmp', activeStyle: 'hybrid_ac', hybridBlend: 'docked_story', persona: 'sitter', viewMode: 'studio' } },
+   { slug: 'wmp-spotlight', app: 'wmp', group: 'WatchMyPet · Style A', title: 'WatchMyPet · Spotlight Coachmarks', sub: 'Narrated Story + Spotlight Cutouts', patch: { appMode: 'wmp', activeStyle: 'spotlight', spotlightFlow: 'leadin', persona: 'owner', viewMode: 'studio' } },
+   { slug: 'wmp-inline', app: 'wmp', group: 'WatchMyPet · Style C', title: 'WatchMyPet · Inline Live Nudges', sub: 'Zero-Popup Pulsing Tap Rings', patch: { appMode: 'wmp', activeStyle: 'inline', persona: 'owner', viewMode: 'studio' } },
+   { slug: 'wmp-storysheet', app: 'wmp', group: 'WatchMyPet · Style B', title: 'WatchMyPet · Micro-Motion Sheet', sub: '10-Second 3-Slide Bottom Card', patch: { appMode: 'wmp', activeStyle: 'storysheet', persona: 'owner', viewMode: 'studio' } },
+   { slug: 'wmp-carousel', app: 'wmp', group: 'WatchMyPet · Style D', title: 'WatchMyPet · Full-Screen Hero', sub: '3-Slide Pre-Home Walkthrough', patch: { appMode: 'wmp', activeStyle: 'carousel', persona: 'owner', viewMode: 'studio' } },
+
+   { slug: 'wmh-promo-web', app: 'wmh', group: 'WatchMyHouse · Promo', title: 'WatchMyHouse · 30s Web & Play Promo', sub: '3-Tab House · Chat · Circle Promo', patch: { appMode: 'wmh', activeStyle: 'set1_promo', promoCut: 'web_play', persona: 'owner', viewMode: 'studio' } },
+   { slug: 'wmh-promo-apple', app: 'wmh', group: 'WatchMyHouse · Store 2.3.4', title: 'WatchMyHouse · Apple App Store Cut', sub: '3-Tab · 100% Pure House-First UI', patch: { appMode: 'wmh', activeStyle: 'set1_promo', promoCut: 'apple_store', persona: 'owner', viewMode: 'studio' } },
+   { slug: 'wmh-tour-owner', app: 'wmh', group: 'WatchMyHouse · Owner Tour', title: 'WatchMyHouse · Homeowner Day-1 Tour', sub: '6-Beat House · Chat · Circle Tap', patch: { appMode: 'wmh', activeStyle: 'hybrid_ac', hybridBlend: 'docked_story', persona: 'owner', viewMode: 'studio' } },
+   { slug: 'wmh-tour-sitter', app: 'wmh', group: 'WatchMyHouse · Sitter Tour', title: 'WatchMyHouse · Visiting Sitter Tour', sub: 'House Sitter & Neighbor Helper POV', patch: { appMode: 'wmh', activeStyle: 'hybrid_ac', hybridBlend: 'docked_story', persona: 'sitter', viewMode: 'studio' } },
+   { slug: 'wmh-spotlight', app: 'wmh', group: 'WatchMyHouse · Style A', title: 'WatchMyHouse · Spotlight Coachmarks', sub: 'House-First Story + UI Cutouts', patch: { appMode: 'wmh', activeStyle: 'spotlight', spotlightFlow: 'leadin', persona: 'owner', viewMode: 'studio' } },
+   { slug: 'wmh-inline', app: 'wmh', group: 'WatchMyHouse · Style C', title: 'WatchMyHouse · Inline Live Nudges', sub: 'Zero-Popup House Checklist Rings', patch: { appMode: 'wmh', activeStyle: 'inline', persona: 'owner', viewMode: 'studio' } },
+   { slug: 'wmh-storysheet', app: 'wmh', group: 'WatchMyHouse · Style B', title: 'WatchMyHouse · Micro-Motion Sheet', sub: '10-Second House Guide Bottom Card', patch: { appMode: 'wmh', activeStyle: 'storysheet', persona: 'owner', viewMode: 'studio' } },
+   { slug: 'wmh-carousel', app: 'wmh', group: 'WatchMyHouse · Style D', title: 'WatchMyHouse · Full-Screen Hero', sub: '3-Slide House Guide Walkthrough', patch: { appMode: 'wmh', activeStyle: 'carousel', persona: 'owner', viewMode: 'studio' } },
+   { slug: 'wmh-compare-all', app: 'wmh', group: 'WatchMyHouse · 6-Up Grid', title: 'WatchMyHouse · Compare All 6 Live', sub: 'All 6 House Videos Side-by-Side', patch: { appMode: 'wmh', viewMode: 'grid' } },
+   { slug: 'compare-all', app: 'all', group: 'WatchMyPet · 6-Up Grid', title: 'WatchMyPet · Compare All 6 Live', sub: 'All 6 Pet Videos Side-by-Side', patch: { appMode: 'wmp', viewMode: 'grid' } }
   ];
+  let shelfFilter = 'all';
 
   function resolveCurrentPresetSlug() {
-   if (state.viewMode === 'grid') return 'compare-all';
+   if (state.viewMode === 'grid') return state.appMode === 'wmh' ? 'wmh-compare-all' : 'compare-all';
    const found = VIDEO_PRESET_CATALOG.find(p => {
-    if (p.slug === 'compare-all') return false;
+    if (p.slug === 'compare-all' || p.slug === 'wmh-compare-all') return false;
     const pt = p.patch;
     if (pt.appMode && pt.appMode !== state.appMode) return false;
     if (pt.activeStyle && pt.activeStyle !== state.activeStyle) return false;
@@ -4420,6 +4484,7 @@
   function renderPresetShelfAndSyncUrl() {
    const shelf = document.getElementById('videoPresetShelf');
    const badge = document.getElementById('activePresetUrlBadge');
+   const filterWrap = document.getElementById('presetShelfFilterBtns');
    const activeSlug = resolveCurrentPresetSlug();
    const query = buildShareableQuery();
    if (badge) badge.textContent = query;
@@ -4428,8 +4493,15 @@
      window.history.replaceState(null, '', window.location.pathname + query);
     }
    } catch (_) {}
+   if (filterWrap) {
+    filterWrap.querySelectorAll('[data-shelf-filter]').forEach(btn => {
+     const f = btn.getAttribute('data-shelf-filter');
+     btn.className = 'px-2.5 py-1 rounded-lg transition ' + (f === shelfFilter ? 'bg-[#0D50BA] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900');
+    });
+   }
    if (!shelf) return;
-   shelf.innerHTML = VIDEO_PRESET_CATALOG.map(p => {
+   const visible = VIDEO_PRESET_CATALOG.filter(p => shelfFilter === 'all' || p.app === shelfFilter);
+   shelf.innerHTML = visible.map(p => {
     const isAct = p.slug === activeSlug;
     return `<button type="button" data-video-preset="${p.slug}"
      class="text-left p-2.5 rounded-xl border transition-all ${isAct ? 'border-[#0D50BA] bg-blue-50/80 ring-1 ring-[#0D50BA]/30 shadow-sm' : 'border-slate-200 bg-slate-50/70 hover:bg-white hover:border-slate-300'}">
@@ -4452,10 +4524,17 @@
      const matched = VIDEO_PRESET_CATALOG.find(p => p.slug === videoSlug);
      if (matched) {
       state = Object.assign({}, state, matched.patch, { autoPlay: true });
+      if (matched.app === 'wmh') shelfFilter = 'wmh';
+      else if (matched.app === 'wmp' && params.get('filter') === 'wmp') shelfFilter = 'wmp';
      }
     }
+    const filterParam = params.get('filter');
+    if (filterParam === 'wmh' || filterParam === 'wmp' || filterParam === 'all') shelfFilter = filterParam;
     const appParam = params.get('app');
-    if (appParam === 'wmp' || appParam === 'wmh') state.appMode = appParam;
+    if (appParam === 'wmp' || appParam === 'wmh') {
+     state.appMode = appParam;
+     if (!filterParam && appParam === 'wmh') shelfFilter = 'wmh';
+    }
     const styleParam = params.get('style');
     if (styleParam && TUTORIAL_STYLES.some(s => s.id === styleParam)) state.activeStyle = styleParam;
     const cutParam = params.get('cut');
@@ -5129,6 +5208,15 @@
    applyUrlDeepLinkOverrides();
    syncPhoneToFrame(0, false);
    bindEvents();
+   const filterWrapEl = document.getElementById('presetShelfFilterBtns');
+   if (filterWrapEl) {
+    filterWrapEl.addEventListener('click', (ev) => {
+     const btn = ev.target.closest('[data-shelf-filter]');
+     if (!btn) return;
+     shelfFilter = btn.getAttribute('data-shelf-filter') || 'all';
+     renderPresetShelfAndSyncUrl();
+    });
+   }
    const shelfEl = document.getElementById('videoPresetShelf');
    if (shelfEl) {
     shelfEl.addEventListener('click', (ev) => {
