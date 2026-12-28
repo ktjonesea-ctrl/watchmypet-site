@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WatchMyPet Help &amp; Support — Sitter Guide, Live Lists, Chat</title>
-  <meta name="description" content="WatchMyPet Help &amp; Support — Instant troubleshooting for Sitter Links, Your CareCrew, private House Access, CareChat, 14-Day Sitter Pass ($4.99), and account help." />
-  <meta property="og:title" content="WatchMyPet Help &amp; Support" />
+  <title>WatchMyPet — Help &amp; Support</title>
+  <meta name="description" content="WatchMyPet Help &amp; Support — Instant troubleshooting for Sitter Links, Your CareCrew (Sharing On/Off &amp; 12-char Join Codes), private House Access, pop-out Supplies (Plenty | Low), Simple View, CareChat, and 14-Day Sitter Pass ($4.99)." />
+  <meta property="og:title" content="WatchMyPet — Help &amp; Support" />
   <meta property="og:description" content="Share pet sitter instructions, live checklists &amp; chat. Instant troubleshooting for pet owners, CareCrew neighbors, and sitters." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="./apple-touch-icon-180.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,7 +18,7 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
     :root {
-      --sidebar-width: 380px;
+      --sidebar-width: 385px;
       --bg-page: #f8fafc;
       --bg-surface: #ffffff;
       --bg-subtle: #f1f5f9;
@@ -30,7 +30,7 @@
       --accent: #0D50BA;
       --accent-btn: #0D50BA;
       --accent-soft: #DCEBFF;
-      --accent-border: rgba(13, 80, 186, 0.22);
+      --accent-border: rgba(13, 80, 186, 0.24);
       --accent-text: #0D50BA;
       --check-green: #10b981;
       --check-green-soft: #ecfdf5;
@@ -118,9 +118,28 @@
     .pill-active {
       background-color: var(--accent-soft);
       border-color: var(--accent);
-      border-width: 2px;
+      border-width: 1.5px;
       color: var(--accent-text);
       font-weight: 600;
+    }
+    .cobalt-2btn-bar {
+      display: inline-flex;
+      border-radius: 12px;
+      padding: 3px;
+      border: 1.5px solid var(--accent-border);
+      background-color: var(--bg-subtle);
+      gap: 3px;
+    }
+    .cobalt-2btn-item {
+      padding: 6px 13px;
+      border-radius: 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .cobalt-2btn-item.active {
+      background-color: var(--accent-btn);
+      color: #ffffff;
     }
     .no-select { user-select: none; }
   </style>
@@ -130,7 +149,7 @@
     <a href="./index.html" class="flex items-center gap-2.5 min-w-0 no-underline" style="color: inherit;">
       <img
         id="brand-app-icon"
-        src="./apple-touch-icon-180.png"
+        src="./watchmypet-badge-128.png"
         alt="WatchMyPet"
         class="w-9 h-9 rounded-xl object-cover flex-shrink-0 shadow-sm"
         style="border: 1px solid var(--accent-border);"
@@ -153,9 +172,9 @@
       </div>
     </a>
 
-    <nav class="flex items-center gap-1 p-1 rounded-xl" style="background-color: var(--bg-subtle); border: 1px solid var(--border-color);" aria-label="Support views">
-      <button id="nav-web-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Help Center</button>
-      <button id="nav-ticket-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Email Support</button>
+    <nav class="cobalt-2btn-bar" aria-label="Support views">
+      <button id="nav-web-btn" type="button" class="cobalt-2btn-item active">Help Center</button>
+      <button id="nav-ticket-btn" type="button" class="cobalt-2btn-item">Email Support</button>
     </nav>
 
     <div class="flex items-center gap-2 flex-shrink-0">
@@ -180,12 +199,12 @@
             </span>
             <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">How can we help care go smoothly today?</h1>
             <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">
-              Quick fixes across <strong>Pets · House · Chat · Circle</strong> for pet owners, CareCrew neighbors, and sitters.
+              Instant answers across <strong>Pets · House · Chat · Circle</strong> (plus standalone <strong>WatchMyHouse</strong>) for owners, CareCrew neighbors, and sitters.
             </p>
           </div>
           <div id="role-filter-group" class="flex items-center gap-1 p-1 rounded-xl self-start" style="background-color: var(--bg-subtle); border: 1px solid var(--border-color);">
             <button type="button" data-role="all" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition">All</button>
-            <button type="button" data-role="owner" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition">Pet Owner</button>
+            <button type="button" data-role="owner" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition">Owner</button>
             <button type="button" data-role="sitter" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition">Sitter / Crew</button>
           </div>
         </div>
@@ -195,7 +214,7 @@
           <input
             id="search-input"
             type="text"
-            placeholder="Search Sitter Links, Your CareCrew, door codes, CareChat, 14-Day Sitter Pass, Fridge Booklet..."
+            placeholder="Search Sitter Links, Join Codes, Sharing On/Off, door codes, Supplies Low, Simple View, 14-Day Sitter Pass..."
             class="w-full pl-10 pr-20 py-2.5 rounded-xl text-sm focus:outline-none"
             style="background-color: var(--bg-subtle); border: 1px solid var(--border-color); color: var(--text-primary);"
           />
@@ -211,10 +230,10 @@
 
         <div id="category-pills" class="flex flex-wrap gap-2">
           <button type="button" data-category="all" class="px-3 py-1.5 rounded-full text-xs border transition" style="border-color: var(--border-color);">All Topics</button>
-          <button type="button" data-category="sitter-pass" class="px-3 py-1.5 rounded-full text-xs border transition" style="border-color: var(--border-color);">Your CareCrew &amp; Sitter Links</button>
+          <button type="button" data-category="sitter-pass" class="px-3 py-1.5 rounded-full text-xs border transition" style="border-color: var(--border-color);">CareCrew, Join Codes &amp; Sitter Links</button>
+          <button type="button" data-category="supplies-daily" class="px-3 py-1.5 rounded-full text-xs border transition" style="border-color: var(--border-color);">Supplies, Scan Label &amp; Simple View</button>
           <button type="button" data-category="house-access" class="px-3 py-1.5 rounded-full text-xs border transition" style="border-color: var(--border-color);">Private House Access &amp; Pay</button>
           <button type="button" data-category="billing" class="px-3 py-1.5 rounded-full text-xs border transition" style="border-color: var(--border-color);">14-Day Sitter Pass &amp; Plans</button>
-          <button type="button" data-category="app-sync" class="px-3 py-1.5 rounded-full text-xs border transition" style="border-color: var(--border-color);">CareChat, Lists &amp; Booklet</button>
           <button type="button" data-category="account" class="px-3 py-1.5 rounded-full text-xs border transition" style="border-color: var(--border-color);">Account &amp; Privacy</button>
         </div>
       </div>
@@ -223,7 +242,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 class="text-base sm:text-lg font-bold tracking-tight">60-Second Guided Troubleshooter</h2>
-            <p class="text-xs" style="color: var(--text-muted);">Pick a topic and check off each quick fix. Green checkmarks track what you have already tried.</p>
+            <p class="text-xs" style="color: var(--text-muted);">Pick an issue and check off each quick fix. Green checkmarks track what you have already tried.</p>
           </div>
           <span id="guide-progress-text" class="text-xs font-semibold px-2.5 py-1 rounded-full self-start sm:self-center" style="background-color: var(--bg-subtle); color: var(--text-secondary);">
             0 of 3 steps checked
@@ -291,13 +310,13 @@
           </span>
           <h2 class="text-xl font-bold tracking-tight">Contact Customer Support</h2>
           <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">
-            Build a quick diagnostic note for <strong>seahawkflats@gmail.com</strong> so we can help with Sitter Links, CareCrew sharing, plans, or account requests fast.
+            Build a quick diagnostic note for <strong>seahawkflats@gmail.com</strong> so we can resolve Sitter Links, CareCrew sharing, plans, or account requests fast.
           </p>
         </div>
 
         <div id="ticket-p0-alert" class="hidden rounded-xl p-3.5 text-xs space-y-1" style="background-color: var(--warn-amber-bg); border: 1px solid var(--warn-amber-border); color: var(--warn-amber-text);">
           <div class="font-bold">Priority P0 — Active Trip / Sitter Link Emergency</div>
-          <div>Quick check while waiting: In the app, open <strong>Circle (Your CareCrew)</strong>, make sure your helper's switch is set to <strong>Sharing</strong> (not Paused), and ask your sitter to open their Sitter Link directly in Safari or Chrome.</div>
+          <div>Quick check while waiting: In the app, open <strong>Circle (Your CareCrew)</strong>, make sure your helper's status bar reads <strong>Sharing On</strong> (not Sharing Off), and ask your sitter to open their Sitter Link directly in Safari or Chrome.</div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -324,6 +343,7 @@
               <option value="Active Trip - Sitter Link or House Access (Urgent)">Active Trip - Sitter Link / Access (Urgent)</option>
               <option value="Restore Purchases / Unlock 14-Day Sitter Pass">Restore Purchases / Unlock Pass</option>
               <option value="Plans, Cancellation or Store Refund">Plans, Cancellation or Refund</option>
+              <option value="Supplies, Scan Label or Simple View Question">Supplies, Scan Label or Simple View</option>
               <option value="Account & Data Deletion Request">Account &amp; Data Deletion</option>
               <option value="CareChat, Checklist Sync or Bug Report">CareChat, Sync or Bug Report</option>
             </select>
@@ -388,17 +408,17 @@
     </div>
 
     <div id="ai-quick-prompts" class="px-3.5 py-2.5 border-b flex flex-wrap gap-1.5 flex-none" style="border-color: var(--border-color); background-color: var(--bg-subtle);">
-      <button type="button" data-prompt="Does the 14-Day Sitter Pass ($4.99) auto-renew or do I need to cancel it?" class="px-2.5 py-1 rounded-full text-[11px] font-medium surface-card hover:opacity-90 transition">Does 14-Day Sitter Pass auto-renew?</button>
-      <button type="button" data-prompt="Where do I put private door codes or lockbox numbers so only one sitter sees them?" class="px-2.5 py-1 rounded-full text-[11px] font-medium surface-card hover:opacity-90 transition">Where do private door codes go?</button>
-      <button type="button" data-prompt="What is the difference between a Sitter Link and + Send CareCircle Invite?" class="px-2.5 py-1 rounded-full text-[11px] font-medium surface-card hover:opacity-90 transition">Sitter Link vs. CareCircle Invite</button>
-      <button type="button" data-prompt="Does WatchMyPet store credit cards or bank accounts for paying sitters?" class="px-2.5 py-1 rounded-full text-[11px] font-medium surface-card hover:opacity-90 transition">How do sitter payments work?</button>
+      <button type="button" data-prompt="How does the pop-out Supplies list post Running Low alerts to CareChat?" class="px-2.5 py-1 rounded-full text-[11px] font-medium surface-card hover:opacity-90 transition">Supplies Low → CareChat</button>
+      <button type="button" data-prompt="Where do I put private door codes so only one sitter sees them?" class="px-2.5 py-1 rounded-full text-[11px] font-medium surface-card hover:opacity-90 transition">Private door codes</button>
+      <button type="button" data-prompt="How does Simple View work for kids' weekly chores or easy helper mode?" class="px-2.5 py-1 rounded-full text-[11px] font-medium surface-card hover:opacity-90 transition">Simple View &amp; kids' chores</button>
+      <button type="button" data-prompt="Does the 14-Day Sitter Pass ($4.99) auto-renew?" class="px-2.5 py-1 rounded-full text-[11px] font-medium surface-card hover:opacity-90 transition">Does $4.99 pass auto-renew?</button>
     </div>
 
     <div id="ai-messages" class="chat-messages p-4 flex flex-col gap-3"></div>
 
     <form id="ai-chat-form" class="p-3 border-t flex-none space-y-1.5" style="border-color: var(--border-color); background-color: var(--bg-surface);">
       <div class="flex items-end gap-2">
-        <textarea id="ai-input" rows="2" placeholder="Ask about Sitter Links, Your CareCrew, private House Access, CareChat, or plans..." class="flex-1 px-3 py-2 rounded-xl text-xs sm:text-sm resize-none focus:outline-none" style="background-color: var(--bg-subtle); border: 1px solid var(--border-color); color: var(--text-primary);"></textarea>
+        <textarea id="ai-input" rows="2" placeholder="Ask about Sitter Links, Join Codes, Supplies Low, Simple View, door codes, or plans..." class="flex-1 px-3 py-2 rounded-xl text-xs sm:text-sm resize-none focus:outline-none" style="background-color: var(--bg-subtle); border: 1px solid var(--border-color); color: var(--text-primary);"></textarea>
         <button id="ai-send-btn" type="submit" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-1 flex-shrink-0 transition" style="background-color: var(--accent-btn); color: #ffffff;">
           <span>Send</span>
           <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
@@ -436,8 +456,8 @@
         summary: 'Sitter Links open in any mobile browser with zero app download or login. Check these 3 items right away:',
         steps: [
           'Ask your sitter to open the Sitter Link directly in Safari or Chrome instead of an in-app SMS preview pane.',
-          'In WatchMyPet, tap Circle at the bottom (Your CareCrew) and make sure that helper is switched to "Sharing" (not Paused) with an active 14-Day Sitter Pass or Unlimited Yearly plan.',
-          'Expand their blue-bordered row in Your CareCrew to share a fresh Sitter Link in one tap.'
+          'In WatchMyPet, tap Circle at the bottom (Your CareCrew) and verify their status bar is set to "Sharing On" (not Sharing Off) with an active 14-Day Sitter Pass or Unlimited Yearly plan.',
+          'Expand their blue-bordered card in Your CareCrew and tap "+ Create Sitter Link" (or re-share) to send a fresh link in one tap.'
         ]
       },
       {
@@ -450,9 +470,24 @@
         ticketTopic: 'Active Trip - Sitter Link or House Access (Urgent)',
         summary: 'Keep door codes, lockboxes, and spare keys off shared House Info and printed Fridge Booklets:',
         steps: [
-          'Tap Circle at the bottom to open Your CareCrew, then tap the helper row to expand their blue-bordered card.',
+          'Tap Circle at the bottom to open Your CareCrew, then tap the helper caret to expand their blue-bordered card.',
           'Tap Edit next to "Role & House Access · Only [Name] sees this" and choose No Entry, Has Key, Door Code, Lockbox, or Hidden Key.',
-          'Flip their row switch to "Sharing" during your trip — only that specific helper can view their entry note while Sharing is active.'
+          'Set their bar to "Sharing On" during your sit — only that specific helper can view their entry note while Sharing On is active.'
+        ]
+      },
+      {
+        id: 'supplies-camera',
+        title: 'Track Supplies (Plenty | Low → CareChat) or enable Scan Label camera',
+        badge: 'Supplies & Scan Label',
+        urgent: false,
+        role: 'all',
+        category: 'supplies-daily',
+        ticketTopic: 'Supplies, Scan Label or Simple View Question',
+        summary: 'Food, Treats, Medicine, and Cat Litter auto-collect into one quick Supplies list without double entry:',
+        steps: [
+          'On WatchMyPet, tap Pets -> Pet Info (top 2-button bar) -> tap a pet to save Food, Treats, Medicine, or Cat Litter once (on WatchMyHouse, open House -> House Info -> Supplies).',
+          'Tap the Cobalt "Supplies" button on the All Pet Supplies card in Pet Info to scan everything quickly and flip any item between Plenty and Low — marking an item Low posts "📦 Running Low" straight to CareChat!',
+          'If "Take Photo" on Scan Label says camera access is turned off, tap "Open Phone Settings" in the prompt to allow Camera, or use "Choose Photo" from your photo library.'
         ]
       },
       {
@@ -465,39 +500,24 @@
         ticketTopic: 'Restore Purchases / Unlock 14-Day Sitter Pass',
         summary: 'Sync your Apple App Store or Google Play entitlement in seconds:',
         steps: [
-          'Open WatchMyPet and tap the top-right Settings (⚙) gear icon.',
+          'Tap the top-right Settings (⚙) gear icon (which opens right at Account at the top) and scroll to "Plans & purchases".',
           'Tap "Restore Purchases" while signed into the exact Apple ID or Google Play account used at checkout.',
-          'Pull down once on your checklist or Circle tab to refresh your live pass status.'
-        ]
-      },
-      {
-        id: 'trip-renewal',
-        title: 'Check if 14-Day Sitter Pass ($4.99) auto-renews',
-        badge: 'One-Time · Non-Renewing',
-        urgent: false,
-        role: 'owner',
-        category: 'billing',
-        ticketTopic: 'Plans, Cancellation or Store Refund',
-        summary: 'The 14-Day Sitter Pass ($4.99) is one-time trip coverage — never a recurring subscription:',
-        steps: [
-          'Confirm on your receipt that you chose 14-Day Sitter Pass ($4.99, ONE-TIME TRIP COVERAGE · NON-RENEWING) rather than Unlimited Yearly ($24.99/yr).',
-          'Enjoy 14 days of live sitter and neighbor coverage, Sitter Links, and shared WatchMyHouse lists — it expires automatically with $0 recurring charge and nothing to cancel.',
-          'Keep all pet profiles, 30-day Care Schedule history, and 2 free CareCircle neighbor requests/month (up to 2 days each) in your Free ($0) account.'
+          'Pull down once on Task Checklist or Circle to refresh your live pass status.'
         ]
       },
       {
         id: 'refund-cancel',
-        title: 'Cancel Unlimited Yearly ($24.99/yr) or request a refund',
+        title: 'Check auto-renewal, cancel Yearly ($24.99/yr), or request a refund',
         badge: 'Apple & Google Play',
         urgent: false,
         role: 'owner',
         category: 'billing',
         ticketTopic: 'Plans, Cancellation or Store Refund',
-        summary: 'Apple App Store and Google Play manage all billing directly:',
+        summary: 'The 14-Day Sitter Pass ($4.99) never auto-renews; Unlimited Yearly ($24.99/yr) is managed by your app store:',
         steps: [
-          'Apple App Store (iOS): Request refunds directly from Apple at reportaproblem.apple.com, and cancel Unlimited Yearly at least 24h before renewal in iPhone Settings -> [Your Name] -> Subscriptions -> WatchMyPet.',
-          'Google Play (Android): Turn off Unlimited Yearly renewal in Google Play Store -> Profile -> Payments & subscriptions -> Subscriptions -> WatchMyPet.',
-          'Google Play refund review: Copy your Google Play Order ID (GPA.xxxx) from your receipt email and send it via our Email Support tab.'
+          '14-Day Sitter Pass ($4.99, ONE-TIME TRIP COVERAGE · NON-RENEWING): Expires automatically after 14 days with $0 recurring charge and nothing to cancel.',
+          'Apple App Store (iOS): Request refunds at reportaproblem.apple.com, and cancel Unlimited Yearly at least 24h before renewal in iPhone Settings -> [Your Name] -> Subscriptions.',
+          'Google Play (Android): Cancel Unlimited Yearly in Google Play -> Profile -> Payments & subscriptions -> Subscriptions, or email your GPA.xxxx Order ID via Email Support.'
         ]
       },
       {
@@ -523,63 +543,70 @@
         role: 'owner',
         category: 'billing',
         q: 'What is included in Free ($0) vs. 14-Day Sitter Pass ($4.99) vs. Unlimited Yearly ($24.99/yr)?',
-        a: 'Free ($0) gives you full solo pet & house setup, 30-day Care Schedule history, multi-pet Foldable Fridge Booklet PDFs, CareChat, Loose-Pet Alerts, always-free helping for neighbors, and 2 free CareCircle neighbor requests per month (up to 2 days each) with zero ads and zero data selling. The 14-Day Sitter Pass ($4.99) is a one-time, non-renewing pass unlocking 14 days of no-login Sitter Links, shared WatchMyHouse lists, and multi-day CareCircle shifts. Unlimited Yearly ($24.99/yr) unlocks year-round multi-user household sync, unlimited CareCircle requests, and unlimited Sitter Passes.'
+        a: 'Free ($0 forever — zero ads and zero data selling) gives you full solo pet & house setup, multi-pet Task Checklists, pop-out Supplies tracking, Simple View, 30-day Care Schedule history, multi-pet Foldable Fridge Booklet PDFs, CareChat, Loose-Pet Alerts, always-free helping for neighbors, and 2 free CareCircle neighbor requests per month (up to 2 days each). The 14-Day Sitter Pass ($4.99) is a one-time, non-renewing pass unlocking 14 days of no-login Sitter Web Links, shared WatchMyHouse lists, and multi-day CareCircle shifts. Unlimited Yearly ($24.99/yr) unlocks year-round multi-user household co-owner sync, unlimited CareCircle requests, and unlimited Sitter Passes.'
+      },
+      {
+        id: 'faq-top-bars-supplies',
+        role: 'all',
+        category: 'supplies-daily',
+        q: 'Where is the Supplies list, and how do "Plenty | Low" alerts reach CareChat?',
+        a: 'Both Pets and House use matching Cobalt-bordered 2-button top bars: [ Task Checklist | Pet Info ] on Pets and [ Task Checklist | House Info ] on House. Save Food, Treats, Medicine, or Cat Litter once on a pet profile under Pet Info, then tap the Cobalt "Supplies" button on the All Pet Supplies card to view everything in one pop-out quick list. Flipping any item to "Low" (on either Pet Detail or the Supplies pop-out) automatically posts "📦 Running Low: [Item] marked Low by [Name]." straight into CareChat so anyone helping knows right away.'
+      },
+      {
+        id: 'faq-simple-view',
+        role: 'all',
+        category: 'supplies-daily',
+        q: 'What is Simple View, and how can kids or family helpers use it for chores?',
+        a: 'Open Settings (⚙) in the top right and turn on "Simple View". It switches checklists to oversized 36pt checkboxes, shows a rolling 7-day completed-chore scoreboard ("This Week\'s Completed Chores" — great for kids\' pet or house chores and allowance tracking, or relatives who prefer an uncluttered screen), and keeps 1-tap emergency/contact calling right at hand.'
       },
       {
         id: 'faq-house-access',
         role: 'all',
         category: 'house-access',
-        q: 'How do I keep door codes, lockboxes, and key spots private from other helpers or printed booklets?',
-        a: 'Shared House Info (under House -> House Info) and printed Foldable Fridge Booklet PDFs hold only general household basics like Wi-Fi and trash night. Put private entry details inside Circle (Your CareCrew) -> expand a helper card -> Edit "Role & House Access · Only [Name] sees this" (No Entry, Has Key, Door Code, Lockbox, or Hidden Key). Only that person can see their entry instructions while Sharing is turned on.'
+        q: 'How do I keep door codes, lockboxes, and spare-key spots private from other helpers or printed booklets?',
+        a: 'Shared House Info (under House -> House Info, where you can also reorder cards) and printed Foldable Fridge Booklet PDFs hold only general household basics like Wi-Fi and trash night. Put private entry codes inside Circle (Your CareCrew) -> expand a helper card -> Edit "Role & House Access · Only [Name] sees this" (No Entry, Has Key, Door Code, Lockbox, or Hidden Key). Only that person can view their entry note while Sharing On is active.'
       },
       {
         id: 'faq-sitter-vs-invite',
         role: 'all',
         category: 'sitter-pass',
-        q: 'When should I use a Sitter Link vs. tapping "+ Send CareCircle Invite" in Your CareCrew?',
-        a: 'A Sitter Link opens right in Safari or Chrome with zero app download and zero login — great for hired sitters or quick drop-ins (and Fridge Booklet-only helpers show a simple "Nudge to try Sitter Link" first). Tap the blue "+ Send CareCircle Invite" pill when inviting trusted neighbors, friends, or family into the free WatchMyPet app so everyone stays organized with instant push notifications and 1-to-2 day neighbor favors.'
+        q: 'How do Sitter Links, 12-character CareCircle Join Codes, and Household Co-Owners differ on the Circle tab?',
+        a: 'Everything lives on one unified Circle page: (1) Sitter Links open in Safari or Chrome with zero app download or login — ideal for hired sitters; (2) tapping the blue "+ Send CareCircle Invite" pill invites neighbors or friends into the free app with your 12-character Join Code automatically attached (plus a Copy Code button and Visiting Checklist when helping back); and (3) the bottom "Household Co-Owners & Invites" drawer connects permanent live-in co-owners on Unlimited Yearly.'
       },
       {
         id: 'faq-payments',
         role: 'all',
         category: 'house-access',
         q: 'Does WatchMyPet store credit cards or bank accounts for paying sitters?',
-        a: 'No — WatchMyPet never collects or stores credit cards, bank accounts, or ACH details. Inside Your CareCrew ("Sit Tally & Payment / Favor"), you can automatically tally days and completed Pet + House tasks, mark Favor vs. Paid, log thank-you notes, keep Past History neatly collapsed, or open direct external shortcuts to Venmo, Zelle, Cash App, or PayPal.'
+        a: 'No — WatchMyPet never collects or stores credit cards, bank accounts, or ACH details. Inside Your CareCrew ("Sit Tally & Payment / Favor"), the app tallies days and completed Pet + House tasks automatically, lets you log Favor vs. Paid or thank-you notes in collapsible Past History, and opens external shortcuts to Venmo, Zelle, Cash App, or PayPal.'
       },
       {
         id: 'faq-carechat',
         role: 'all',
-        category: 'app-sync',
-        q: 'How do the CareChat Trip-Start Banner, emoji reactions, and Loose-Pet Alerts work?',
-        a: 'Whenever you flip helpers from Paused to Sharing in Your CareCrew, CareChat pins a silent Trip-Start Banner at the top showing live pills for everyone currently helping (updating automatically if your CareCrew changes mid-sit, without sending a fake message). Anyone helping can tap or long-press messages to add emoji reactions, sitters can leave a "Happy to help again" note at the end of a sit, and owners can post a pinned Loose-Pet Alert banner with a 1-tap Mark Found button if a pet ever slips out.'
+        category: 'sitter-pass',
+        q: 'How do CareChat Active Sit banners, Loose-Pet Alerts, and Urgent Home Alerts work?',
+        a: 'When helpers have Sharing On in Your CareCrew, CareChat pins a silent "Active Sit" banner at the top showing live participant pills (updating automatically if your CareCrew changes mid-sit). Helpers can add emoji reactions, hired sitters can leave an end-of-sit Follow-Up note ("Happy to help again"), WatchMyPet owners can post a pinned Loose-Pet Alert ("Mark Found"), and standalone WatchMyHouse owners can post Urgent Home Alerts (for packages, leaks, breakers, locks, or weather checks).'
       },
       {
-        id: 'faq-tabs-booklet',
+        id: 'faq-booklet-multitask',
         role: 'all',
-        category: 'app-sync',
-        q: 'Where do I find medications, 30-day symptom history, task claiming, and the Foldable Fridge Booklet PDF?',
-        a: 'Swipe or tap across the 4 bottom tabs: Pets (WatchMyPet), House (WatchMyHouse), Chat (CareChat), and Circle (CareCircle). Tap a pet under Pets to view Care & Food (Dry, Wet / Canned, Raw / Fresh, Mixed), Contacts, and Health, or export a multi-pet Foldable Fridge Booklet PDF with a QR code using the All Pets toggle. Tap the top Calendar icon to view 30 days of past completed meds/tasks and claim upcoming shifts ("Covered by [Name]").'
+        category: 'supplies-daily',
+        q: 'Can one Care Task cover multiple pets, and how do I print a Fridge Booklet PDF?',
+        a: 'Yes! You can assign multiple pets to a single Care Task (and switch pets or add a reference photo inside Edit Task). To print a Foldable Fridge Booklet PDF with a QR code, go to Pets -> Pet Info -> tap a pet -> use the 1-row "Edit · History · Print / PDF" bar (toggling All Pets to include your whole crew on one fridge sheet).'
       },
       {
         id: 'faq-watchmyhouse',
         role: 'owner',
-        category: 'app-sync',
+        category: 'sitter-pass',
         q: 'Do you also support the standalone WatchMyHouse app?',
-        a: 'Yes! Standalone WatchMyHouse uses the same Your CareCrew sharing switches, private 1-to-1 House Access, CareChat Trip-Start Banner, and Free / $4.99 14-Day Sitter Pass / $24.99 Unlimited Yearly plans in a streamlined 3-tab layout (House · Chat · Circle) with House, Pets, and Plants task pills. You can reach support for either app right here or at seahawkflats@gmail.com.'
+        a: 'Yes! Standalone WatchMyHouse shares the exact same Cobalt 2-button [ Task Checklist | House Info ] bar, pop-out All House Supplies quick list (Plenty | Low -> CareChat), unified Circle tab (with a Plant / Yard preset), private 1-to-1 House Access, Simple View, Urgent Home Alerts, and Free / $4.99 14-Day Sitter Pass / $24.99 Unlimited Yearly plans in a 3-tab layout (House · Chat · Circle).'
       },
       {
-        id: 'faq-refunds',
-        role: 'owner',
-        category: 'billing',
-        q: 'How do refunds and Unlimited Yearly cancellations work on iPhone and Android?',
-        a: 'Apple processes all iOS App Store payments directly — submit iOS refund requests at https://reportaproblem.apple.com, and turn off Unlimited Yearly auto-renewal at least 24 hours before renewal in iPhone Settings -> [Your Name] -> Subscriptions. On Android, manage renewals in Google Play Store -> Profile -> Payments & subscriptions -> Subscriptions, or email your Google Play Order ID (GPA.xxxx) to seahawkflats@gmail.com.'
-      },
-      {
-        id: 'faq-delete',
+        id: 'faq-delete-refunds',
         role: 'owner',
         category: 'account',
-        q: 'How do I permanently delete my account and uploaded photos?',
-        a: 'In WatchMyPet (or WatchMyHouse), tap Settings (⚙) in the top right -> Delete Account to permanently remove your login, profiles, photos, and CareCrew records immediately. You can also request deletion on the web at delete-account.html or by emailing seahawkflats@gmail.com from your registered email address.'
+        q: 'How do store refunds and permanent account deletion work?',
+        a: 'For iOS refunds, Apple requires submitting requests at https://reportaproblem.apple.com; for Google Play refund review, email your GPA.xxxx Order ID to seahawkflats@gmail.com. To permanently delete your account, profiles, photos, and CareCrew records anytime, tap Settings (⚙) -> Delete Account in the app (reminding Unlimited Yearly subscribers to also turn off store auto-renewal in phone Subscriptions), or visit delete-account.html.'
       }
     ];
 
@@ -592,9 +619,9 @@
       selectedGuideId: 'sitter-link',
       checkedSteps: {},
       guideOutcome: {},
-      openFaqIds: { 'faq-plans': true, 'faq-house-access': true },
+      openFaqIds: { 'faq-plans': true, 'faq-top-bars-supplies': true },
       sidebarOpen: window.innerWidth >= 900,
-      sidebarWidth: 380,
+      sidebarWidth: 385,
       ticketRole: 'Pet / Home Owner',
       ticketPlatform: 'WatchMyPet — iPhone (App Store)',
       ticketTopic: 'Active Trip - Sitter Link or House Access (Urgent)',
@@ -643,7 +670,7 @@
       darkBtn.style.backgroundColor = state.theme === 'dark' ? 'var(--bg-surface)' : 'transparent';
       darkBtn.style.color = state.theme === 'dark' ? 'var(--text-primary)' : 'var(--text-muted)';
 
-      const clampedWidth = Math.max(280, Math.min(state.sidebarWidth || 380, Math.floor(window.innerWidth * 0.6)));
+      const clampedWidth = Math.max(280, Math.min(state.sidebarWidth || 385, Math.floor(window.innerWidth * 0.6)));
       document.documentElement.style.setProperty('--sidebar-width', clampedWidth + 'px');
 
       document.body.classList.toggle('sidebar-open', Boolean(state.sidebarOpen));
@@ -656,8 +683,14 @@
         const active = state.activeView === v;
         document.getElementById('view-' + v).classList.toggle('hidden', !active);
         const btn = document.getElementById('nav-' + v + '-btn');
-        btn.style.backgroundColor = active ? 'var(--bg-surface)' : 'transparent';
-        btn.style.color = active ? 'var(--accent-text)' : 'var(--text-secondary)';
+        btn.classList.toggle('active', active);
+        if (!active) {
+          btn.style.backgroundColor = 'transparent';
+          btn.style.color = 'var(--text-secondary)';
+        } else {
+          btn.style.backgroundColor = '';
+          btn.style.color = '';
+        }
       });
 
       document.getElementById('ai-context-pill').textContent =
@@ -785,41 +818,47 @@
         }
         return `You have already tried all 3 quick steps for "${guide.title}"! Click "Still stuck? Email Support" to send your pre-filled ticket directly to seahawkflats@gmail.com so we can check your account.`;
       }
+      if (/suppl|plenty|running low|scan label|camera|open phone settings|litter|food/.test(q)) {
+        return 'To track Supplies and send Running Low alerts:\n1. On WatchMyPet, save Food, Treats, Medicine, or Cat Litter once on a pet\'s profile (Pets -> Pet Info -> tap pet). Everything auto-collects into the All Pet Supplies card — tap "Supplies" to open the pop-out quick list (on WatchMyHouse, tap House -> House Info -> Supplies).\n2. Flip any item to "Low" to automatically post "📦 Running Low" into CareChat for everyone helping!\n3. If "Take Photo" on Scan Label says camera access is off, tap "Open Phone Settings" in the prompt or use "Choose Photo".';
+      }
+      if (/simple view|kid|chore|allowance|36pt|scoreboard|easy helper|show me around|tutorial/.test(q)) {
+        return 'Tap the top-right Settings (⚙) gear and turn on "Simple View". It switches checklists to oversized 36pt checkboxes, displays a rolling 7-day completed-chore scoreboard ("This Week\'s Completed Chores" — great for kids\' chores and allowance tracking, or relatives who want an uncluttered screen), and keeps 1-tap contact calling handy. You can also launch the "Show Me Around" guided tour anytime!';
+      }
       if (/door code|lockbox|hidden key|spare key|entry|house access|private/.test(q) && !/delete/.test(q)) {
-        return 'To keep door codes, lockboxes, and spare-key spots completely private:\n1. Tap Circle at the bottom to open Your CareCrew and tap that helper to expand their blue-bordered card.\n2. Tap Edit on "Role & House Access · Only [Name] sees this" and choose No Entry, Has Key, Door Code, Lockbox, or Hidden Key.\n3. Shared House Info and printed Fridge Booklets stay free of door codes, and only that specific helper sees their entry note while Sharing is turned on.';
+        return 'To keep door codes, lockboxes, and spare-key spots completely private:\n1. Tap Circle at the bottom (Your CareCrew) and tap that helper\'s caret to expand their blue-bordered card.\n2. Tap Edit on "Role & House Access · Only [Name] sees this" and choose No Entry, Has Key, Door Code, Lockbox, or Hidden Key.\n3. Shared House Info and printed Fridge Booklets stay free of door codes, and only that specific helper sees their entry note while Sharing On is active.';
+      }
+      if (/join code|12-char|12 char|copy code|carecircle|carecrew|invite|co-owner|difference/.test(q)) {
+        return 'On the unified Circle tab:\n• Sitter Link (+ Create Sitter Link): Opens right in Safari or Chrome with zero app download or login — ideal for hired sitters.\n• + Send CareCircle Invite (blue pill): Automatically attaches your 12-character Join Code (plus a Copy Code button) to invite trusted neighbors or friends into the free app for 2 free CareCircle neighbor requests/month (up to 2 days each) and a Visiting Checklist.\n• Household Co-Owners & Invites (bottom drawer): Syncs permanent live-in co-owners year-round on Unlimited Yearly.';
       }
       if (/card|bank|ach|venmo|zelle|cash app|paypal|pay sitter|payment/.test(q) && !/refund|restore/.test(q)) {
-        return 'WatchMyPet never collects or stores credit cards, bank accounts, or ACH details. Under Circle (Your CareCrew) -> "Sit Tally & Payment / Favor", the app tallies days and completed Pet + House tasks automatically, lets you log Favor vs. Paid or thank-you notes in collapsible Past History, and opens direct external shortcuts to Venmo, Zelle, Cash App, or PayPal.';
+        return 'WatchMyPet never collects or stores credit cards, bank accounts, or ACH details. Under Circle (Your CareCrew) -> "Sit Tally & Payment / Favor", the app tallies days and completed tasks automatically, logs Favor vs. Paid or thank-you notes in collapsible Past History, and opens direct external shortcuts to Venmo, Zelle, Cash App, or PayPal.';
       }
       if (/auto.?renew|cancel.*pass|pass.*cancel|recurring|one.?time|14.?day/.test(q) && !/refund/.test(q)) {
-        return 'Good news: the 14-Day Sitter Pass ($4.99, ONE-TIME TRIP COVERAGE · NON-RENEWING) is a single one-time purchase, not a subscription. It unlocks 14 days of live sitter and neighbor coverage, no-login Sitter Links, shared WatchMyHouse lists, and multi-day CareCircle shifts, then expires automatically with $0 recurring charge and nothing to cancel.';
+        return 'Good news: the 14-Day Sitter Pass ($4.99, ONE-TIME TRIP COVERAGE · NON-RENEWING) is a single one-time purchase, not a subscription. It unlocks 14 days of live sitter and neighbor coverage, no-login Sitter Web Links, shared WatchMyHouse lists, and multi-day CareCircle shifts, then expires automatically with $0 recurring charge and nothing to cancel.';
       }
       if (/refund|money back|charged twice|double charge/.test(q)) {
         return 'Refunds follow the app store where you checked out:\n1. Apple App Store (iOS): Apple processes all iOS payments directly — submit a refund request at https://reportaproblem.apple.com (and turn off Unlimited Yearly renewal at least 24h before renewal under iPhone Settings -> [Your Name] -> Subscriptions).\n2. Google Play (Android): Manage renewals under Google Play -> Profile -> Payments & subscriptions -> Subscriptions, or click Email Support above to send your Google Play Order ID (GPA.xxxx) to seahawkflats@gmail.com.';
       }
-      if (/difference|carecircle|carecrew|invite|nudge/.test(q)) {
-        return 'Inside Circle (Your CareCrew):\n• Sitter Link: Opens right in Safari or Chrome with zero app download and zero login — ideal for hired sitters or quick drop-ins.\n• + Send CareCircle Invite (blue pill): Invites trusted neighbors, friends, or family into the free WatchMyPet app for push alerts, CareChat, and 2 free CareCircle neighbor requests/month (up to 2 days each).';
-      }
-      if (/carechat|trip.?start|banner|reaction|loose pet|escaped|lost pet/.test(q)) {
-        return 'When you switch helpers from Paused to Sharing in Your CareCrew, CareChat pins a silent Trip-Start Banner showing live pills for everyone currently helping (updating automatically if your CareCrew changes mid-sit). Helpers can add emoji reactions to messages, sitters can leave a "Happy to help again" note, and owners can trigger a pinned Loose-Pet Alert banner with a 1-tap Mark Found button.';
+      if (/carechat|active sit|trip.?start|banner|reaction|loose pet|urgent home|home alert/.test(q)) {
+        return 'When helpers have Sharing On in Your CareCrew, CareChat pins a silent "Active Sit" banner at the top showing live participant pills. Helpers can add emoji reactions, hired sitters can leave an end-of-sit Follow-Up note ("Happy to help again"), WatchMyPet owners can post a Loose-Pet Alert ("Mark Found"), and standalone WatchMyHouse owners can post Urgent Home Alerts (for packages, leaks, breakers, locks, or weather checks).';
       }
       if (/sitter|link|safari|chrome|won't open|wont open|can't open|cant open|paused|sharing/.test(q)) {
-        return 'To fix a Sitter Link right away:\n1. Ask your sitter to open the link directly in Safari or Chrome (not inside an SMS text preview).\n2. Open WatchMyPet -> tap Circle (Your CareCrew) -> confirm their row switch is set to "Sharing" (not Paused) and your 14-Day Sitter Pass or Unlimited Yearly plan is active.\n3. Expand their card in Your CareCrew to share a fresh Sitter Link. Traveling right now and still stuck? Click Email Support above to send an urgent P0 ticket to seahawkflats@gmail.com.';
+        return 'To fix a Sitter Link right away:\n1. Ask your sitter to open the link directly in Safari or Chrome (not inside an SMS text preview).\n2. Open WatchMyPet -> tap Circle (Your CareCrew) -> confirm their bar reads "Sharing On" (not Sharing Off) and your 14-Day Sitter Pass or Unlimited Yearly plan is active.\n3. Expand their card and tap "+ Create Sitter Link" to share a fresh link. Traveling right now and still stuck? Click Email Support above to send an urgent P0 ticket to seahawkflats@gmail.com.';
       }
-      if (/restore|still locked|unlock|bought|purchased/.test(q)) {
-        return 'To unlock your 14-Day Sitter Pass ($4.99) or Unlimited Yearly ($24.99/yr) right after purchase:\n1. Tap the top-right Settings (⚙) gear.\n2. Tap "Restore Purchases" while signed into the same Apple ID or Google Play account used at checkout.\n3. Pull down once on your checklist or Circle tab to refresh. Still locked? Send your account email via Email Support (seahawkflats@gmail.com).';
+      if (/restore|still locked|unlock|bought|purchased|ad-free/.test(q)) {
+        return 'To unlock your 14-Day Sitter Pass ($4.99) or Unlimited Yearly ($24.99/yr) right after purchase:\n1. Tap the top-right Settings (⚙) gear and scroll to "Plans & purchases".\n2. Tap "Restore Purchases" while signed into the same Apple ID or Google Play account used at checkout.\n3. Pull down once on Task Checklist or Circle to refresh (WatchMyPet has zero ads on every tier, including Free). Still locked? Email your account address to seahawkflats@gmail.com.';
       }
-      if (/fridge|booklet|pdf|qr|print/.test(q)) {
-        return 'To print a Foldable Fridge Booklet PDF with a scan-ready QR code, open Pets -> tap a pet (or use the All Pets toggle for multi-pet households) -> tap Sitter Report / Fridge Booklet. Door codes stay private in 1-to-1 House Access rather than printed on the fridge sheet, and paper-only helpers in Your CareCrew show a gentle "Nudge to try Sitter Link" button.';
+      if (/fridge|booklet|pdf|qr|print|multi-pet|multiple pets/.test(q)) {
+        return 'You can assign multiple pets to a single Care Task (and switch pets or add a photo inside Edit Task). To print a Foldable Fridge Booklet PDF with a QR code, go to Pets -> Pet Info -> tap a pet -> use the 1-row "Edit · History · Print / PDF" bar (toggling All Pets to include every pet on one fridge sheet while keeping door codes private in 1-to-1 House Access).';
       }
       if (/delete|remove account|erase|gdpr|privacy/.test(q)) {
         return 'You can permanently delete your account, profiles, photos, and CareCrew records anytime in the app under Settings (⚙) -> Delete Account (if you have an active Unlimited Yearly plan, remember to also cancel auto-renewal in your phone Subscriptions settings). If you already uninstalled the app, visit delete-account.html or email seahawkflats@gmail.com from your registered email.';
       }
       if (/free|price|cost|yearly|annual|how much|plan/.test(q)) {
-        return 'WatchMyPet has 3 simple options:\n• Free ($0 forever): Solo pet & house setup, 30-day Care Schedule, Fridge Booklet PDFs, CareChat, Loose-Pet Alerts, always-free helping, and 2 free CareCircle neighbor requests/month (up to 2 days each).\n• 14-Day Sitter Pass ($4.99 one-time, non-renewing): 14 days of live Sitter Links, shared WatchMyHouse lists, and multi-day CareCircle shifts.\n• Unlimited Yearly ($24.99/yr): Year-round household sync, unlimited CareCircle requests, and unlimited Sitter Passes.';
+        return 'WatchMyPet has 3 clear options (zero ads on every plan):\n• Free ($0 forever): Solo pet & house setup, pop-out Supplies tracking, Simple View, 30-day Care Schedule, Fridge Booklet PDFs, CareChat, Loose-Pet Alerts, always-free helping, and 2 free CareCircle neighbor requests/month (up to 2 days each).\n• 14-Day Sitter Pass ($4.99 one-time, non-renewing): 14 days of live Sitter Web Links, shared WatchMyHouse lists, and multi-day CareCircle shifts.\n• Unlimited Yearly ($24.99/yr): Year-round household co-owner sync, unlimited CareCircle requests, and unlimited Sitter Passes.';
       }
       if (/watchmyhouse/.test(q)) {
-        return 'Standalone WatchMyHouse uses the exact same Your CareCrew sharing switches, private 1-to-1 House Access, CareChat Trip-Start Banner, and Free / $4.99 14-Day Sitter Pass / $24.99 Unlimited Yearly plans in a 3-tab layout (House · Chat · Circle) with House, Pets, and Plants task pills.';
+        return 'Standalone WatchMyHouse shares the exact same Cobalt 2-button [ Task Checklist | House Info ] bar, pop-out All House Supplies list (Plenty | Low -> CareChat), unified Circle tab (with Plant / Yard preset and 12-char Join Codes), private 1-to-1 House Access, Simple View, Urgent Home Alerts, and $0 / $4.99 / $24.99 plans in a 3-tab layout (House · Chat · Circle).';
       }
       return 'I want to make sure you get an exact answer for your account. Try the 60-Second Guided Troubleshooter on this page, or click "Email Support" at the top to send your details directly to seahawkflats@gmail.com and WatchMyPet Support will help you right away.';
     }
@@ -868,7 +907,7 @@
       const container = document.getElementById('ai-messages');
       container.innerHTML = '';
       appendChatMessage(
-        "Hi! I'm the WatchMyPet Support Assistant. Ask me anything about Your CareCrew, private 1-to-1 House Access door codes, Sitter Links, CareChat, the $4.99 14-Day Sitter Pass, or your account!",
+        "Hi! I'm the WatchMyPet Support Assistant. Ask me anything about Sitter Links, 12-char CareCircle Join Codes, pop-out Supplies (Plenty | Low → CareChat), Simple View, private 1-to-1 House Access, or the $4.99 14-Day Sitter Pass!",
         'ai'
       );
     }
@@ -935,12 +974,12 @@
       };
       handle.addEventListener('pointerup', finishDrag);
       handle.addEventListener('pointercancel', finishDrag);
-      handle.addEventListener('dblclick', () => { state.sidebarWidth = 380; applyThemeAndLayout(); });
+      handle.addEventListener('dblclick', () => { state.sidebarWidth = 385; applyThemeAndLayout(); });
       handle.addEventListener('keydown', (e) => {
         if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
         e.preventDefault();
         const maxW = Math.floor(window.innerWidth * 0.6);
-        state.sidebarWidth = Math.max(280, Math.min((state.sidebarWidth || 380) + (e.key === 'ArrowLeft' ? 20 : -20), maxW));
+        state.sidebarWidth = Math.max(280, Math.min((state.sidebarWidth || 385) + (e.key === 'ArrowLeft' ? 20 : -20), maxW));
         applyThemeAndLayout();
       });
     }
