@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HostMyPeople — Guest Stay Guide</title>
+  <meta name="description" content="Zero-login guest stay guide with Wi-Fi, Google Maps directions, travel details, and house comfort notes.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B3A4B'/%3E%3Cpath d='M16 6C11.8 6 8.5 9.3 8.5 13.4C8.5 18.4 16 26 16 26C16 26 23.5 18.4 23.5 13.4C23.5 9.3 20.2 6 16 6Z' fill='%23CF6A4C'/%3E%3Cpath d='M12.5 14L16 11L19.5 14V18H17.3V15.4H14.7V18H12.5V14Z' fill='%23F8F6F2'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy: #1B3A4B;
+      --navy-deep: #132A37;
+      --terra: #CF6A4C;
+      --terra-soft: #FBF0EC;
+      --terra-ink: #9A4422;
+      --bg: #F8F6F2;
+      --card: #FFFFFF;
+      --subtle: #FAF8F4;
+      --text: #1B3A4B;
+      --muted: #5A6B7C;
+      --border: #E4E0D8;
+      --sage: #2E6F53;
+      --sage-bg: #E8F3EE;
+      --info-bg: #EDF4F8;
+      --info-border: #BFD3DF;
+      --shadow: 0 8px 24px rgba(27, 58, 75, 0.07);
+    }
+    [data-theme="dark"] {
+      --navy: #132A37;
+      --navy-deep: #0C1C25;
+      --terra: #DF785A;
+      --terra-soft: #2B2220;
+      --terra-ink: #F3B29E;
+      --bg: #0F212C;
+      --card: #162E3D;
+      --subtle: #1C384A;
+      --text: #F8F6F2;
+      --muted: #A7BDCB;
+      --border: #27475B;
+      --sage: #47A77E;
+      --sage-bg: #17382D;
+      --info-bg: #173243;
+      --info-border: #2D556E;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 28px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .shell {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hero {
+      background: var(--navy);
+      color: #F8F6F2;
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .wordmark {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.1;
+      color: #F8F6F2;
+    }
+    .camel {
+      font-size: 1.14em;
+      font-weight: 800;
+    }
+    .visit-title {
+      font-size: 13px;
+      color: #D7E4EC;
+      font-weight: 600;
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #F8F6F2;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .tz-banner {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 9px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tz-tag {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-accent {
+      border-color: var(--terra);
+    }
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-heading {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text);
+    }
+    .meta-caption {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .wifi-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--text);
+    }
+    .detail-line {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .detail-muted {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 2px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #1B3A4B;
+      color: #FFFFFF;
+      text-decoration: none;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    [data-theme="dark"] .btn-primary {
+      background: var(--terra);
+    }
+    .btn-terra {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--terra);
+      color: #FFFFFF;
+      text-decoration: none;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--subtle);
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .transit-box {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+    }
+    .status-link {
+      color: var(--terra);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .status-link:hover {
+      text-decoration: underline;
+    }
+    .door-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .door-active {
+      background: var(--sage-bg);
+      color: var(--sage);
+    }
+    .door-paused {
+      background: var(--subtle);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .settled-pill {
+      background: var(--sage-bg);
+      color: var(--sage);
+      border-radius: 11px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .note-group {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1B3A4B;
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+      z-index: 50;
+    }
+    .toast.show {
+      opacity: 1;
+    }
+    .site-footer {
+      margin-top: 22px;
+      max-width: 460px;
+      text-align: center;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .site-footer nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .site-footer a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
+    @media print {
+      body {
+        background: #FFFFFF;
+        color: #1B3A4B;
+        padding: 0;
+      }
+      .no-print, .site-footer, .toast {
+        display: none !important;
+      }
+      .card, .hero {
+        box-shadow: none;
+        border: 1px solid #CCCCCC;
+        break-inside: avoid;
+      }
+      .hero {
+        background: #1B3A4B !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell" id="guestAppRoot" aria-live="polite"></main>
+
+  <footer class="site-footer">
+    <nav aria-label="Site links">
+      <a href="https://seahawkflats.com/">Seahawk Flats Home</a>
+      <a href="https://seahawkflats.com/support.html">Support</a>
+      <a href="https://seahawkflats.com/privacy.html">Privacy Policy</a>
+      <a href="https://seahawkflats.com/terms.html">Terms</a>
+    </nav>
+    <p>HostMyPeople&trade; is a trademark of Seahawk Flats LLC. &copy; 2026 Seahawk Flats LLC. All rights reserved. &middot; Maryland, United States</p>
+  </footer>
+
+  <div id="copyToast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var currentTheme = prefersDark ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', currentTheme);
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('copyToast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2200);
+      }
+
+      function copyToClipboard(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            function () { showToast(label); },
+            function () { fallbackCopy(text, label); }
+          );
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(label);
+        } catch (err) {
+          showToast('Press and hold text to copy');
+        }
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function decodeGuestPayload(hashStr) {
+        try {
+          var raw = String(hashStr || '').replace(/^#/, '').trim();
+          if (!raw) return null;
+          var padded = raw.replace(/-/g, '+').replace(/_/g, '/');
+          var padLen = (4 - (padded.length % 4)) % 4;
+          var full = padded + '='.repeat(padLen);
+          var bin = atob(full);
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) {
+            bytes[i] = bin.charCodeAt(i);
+          }
+          var decoded = JSON.parse(new TextDecoder().decode(bytes));
+          if (!decoded || typeof decoded !== 'object' || !decoded.title) {
+            return null;
+          }
+          return decoded;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function getTimeZoneBanner(hostTz) {
+        try {
+          if (!hostTz) return '';
+          var viewerTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          if (!viewerTz) return '';
+          var now = new Date();
+          var hostMs = new Date(now.toLocaleString('en-US', { timeZone: hostTz })).getTime();
+          var viewerMs = new Date(now.toLocaleString('en-US', { timeZone: viewerTz })).getTime();
+          var diffHours = Math.round(((viewerMs - hostMs) / 3600000) * 2) / 2;
+          if (!isFinite(diffHours) || diffHours === 0) return '';
+          var direction = diffHours > 0 ? 'behind your clock' : 'ahead of your clock';
+          var shortHost = hostTz.split('/').pop().replace(/_/g, ' ');
+          return (
+            '<div class="tz-banner">' +
+              '<span>Times in Host&rsquo;s time (' + esc(shortHost) + ' &middot; ' + Math.abs(diffHours) + 'h ' + direction + ')</span>' +
+              '<span class="tz-tag">Auto-detected</span>' +
+            '</div>'
+          );
+        } catch (err) {
+          return '';
+        }
+      }
+
+      function buildMapsDirectionsUrl(address) {
+        var clean = String(address || '').trim();
+        if (!clean) return 'https://www.google.com/maps';
+        return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(clean);
+      }
+
+      function buildStatusUrl(carrierNum, mode) {
+        var clean = String(carrierNum || '').trim();
+        var suffix = mode === 'train' ? ' train status' : ' flight status';
+        return 'https://www.google.com/search?q=' + encodeURIComponent((clean || 'Flight') + suffix);
+      }
+
+      function buildThankYouUrl(hostName) {
+        var clean = String(hostName || '').trim();
+        if (!clean) return 'https://giftmypeople.com';
+        return 'https://giftmypeople.com/?occasion=thankyou&to=' + encodeURIComponent(clean);
+      }
+
+      var SAMPLE_PAYLOAD = {
+        v: 1,
+        title: 'Welcome! Guest Stay Guide (Sample Preview)',
+        hostName: 'Your Host',
+        mode: 'overnight',
+        hostTz: 'America/New_York',
+        wifiName: 'SeahawkGuest',
+        wifiPass: 'welcome2027',
+        address: '18 Oak Ridge Ct, Elkton, MD',
+        parkingNote: 'Left side of driveway fits 2 cars.',
+        doorCode: '#4829',
+        travelMode: 'driving',
+        travelChips: ['Driving (1 car)', 'ETA ~5:30 PM'],
+        transit: null,
+        sleepChips: ['1 Queen bed is great', 'Separate top blanket'],
+        eatChips: ['Coffee (morning)', 'I’m flexible'],
+        funChips: ['Low-key hangout time', 'Saturday morning walk'],
+        settledIdeas: ['Easy taco night Friday ~6:30 PM?'],
+        publicNotes: {
+          'Customs & International': ['Shoes-off home (slippers ready)']
+        }
+      };
+
+      var activeData = SAMPLE_PAYLOAD;
+
+      function render() {
+        var parsed = decodeGuestPayload(window.location.hash);
+        var isSample = !parsed;
+        activeData = parsed || SAMPLE_PAYLOAD;
+        document.title = activeData.title + ' — HostMyPeople';
+
+        var mapsUrl = buildMapsDirectionsUrl(activeData.address);
+        var thankUrl = buildThankYouUrl(activeData.hostName);
+        var tzHtml = getTimeZoneBanner(activeData.hostTz || 'America/New_York');
+
+        var transitHtml = '';
+        if (activeData.transit && (activeData.transit.carrierNum || activeData.transit.stationTime)) {
+          var isTrain = activeData.travelMode === 'train';
+          var statusUrl = buildStatusUrl(activeData.transit.carrierNum, activeData.travelMode);
+          transitHtml =
+            '<div class="transit-box">' +
+              '<div class="row-between">' +
+                '<strong>' + (isTrain ? 'Train / Bus: ' : 'Flight: ') + esc(activeData.transit.carrierNum || 'Scheduled') + '</strong>' +
+                '<a class="status-link no-print" href="' + esc(statusUrl) + '" target="_blank" rel="noopener noreferrer">Live status &#8599;</a>' +
+              '</div>' +
+              (activeData.transit.stationTime
+                ? '<div class="detail-muted">' + esc(activeData.transit.stationTime) +
+                    (activeData.transit.pickup ? ' &middot; <strong>' + esc(activeData.transit.pickup) + '</strong>' : '') +
+                  '</div>'
+                : '') +
+              (activeData.transit.returnInfo
+                ? '<div class="detail-muted">Return: ' + esc(activeData.transit.returnInfo) + '</div>'
+                : '') +
+            '</div>';
+        }
+
+        var travelChips = Array.isArray(activeData.travelChips) && activeData.travelChips.length > 0
+          ? '<div class="detail-muted">Arrival notes: ' + esc(activeData.travelChips.join(' · ')) + '</div>'
+          : '';
+
+        var settledHtml = '';
+        if (Array.isArray(activeData.settledIdeas) && activeData.settledIdeas.length > 0) {
+          settledHtml = activeData.settledIdeas.map(function (idea) {
+            return '<div class="settled-pill">&#128077; ' + esc(idea) + '</div>';
+          }).join('');
+        }
+
+        var notesHtml = '';
+        if (activeData.publicNotes && typeof activeData.publicNotes === 'object') {
+          var noteKeys = Object.keys(activeData.publicNotes);
+          notesHtml = noteKeys.map(function (key) {
+            var items = activeData.publicNotes[key];
+            if (!Array.isArray(items) || items.length === 0) return '';
+            return (
+              '<div class="note-group">' +
+                '<strong>' + esc(key) + ':</strong> ' +
+                '<span class="detail-muted">' + esc(items.join(' · ')) + '</span>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        var doorHtml = activeData.doorCode
+          ? '<span class="door-badge door-active">' + esc(activeData.doorCode) + ' &#10003;</span>'
+          : '<span class="door-badge door-paused">Shared on arrival day</span>';
+
+        var wifiCardHtml = (activeData.wifiName || activeData.wifiPass)
+          ? '<section class="card" aria-label="Wi-Fi access">' +
+              '<div class="row-between">' +
+                '<div>' +
+                  '<div class="detail-line"><strong>Wi-Fi:</strong> <code class="wifi-code">' + esc(activeData.wifiName || 'Ask host') + '</code></div>' +
+                  (activeData.wifiPass
+                    ? '<div class="detail-line" style="margin-top:4px;"><strong>Password:</strong> <code class="wifi-code">' + esc(activeData.wifiPass) + '</code></div>'
+                    : '') +
+                '</div>' +
+                (activeData.wifiPass
+                  ? '<button type="button" class="btn-outline no-print" data-action="copy-wifi">Copy Wi-Fi</button>'
+                  : '') +
+              '</div>' +
+            '</section>'
+          : '';
+
+        var sampleNotice = isSample
+          ? '<div class="tz-banner no-print"><span>Previewing sample guest guide &mdash; links shared from the HostMyPeople app fill in your live stay details automatically.</span></div>'
+          : '';
+
+        document.getElementById('guestAppRoot').innerHTML =
+          '<header class="hero">' +
+            '<div class="hero-left">' +
+              '<svg width="36" height="36" viewBox="0 0 44 44" fill="none" aria-hidden="true">' +
+                '<rect x="6" y="9" width="30" height="24" rx="5" fill="#F8F6F2"/>' +
+                '<path d="M6 13 C15 18, 26 21, 36 28 L36 33 L32 33 C23 27, 14 24, 6 20 Z" fill="#CF6A4C"/>' +
+                '<circle cx="17" cy="20.5" r="1.7" fill="#F8F6F2"/>' +
+                '<path d="M14.7 25.5 C14.7 23.4, 19.3 23.4, 19.3 25.5 Z" fill="#F8F6F2"/>' +
+                '<circle cx="21.5" cy="21.2" r="2" fill="#F8F6F2"/>' +
+                '<path d="M18.8 27 C18.8 24.4, 24.2 24.4, 24.2 27 Z" fill="#F8F6F2"/>' +
+                '<circle cx="26" cy="22.5" r="1.7" fill="#F8F6F2"/>' +
+                '<path d="M23.7 27.5 C23.7 25.5, 28.3 25.5, 28.3 27.5 Z" fill="#F8F6F2"/>' +
+                '<rect x="21" y="5" width="9" height="7" rx="2" fill="#CF6A4C" stroke="#F8F6F2" stroke-width="1.3"/>' +
+                '<text x="25.5" y="10.4" text-anchor="middle" font-size="5.5" font-weight="700" fill="#F8F6F2">?</text>' +
+                '<rect x="31" y="6.5" width="9.5" height="7" rx="2" fill="#CF6A4C" stroke="#F8F6F2" stroke-width="1.3"/>' +
+                '<path d="M33.7 10.1 L35.2 11.5 L38 8.6" stroke="#F8F6F2" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<path d="M11 25 C7.8 25, 5.5 27.3, 5.5 30.2 C5.5 33.4, 11 38, 11 38 C11 38, 16.5 33.4, 16.5 30.2 C16.5 27.3, 14.2 25, 11 25 Z" fill="#CF6A4C" stroke="#F8F6F2" stroke-width="1.4"/>' +
+                '<path d="M8.5 30.5 L11 28.2 L13.5 30.5 V33 H8.5 Z" fill="#F8F6F2"/>' +
+              '</svg>' +
+              '<div>' +
+                '<div class="wordmark"><span class="camel">H</span>ost<span class="camel">M</span>y<span class="camel">P</span>eople</div>' +
+                '<div class="visit-title">' + esc(activeData.title) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="hero-actions no-print">' +
+              '<button type="button" class="icon-btn" data-action="print-card" title="Print Nightstand Welcome Card">Print</button>' +
+              '<button type="button" class="icon-btn" data-action="toggle-theme" title="Switch Light or Dark theme">' +
+                (currentTheme === 'dark' ? 'Light' : 'Dark') +
+              '</button>' +
+            '</div>' +
+          '</header>' +
+
+          sampleNotice +
+          tzHtml +
+          wifiCardHtml +
+
+          '<section class="card" aria-label="Travel and directions">' +
+            '<div class="row-between">' +
+              '<h2 class="card-heading">Travel &amp; Getting In</h2>' +
+              '<span class="meta-caption">Host&rsquo;s local time</span>' +
+            '</div>' +
+            (activeData.address
+              ? '<div class="detail-line"><strong>Address:</strong> ' + esc(activeData.address) + '</div>' +
+                '<div class="btn-row no-print">' +
+                  '<a class="btn-primary" href="' + esc(mapsUrl) + '" target="_blank" rel="noopener noreferrer">Google Maps Directions &#8599;</a>' +
+                  '<button type="button" class="btn-outline" data-action="copy-address">Copy Address</button>' +
+                '</div>'
+              : '') +
+            transitHtml +
+            travelChips +
+            (activeData.parkingNote
+              ? '<div class="detail-line"><strong>Parking / Entry:</strong> ' + esc(activeData.parkingNote) + '</div>'
+              : '') +
+            '<div class="detail-line row-between">' +
+              '<strong>Door Keypad Code:</strong> ' + doorHtml +
+            '</div>' +
+          '</section>' +
+
+          '<section class="card" aria-label="Stay comforts and house notes">' +
+            '<h2 class="card-heading">' + (activeData.mode === 'day' ? 'Eat &middot; Fun &middot; Notes' : 'Sleep &middot; Eat &middot; Fun &middot; Notes') + '</h2>' +
+            (activeData.mode === 'day'
+              ? ''
+              : '<div class="detail-line"><strong>Sleep:</strong> ' + esc((activeData.sleepChips || []).join(' · ') || 'Flexible') + '</div>') +
+            '<div class="detail-line"><strong>Eat:</strong> ' + esc((activeData.eatChips || []).join(' · ') || 'Flexible') + '</div>' +
+            '<div class="detail-line"><strong>Fun:</strong> ' + esc((activeData.funChips || []).join(' · ') || 'Zero pressure — join whatever sounds good') + '</div>' +
+            settledHtml +
+            notesHtml +
+          '</section>' +
+
+          '<section class="card card-accent no-print" aria-label="Thank-you e-card">' +
+            '<div class="detail-line"><strong>Heading home after the visit?</strong> Send ' + esc(activeData.hostName || 'your host') + ' a free thank-you digital card in 60 seconds on <strong>GiftMyPeople</strong>.</div>' +
+            '<div class="btn-row">' +
+              '<a class="btn-terra" href="' + esc(thankUrl) + '" target="_blank" rel="noopener noreferrer">Open GiftMyPeople &#8599;</a>' +
+            '</div>' +
+          '</section>';
+      }
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        var act = btn.getAttribute('data-action');
+        if (act === 'copy-wifi' && activeData.wifiPass) {
+          copyToClipboard(activeData.wifiPass, 'Copied Wi-Fi password!');
+        } else if (act === 'copy-address' && activeData.address) {
+          copyToClipboard(activeData.address, 'Copied address!');
+        } else if (act === 'print-card') {
+          window.print();
+        } else if (act === 'toggle-theme') {
+          currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', currentTheme);
+          render();
+        }
+      });
+
+      window.addEventListener('hashchange', render);
+      render();
+    })();
+  </script>
+</body>
+</html>
